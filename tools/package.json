@@ -1,0 +1,14 @@
+{
+  "name": "last-seen-207-tools",
+  "private": true,
+  "type": "module",
+  "description": "Story checker and media list generator for Last Seen 2:07.",
+  "scripts": {
+    "check": "node validate_story.mjs",
+    "test": "node --test",
+    "media": "node list_media.mjs"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1"
+  }
+}
