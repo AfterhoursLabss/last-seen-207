@@ -150,6 +150,22 @@ void main() {
     expect(player.isOpen('dev'), isFalse);
   });
 
+  testWidgets('the inbox shows what was said last, not a note', (tester) async {
+    final player = await makePlayer(tester, {
+      'start': message('She is fine.', next: 'clue'),
+      'clue': {'type': 'evidence', 'evidenceId': 'ev_one', 'next': 'end'},
+      'end': end(),
+    });
+    player
+      ..resume()
+      ..begin();
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(seconds: 1));
+    }
+    expect(player.entriesOf('anu'), hasLength(2));
+    expect(player.threads.single.last.event.nodeId, 'start');
+  });
+
   testWidgets('a wait that ended while the app was closed goes on', (
     tester,
   ) async {

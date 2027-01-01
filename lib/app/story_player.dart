@@ -66,7 +66,7 @@ final class ThreadSummary {
   /// The thread.
   final ChatThread thread;
 
-  /// The newest thing in it.
+  /// What was said last.
   final ChatEntry last;
 
   /// How many lines the player has not seen.
@@ -318,7 +318,7 @@ class StoryPlayer extends ChangeNotifier {
       for (final id in order)
         ThreadSummary(
           thread: story.threads[id]!,
-          last: byThread[id]!.last,
+          last: _lastMessage(byThread[id]!),
           unread: _unreadIn(id, byThread[id]!),
         ),
     ];
@@ -344,10 +344,10 @@ class StoryPlayer extends ChangeNotifier {
     ];
   }
 
-  /// The first episode in which a clue was found, or null.
-  Episode? episodeOfEvidence(String evidenceId) {
+  /// The moment a clue was found, or null.
+  ChatEntry? entryOfEvidence(String evidenceId) {
     for (final entry in _allEntries()) {
-      if (entry.event.evidenceId == evidenceId) return entry.episode;
+      if (entry.event.evidenceId == evidenceId) return entry;
     }
     return null;
   }
@@ -372,6 +372,15 @@ class StoryPlayer extends ChangeNotifier {
       }
     }
   }
+
+  /// What someone said last. Notes about clues and puzzles only count when
+  /// there is nothing else.
+  ChatEntry _lastMessage(List<ChatEntry> entries) => entries.lastWhere(
+    (entry) =>
+        entry.event.kind == EventKind.line ||
+        entry.event.kind == EventKind.reply,
+    orElse: () => entries.last,
+  );
 
   int _unreadIn(String threadId, List<ChatEntry> entries) => entries
       .skip(_save!.readCounts[threadId] ?? 0)
