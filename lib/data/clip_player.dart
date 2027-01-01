@@ -55,6 +55,8 @@ class ClipDeck {
     final previous = _current;
     _current = player;
     if (previous != null && previous != player) await previous.pause();
+    // Another clip was started, or this one was closed, in the meantime.
+    if (_current != player) return;
     await player.play();
   }
 

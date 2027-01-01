@@ -76,4 +76,28 @@ void main() {
     await deck.play(first);
     expect(first.isPlaying, isTrue);
   });
+
+  test('of two quick taps, the last one wins', () async {
+    final deck = ClipDeck((_) => FakeClipPlayer());
+    final [first, second, third] = [
+      for (final a in 'abc'.split('')) deck.open(a),
+    ];
+    await deck.play(first);
+    final taps = [deck.play(second), deck.play(third)];
+    await Future.wait(taps);
+    expect(first.isPlaying, isFalse);
+    expect(second.isPlaying, isFalse);
+    expect(third.isPlaying, isTrue);
+  });
+
+  test('a clip that was closed in the meantime does not start', () async {
+    final deck = ClipDeck((_) => FakeClipPlayer());
+    final first = deck.open('a');
+    final second = deck.open('b');
+    await deck.play(first);
+    final tap = deck.play(second);
+    deck.release(second);
+    await tap;
+    expect(second.isPlaying, isFalse);
+  });
 }
