@@ -100,7 +100,9 @@ One small `MediaResolver` answers "is there a file for this clip or asset id?" a
 | `image` | zoomable image, `alt` for screen readers | a grey card showing the `alt` text |
 | `call` | call screen with audio or video, captions from `lines` | the call screen with captions scrolling on a timer |
 
-Audio and video packages to consider (check pub.dev for support and versions when you add one): `just_audio` or `audioplayers` for voice notes, `video_player` for call clips.
+`video_player` plays all of it. It plays sound files as well as film, so voice notes and calls need one package instead of two. `ClipDeck` (`lib/data/clip_player.dart`) is the only thing that touches it: it plays one clip at a time, and tests give it a fake player. When a file is there but cannot be played, the screen falls back to the text in the same way as when it is missing.
+
+Captions on a call are spread over its length by how long each line is (`lib/features/call/captions.dart`). With a recording they follow the recording.
 
 ## Look and feel
 
