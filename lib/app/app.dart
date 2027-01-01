@@ -104,8 +104,8 @@ class _LastSeenAppState extends State<LastSeenApp> {
     try {
       story = await StoryLoader(widget.dependencies.bundle).load();
       media = await MediaResolver.load(widget.dependencies.bundle);
-    } on Object {
-      _fail(LoadError.story);
+    } on Object catch (error) {
+      _fail(LoadError.story, error);
       return;
     }
     final engine = StoryEngine(
@@ -120,8 +120,8 @@ class _LastSeenAppState extends State<LastSeenApp> {
         throw const DataFormatException('the save does not fit the story');
       }
       await _settings.load();
-    } on Object {
-      _fail(LoadError.save);
+    } on Object catch (error) {
+      _fail(LoadError.save, error);
       return;
     }
     if (!mounted) return;
@@ -160,7 +160,9 @@ class _LastSeenAppState extends State<LastSeenApp> {
     }
   }
 
-  void _fail(LoadError error) {
+  /// The log says what is wrong, for whoever writes the story.
+  void _fail(LoadError error, Object reason) {
+    debugPrint('could not load the ${error.name}: $reason');
     if (mounted) setState(() => _error = error);
   }
 
