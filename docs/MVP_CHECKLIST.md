@@ -39,7 +39,7 @@ yet.
 - [x] A13. `public_member_api_docs` is on and `flutter analyze` says "No issues found!".
   *`flutter analyze`, also in a fresh clone.*
 - [x] A14. The story check workflow is kept, and a workflow for `flutter analyze` and `flutter test` is added.
-  *review. The steps of both workflows passed in a fresh clone.*
+  *review. Both workflows pass on the pull request.*
 - [x] A15. No secrets or keystores are committed.
   *searched the names of all changed files. `.gitignore` covers keystores and keys.*
 - [x] A16. No story text in Dart code.
@@ -242,7 +242,7 @@ yet.
 - [x] H8. Zero gems.
   *device: replies and skips were refused, and Episode 2 was finished with 0 gems.*
 - [x] H9. All tests and checks pass.
-  *`dart format`, `flutter analyze`, `flutter test` (535 tests), `npm test`, `npm run check` and `npm run media`, in a fresh clone.*
+  *`dart format`, `flutter analyze`, `flutter test` (536 tests), `npm test`, `npm run check` and `npm run media`. Also on GitHub, on the pull request.*
 - [x] H10. `flutter build apk --release` succeeds.
   *53.5 MB, signed with the debug key.*
 - [x] H11. The whole diff was reviewed strictly, and what was found is fixed.
