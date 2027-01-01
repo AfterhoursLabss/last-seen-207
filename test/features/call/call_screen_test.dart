@@ -1,6 +1,5 @@
 import 'dart:typed_data';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../support/fake_bundle.dart';
@@ -163,22 +162,9 @@ void main() {
     await usePhone(tester);
     final app = await ring(tester);
     await app.tap(find.text('Answer'));
-    for (final state in [
-      AppLifecycleState.inactive,
-      AppLifecycleState.hidden,
-      AppLifecycleState.paused,
-    ]) {
-      tester.binding.handleAppLifecycleStateChanged(state);
-    }
+    await app.leave();
     await tester.pump(const Duration(minutes: 1));
-    for (final state in [
-      AppLifecycleState.hidden,
-      AppLifecycleState.inactive,
-      AppLifecycleState.resumed,
-    ]) {
-      tester.binding.handleAppLifecycleStateChanged(state);
-    }
-    await app.settle();
+    await app.comeBack();
     expect(find.text('End call'), findsOneWidget);
     expect(find.text(_lines[2]), findsNothing);
     await app.waitFor(find.text('Call ended'));

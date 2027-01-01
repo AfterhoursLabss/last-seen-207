@@ -6,6 +6,7 @@ import 'package:last_seen_207/app/theme/tokens.dart';
 import 'package:last_seen_207/engine/story.dart';
 import 'package:last_seen_207/engine/story_engine.dart';
 import 'package:last_seen_207/engine/story_node.dart';
+import 'package:last_seen_207/features/settings/notification_offer.dart';
 import 'package:last_seen_207/shared/content_width.dart';
 
 /// The cliffhanger, and the way to the next episode.
@@ -66,7 +67,8 @@ class EpisodeEndScreen extends StatelessWidget {
                             textAlign: TextAlign.center,
                           ),
                         ],
-                        const SizedBox(height: Space.x3),
+                        const SizedBox(height: Space.x4),
+                        const NotificationOffer(),
                       ],
                     ),
                   ),

@@ -4,6 +4,7 @@ import 'package:last_seen_207/app/app_scope.dart';
 import 'package:last_seen_207/app/theme/tokens.dart';
 import 'package:last_seen_207/features/episodes/episodes_page.dart';
 import 'package:last_seen_207/features/inbox/inbox_page.dart';
+import 'package:last_seen_207/features/settings/settings_page.dart';
 
 /// The tabs at the bottom, and the page behind each.
 class HomeScreen extends StatelessWidget {
@@ -29,6 +30,7 @@ class HomeScreen extends StatelessWidget {
               child: switch (tab) {
                 HomeTab.messages => const InboxPage(),
                 HomeTab.episodes => const EpisodesPage(),
+                HomeTab.settings => const SettingsPage(),
               },
             ),
           ),
@@ -46,6 +48,11 @@ class HomeScreen extends StatelessWidget {
                 icon: Icon(Icons.bedtime_outlined),
                 selectedIcon: Icon(Icons.bedtime_rounded),
                 label: 'Episodes',
+              ),
+              NavigationDestination(
+                icon: Icon(Icons.settings_outlined),
+                selectedIcon: Icon(Icons.settings_rounded),
+                label: 'Settings',
               ),
             ],
           ),

@@ -234,6 +234,17 @@ ThemeData buildAppTheme() {
         ),
       ),
     ),
+    listTileTheme: ListTileThemeData(
+      contentPadding: const EdgeInsets.symmetric(horizontal: Space.x2),
+      minVerticalPadding: Space.x1,
+      titleTextStyle: AppText.body,
+      subtitleTextStyle: AppText.small,
+      leadingAndTrailingTextStyle: AppText.bodyStrong,
+      iconColor: AppColors.glowText,
+      textColor: AppColors.paper,
+      selectedColor: AppColors.paper,
+      selectedTileColor: AppColors.liquid,
+    ),
     switchTheme: SwitchThemeData(
       thumbColor: WidgetStateProperty.resolveWith(
         (states) => states.contains(WidgetState.selected)

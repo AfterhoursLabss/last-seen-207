@@ -118,6 +118,9 @@ abstract final class Sizes {
   /// A bubble takes at most this share of the chat width.
   static const double bubbleShare = 0.8;
 
+  /// A long list in a sheet takes at most this share of the screen height.
+  static const double sheetShare = 0.7;
+
   /// The reply area takes at most this share of the screen height.
   static const double replyShare = 0.6;
 }

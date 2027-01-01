@@ -8,6 +8,9 @@ enum HomeTab {
 
   /// The episode list.
   episodes,
+
+  /// The settings.
+  settings,
 }
 
 /// Moves between screens from anywhere, including from a notification.
