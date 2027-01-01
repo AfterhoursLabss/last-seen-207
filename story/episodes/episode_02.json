@@ -1,0 +1,1182 @@
+{
+  "$schema": "../schema/episode.schema.json",
+  "id": "episode_02",
+  "number": 2,
+  "title": "Wrong Number",
+  "summary": "Anu's brother calls. He thinks you know where she is, and somebody gave him your number.",
+  "start": "t_time",
+  "puzzles": {
+    "p_tonight": {
+      "type": "order",
+      "title": "What happened tonight",
+      "prompt": "Riya has five pieces of the night. Put the earliest at the top. The times are in your chats.",
+      "items": [
+        { "id": "card", "text": "Dev gets your number" },
+        { "id": "voice", "text": "Anu's voice message reaches you" },
+        { "id": "location", "text": "Anu's location stops" },
+        { "id": "doors", "text": "Car doors outside the school" },
+        { "id": "lights", "text": "Headlights on the hill road" }
+      ],
+      "correctOrder": ["doors", "voice", "lights", "location", "card"],
+      "hints": [
+        "Anu heard the car doors around two. Her voice message came at 2:07.",
+        "She wrote about the headlights, and then her location stopped at 2:29.",
+        "Dev wrote at 2:41. He got your number seven minutes before that."
+      ],
+      "hintCostGems": 1,
+      "skipAfterAttempts": 3,
+      "evidenceOnSolve": []
+    },
+    "p_dormitory": {
+      "type": "choose",
+      "title": "Which dormitory?",
+      "prompt": "Compare the photo from Anu's phone with the old school page. Which room is it?",
+      "options": [
+        { "id": "oak", "text": "Silver Oak" },
+        { "id": "coffee", "text": "Coffee Blossom" },
+        { "id": "pepper", "text": "Pepper Vine" },
+        { "id": "jacaranda", "text": "Jacaranda" }
+      ],
+      "correct": "pepper",
+      "hints": [
+        "Count the names on the wall. Everyone who slept there had a bed.",
+        "Two of the dormitories have six beds. Now look at the ceiling."
+      ],
+      "hintCostGems": 1,
+      "skipAfterAttempts": 2,
+      "evidenceOnSolve": []
+    }
+  },
+  "nodes": {
+    "t_time": {
+      "type": "system",
+      "thread": "anu",
+      "text": "Tuesday, 2:41 a.m.",
+      "next": "t_last"
+    },
+    "t_last": {
+      "type": "system",
+      "thread": "anu",
+      "text": "Anu's last location: the hill road, 2:29 a.m.",
+      "next": "d_who_1"
+    },
+    "d_who_1": {
+      "type": "message",
+      "from": "dev",
+      "thread": "dev",
+      "text": "Who is this?",
+      "next": "d_who_2"
+    },
+    "d_who_2": {
+      "type": "message",
+      "from": "dev",
+      "thread": "dev",
+      "text": "Don't ignore me. I can see you're online.",
+      "next": "d_who_3"
+    },
+    "d_who_3": {
+      "type": "message",
+      "from": "dev",
+      "thread": "dev",
+      "text": "Pick up.",
+      "next": "call_dev"
+    },
+    "call_dev": {
+      "type": "call",
+      "from": "dev",
+      "thread": "dev",
+      "kind": "voice",
+      "clip": "ep02_dev_001",
+      "durationSec": 24,
+      "lines": [
+        "This is Dev Sekar. Anu is my sister.",
+        "Seven minutes ago her phone sent me a contact card. No message. Just your number.",
+        "I've called her eleven times. It rings, and nobody picks up.",
+        "So I'm asking you, and I'm asking once. Where is she?"
+      ],
+      "next": "d_type_1"
+    },
+    "d_type_1": {
+      "type": "message",
+      "from": "dev",
+      "thread": "dev",
+      "text": "You didn't say a word.",
+      "next": "d_type_2"
+    },
+    "d_type_2": {
+      "type": "message",
+      "from": "dev",
+      "thread": "dev",
+      "text": "Fine. Type it.",
+      "next": "c_dev"
+    },
+    "c_dev": {
+      "type": "choice",
+      "thread": "dev",
+      "prompt": "He thinks you did something to her.",
+      "options": [
+        {
+          "text": "She wrote to me by mistake. She was at Marigold Hall, hiding.",
+          "effects": { "flags": { "lied_to_dev": false }, "trust": { "dev": 1 } },
+          "next": "camp_1"
+        },
+        {
+          "text": "You have the wrong number.",
+          "effects": { "flags": { "lied_to_dev": true }, "trust": { "dev": -1 } },
+          "next": "lie_1"
+        },
+        {
+          "text": "She was at Marigold Hall. Two men came, and they wanted the records room.",
+          "requires": { "evidence": "ev_overheard" },
+          "lockedHint": "Anu could have told you what she overheard.",
+          "effects": { "flags": { "lied_to_dev": false }, "trust": { "dev": 2 } },
+          "next": "records_1"
+        }
+      ]
+    },
+
+    "lie_1": {
+      "type": "message",
+      "from": "dev",
+      "thread": "dev",
+      "text": "No. I don't.",
+      "next": "lie_2"
+    },
+    "lie_2": {
+      "type": "message",
+      "from": "dev",
+      "thread": "dev",
+      "text": "Her phone is on my account. I can't see the words, but I can see the times.",
+      "next": "lie_3"
+    },
+    "lie_3": {
+      "type": "message",
+      "from": "dev",
+      "thread": "dev",
+      "text": "One voice message to you at 2:07. Then message after message after message.",
+      "next": "lie_4"
+    },
+    "lie_4": {
+      "type": "message",
+      "from": "dev",
+      "thread": "dev",
+      "text": "So try again.",
+      "next": "c_again"
+    },
+    "c_again": {
+      "type": "choice",
+      "thread": "dev",
+      "options": [
+        {
+          "text": "She was at Marigold Hall, the old school. She was hiding.",
+          "next": "camp_1"
+        },
+        {
+          "text": "I was scared. I don't know you. She was at Marigold Hall, hiding.",
+          "effects": { "trust": { "dev": 1 } },
+          "next": "scared_1"
+        }
+      ]
+    },
+    "scared_1": {
+      "type": "message",
+      "from": "dev",
+      "thread": "dev",
+      "text": "Good. Be scared. I am.",
+      "next": "camp_1"
+    },
+
+    "camp_1": {
+      "type": "message",
+      "from": "dev",
+      "thread": "dev",
+      "text": "Marigold Hall. In Yercaud.",
+      "next": "camp_2"
+    },
+    "camp_2": {
+      "type": "message",
+      "from": "dev",
+      "thread": "dev",
+      "text": "She borrowed my good torch last week. She said she was going camping.",
+      "next": "camp_3"
+    },
+    "camp_3": {
+      "type": "message",
+      "from": "dev",
+      "thread": "dev",
+      "text": "Anu hates camping.",
+      "next": "card_1"
+    },
+
+    "records_1": {
+      "type": "message",
+      "from": "dev",
+      "thread": "dev",
+      "text": "The records room.",
+      "next": "records_2"
+    },
+    "records_2": {
+      "type": "message",
+      "from": "dev",
+      "thread": "dev",
+      "text": "So it wasn't kids, and it wasn't thieves. Thieves don't want paper.",
+      "next": "card_1"
+    },
+
+    "card_1": {
+      "type": "message",
+      "from": "dev",
+      "thread": "dev",
+      "text": "That contact card had a name on it.",
+      "next": "card_2"
+    },
+    "card_2": {
+      "type": "message",
+      "from": "dev",
+      "thread": "dev",
+      "text": "Karthik. Is that you?",
+      "next": "b_posed"
+    },
+    "b_posed": {
+      "type": "branch",
+      "cases": [
+        { "if": { "flag": "posing_as_karthik" }, "next": "c_name_posed" }
+      ],
+      "else": "c_name"
+    },
+    "c_name_posed": {
+      "type": "choice",
+      "thread": "dev",
+      "prompt": "Anu believes it is.",
+      "options": [
+        {
+          "text": "No. She thought I was him, and I let her.",
+          "effects": { "flags": { "claimed_karthik": false }, "trust": { "dev": -1 } },
+          "next": "owned_1"
+        },
+        {
+          "text": "Yes. That's me.",
+          "effects": { "flags": { "claimed_karthik": true }, "trust": { "dev": 1 } },
+          "next": "claimed_1"
+        }
+      ]
+    },
+    "c_name": {
+      "type": "choice",
+      "thread": "dev",
+      "options": [
+        {
+          "text": "No. She was looking for him, and she got me.",
+          "effects": { "flags": { "claimed_karthik": false }, "trust": { "dev": 1 } },
+          "next": "stranger_1"
+        },
+        {
+          "text": "Who is Karthik?",
+          "effects": { "flags": { "claimed_karthik": false } },
+          "next": "whois_1"
+        }
+      ]
+    },
+    "owned_1": {
+      "type": "message",
+      "from": "dev",
+      "thread": "dev",
+      "text": "You let her.",
+      "next": "owned_2"
+    },
+    "owned_2": {
+      "type": "message",
+      "from": "dev",
+      "thread": "dev",
+      "text": "She was alone in the dark, and you let her.",
+      "next": "owned_3"
+    },
+    "owned_3": {
+      "type": "message",
+      "from": "dev",
+      "thread": "dev",
+      "text": "At least you're telling me now.",
+      "next": "police_1"
+    },
+    "claimed_1": {
+      "type": "message",
+      "from": "dev",
+      "thread": "dev",
+      "text": "The boy who vanished. She's talked about you for a month.",
+      "next": "claimed_2"
+    },
+    "claimed_2": {
+      "type": "message",
+      "from": "dev",
+      "thread": "dev",
+      "text": "You picked a good night to turn up.",
+      "next": "police_1"
+    },
+    "stranger_1": {
+      "type": "message",
+      "from": "dev",
+      "thread": "dev",
+      "text": "Then you're a stranger who stayed up for my sister.",
+      "next": "stranger_2"
+    },
+    "stranger_2": {
+      "type": "message",
+      "from": "dev",
+      "thread": "dev",
+      "text": "Okay. Okay. Thank you.",
+      "next": "police_1"
+    },
+    "whois_1": {
+      "type": "message",
+      "from": "dev",
+      "thread": "dev",
+      "text": "A boy who went missing from that school. Nine years ago.",
+      "next": "whois_2"
+    },
+    "whois_2": {
+      "type": "message",
+      "from": "dev",
+      "thread": "dev",
+      "text": "So why is his name on your number?",
+      "next": "police_1"
+    },
+
+    "police_1": {
+      "type": "message",
+      "from": "dev",
+      "thread": "dev",
+      "text": "Did you call the police?",
+      "next": "c_police"
+    },
+    "c_police": {
+      "type": "choice",
+      "thread": "dev",
+      "options": [
+        {
+          "text": "She begged me not to.",
+          "next": "begged_1"
+        },
+        {
+          "text": "No. I didn't know what to tell them.",
+          "next": "laugh_1"
+        },
+        {
+          "text": "I told her I would. She asked me for ten minutes.",
+          "requires": { "flag": "defied_anu" },
+          "lockedHint": "You never told Anu that you would call them.",
+          "effects": { "trust": { "dev": 1 } },
+          "next": "ten_1"
+        }
+      ]
+    },
+    "begged_1": {
+      "type": "message",
+      "from": "dev",
+      "thread": "dev",
+      "text": "Then she's scared of somebody up there.",
+      "next": "begged_2"
+    },
+    "begged_2": {
+      "type": "message",
+      "from": "dev",
+      "thread": "dev",
+      "text": "So we don't. Not until I know who.",
+      "next": "all_1"
+    },
+    "laugh_1": {
+      "type": "message",
+      "from": "dev",
+      "thread": "dev",
+      "text": "A voice message and a locked school. They would have laughed at you.",
+      "next": "laugh_2"
+    },
+    "laugh_2": {
+      "type": "message",
+      "from": "dev",
+      "thread": "dev",
+      "text": "She told me once that not everyone up there wants that story written.",
+      "next": "laugh_3"
+    },
+    "laugh_3": {
+      "type": "message",
+      "from": "dev",
+      "thread": "dev",
+      "text": "So we wait. One hour.",
+      "next": "all_1"
+    },
+    "ten_1": {
+      "type": "message",
+      "from": "dev",
+      "thread": "dev",
+      "text": "That's Anu. She always wants ten minutes.",
+      "next": "ten_2"
+    },
+    "ten_2": {
+      "type": "message",
+      "from": "dev",
+      "thread": "dev",
+      "text": "I'd have called too.",
+      "next": "ten_3"
+    },
+    "ten_3": {
+      "type": "message",
+      "from": "dev",
+      "thread": "dev",
+      "text": "But if she's scared of someone there, we wait. One hour.",
+      "next": "all_1"
+    },
+
+    "all_1": {
+      "type": "message",
+      "from": "dev",
+      "thread": "dev",
+      "text": "Is that everything? Don't protect me.",
+      "next": "c_cold"
+    },
+    "c_cold": {
+      "type": "choice",
+      "thread": "dev",
+      "prompt": "He does not know about the last message.",
+      "options": [
+        {
+          "text": "No. Her phone wrote again. \"She's fine. Stop texting.\"",
+          "effects": { "flags": { "hid_cold_message": false }, "trust": { "dev": 1 } },
+          "next": "told_1"
+        },
+        {
+          "text": "That's everything.",
+          "effects": { "flags": { "hid_cold_message": true } },
+          "next": "hid_1"
+        }
+      ]
+    },
+    "told_1": {
+      "type": "message",
+      "from": "dev",
+      "thread": "dev",
+      "text": "That's not Anu.",
+      "next": "told_2"
+    },
+    "told_2": {
+      "type": "message",
+      "from": "dev",
+      "thread": "dev",
+      "text": "She has never called herself \"she\" in her life.",
+      "next": "told_3"
+    },
+    "told_3": {
+      "type": "message",
+      "from": "dev",
+      "thread": "dev",
+      "text": "Somebody is holding her phone, and wants us to go back to sleep.",
+      "next": "riya_call"
+    },
+    "hid_1": {
+      "type": "message",
+      "from": "dev",
+      "thread": "dev",
+      "text": "Okay.",
+      "next": "hid_2"
+    },
+    "hid_2": {
+      "type": "message",
+      "from": "dev",
+      "thread": "dev",
+      "text": "Then there's still time.",
+      "next": "riya_call"
+    },
+    "riya_call": {
+      "type": "message",
+      "from": "dev",
+      "thread": "dev",
+      "text": "I'm waking Riya. She's Anu's best friend, and she can find anything.",
+      "next": "w_riya"
+    },
+    "w_riya": {
+      "type": "wait",
+      "thread": "dev",
+      "seconds": 60,
+      "label": "Dev is waking Riya",
+      "notification": "Dev added you to a group.",
+      "next": "g_made"
+    },
+
+    "g_made": {
+      "type": "system",
+      "thread": "find_anu",
+      "text": "Dev made this group and added you and Riya",
+      "next": "g_hi_1"
+    },
+    "g_hi_1": {
+      "type": "message",
+      "from": "riya",
+      "thread": "find_anu",
+      "text": "Hi. I'm Riya. I'm going to kill her.",
+      "next": "g_hi_2"
+    },
+    "g_hi_2": {
+      "type": "message",
+      "from": "riya",
+      "thread": "find_anu",
+      "text": "Sorry. Bad joke. I type when I'm scared.",
+      "next": "g_hi_3"
+    },
+    "g_hi_3": {
+      "type": "message",
+      "from": "riya",
+      "thread": "find_anu",
+      "text": "She told me she was writing about the flower show.",
+      "next": "g_fever"
+    },
+    "g_fever": {
+      "type": "message",
+      "from": "dev",
+      "thread": "find_anu",
+      "text": "She has hay fever.",
+      "next": "g_know"
+    },
+    "g_know": {
+      "type": "message",
+      "from": "riya",
+      "thread": "find_anu",
+      "text": "I KNOW. I posted her the tablets.",
+      "next": "g_ask"
+    },
+    "g_ask": {
+      "type": "message",
+      "from": "riya",
+      "thread": "find_anu",
+      "text": "Okay. You were the last one she talked to. So talk to me.",
+      "next": "c_riya"
+    },
+    "c_riya": {
+      "type": "choice",
+      "thread": "find_anu",
+      "prompt": "Riya knows Anu better than anyone.",
+      "options": [
+        {
+          "text": "Why did she really go up there?",
+          "gemCost": 3,
+          "effects": { "trust": { "riya": 1 } },
+          "next": "why_1"
+        },
+        {
+          "text": "Someone has paid to keep my number alive for nine years.",
+          "requires": { "evidence": "ev_number_source" },
+          "lockedHint": "Anu could have told you where she got your number.",
+          "effects": { "flags": { "riya_knows_sim": true }, "trust": { "riya": 1 } },
+          "next": "sim_1"
+        },
+        {
+          "text": "I only know what she wrote. Where do we start?",
+          "next": "start_1"
+        }
+      ]
+    },
+
+    "why_1": {
+      "type": "message",
+      "from": "riya",
+      "thread": "find_anu",
+      "text": "She'd hate me for showing you this.",
+      "next": "why_letter"
+    },
+    "why_letter": {
+      "type": "image",
+      "from": "riya",
+      "thread": "find_anu",
+      "asset": "ep02_letter",
+      "alt": "A sheet of lined paper that was folded twice. One line in blue ink: The warden's register did not burn. Last page, in pencil.",
+      "caption": "It came by post three weeks ago. No name.",
+      "next": "e_letter"
+    },
+    "e_letter": {
+      "type": "evidence",
+      "evidenceId": "ev_letter",
+      "next": "why_2"
+    },
+    "why_2": {
+      "type": "message",
+      "from": "riya",
+      "thread": "find_anu",
+      "text": "So that's where she found your number.",
+      "next": "why_dev"
+    },
+    "why_dev": {
+      "type": "message",
+      "from": "dev",
+      "thread": "find_anu",
+      "text": "Somebody sent her there.",
+      "next": "why_3"
+    },
+    "why_3": {
+      "type": "message",
+      "from": "riya",
+      "thread": "find_anu",
+      "text": "Somebody wanted her to call you.",
+      "next": "order_1"
+    },
+
+    "sim_1": {
+      "type": "message",
+      "from": "riya",
+      "thread": "find_anu",
+      "text": "Nine years?",
+      "next": "sim_2"
+    },
+    "sim_2": {
+      "type": "message",
+      "from": "riya",
+      "thread": "find_anu",
+      "text": "Who pays a missing boy's phone bill?",
+      "next": "sim_dev"
+    },
+    "sim_dev": {
+      "type": "message",
+      "from": "dev",
+      "thread": "find_anu",
+      "text": "Someone who thinks he'll call.",
+      "next": "order_1"
+    },
+
+    "start_1": {
+      "type": "message",
+      "from": "riya",
+      "thread": "find_anu",
+      "text": "With the clock. People lie. Clocks don't.",
+      "next": "order_1"
+    },
+
+    "order_1": {
+      "type": "message",
+      "from": "riya",
+      "thread": "find_anu",
+      "text": "Help me put tonight in order. I only have pieces.",
+      "next": "pz_tonight"
+    },
+    "pz_tonight": {
+      "type": "puzzle",
+      "puzzleId": "p_tonight",
+      "onSolved": "order_ok",
+      "onSkipped": "order_skip"
+    },
+    "order_ok": {
+      "type": "message",
+      "from": "riya",
+      "thread": "find_anu",
+      "text": "Yes. Her location stops at 2:29. Dev gets your number at 2:34.",
+      "next": "order_ok_set"
+    },
+    "order_ok_set": {
+      "type": "set",
+      "effects": { "trust": { "riya": 1 } },
+      "next": "order_2"
+    },
+    "order_skip": {
+      "type": "message",
+      "from": "riya",
+      "thread": "find_anu",
+      "text": "Wait, I have it. Her location stops at 2:29. Dev gets your number at 2:34.",
+      "next": "order_2"
+    },
+    "order_2": {
+      "type": "message",
+      "from": "riya",
+      "thread": "find_anu",
+      "text": "She had been gone for five minutes. That wasn't Anu.",
+      "next": "order_dev"
+    },
+    "order_dev": {
+      "type": "message",
+      "from": "dev",
+      "thread": "find_anu",
+      "text": "Then somebody wanted me to find you.",
+      "next": "b_gate"
+    },
+    "b_gate": {
+      "type": "branch",
+      "cases": [
+        { "if": { "flag": "gate_slow" }, "next": "gate_late" }
+      ],
+      "else": "gate_early"
+    },
+    "gate_late": {
+      "type": "message",
+      "from": "riya",
+      "thread": "find_anu",
+      "text": "And she lost time at that padlock. Long enough for a car to come up.",
+      "next": "road_1"
+    },
+    "gate_early": {
+      "type": "message",
+      "from": "riya",
+      "thread": "find_anu",
+      "text": "At least she got through that gate fast. It gave her a head start.",
+      "next": "road_1"
+    },
+    "road_1": {
+      "type": "message",
+      "from": "dev",
+      "thread": "find_anu",
+      "text": "I'm in Bengaluru. I could be there by morning.",
+      "next": "road_2"
+    },
+    "road_2": {
+      "type": "message",
+      "from": "riya",
+      "thread": "find_anu",
+      "text": "And look where? The hill road is shut at night. They're repairing it.",
+      "next": "road_3"
+    },
+    "road_3": {
+      "type": "message",
+      "from": "dev",
+      "thread": "find_anu",
+      "text": "Then who let a car up?",
+      "next": "ph_sent"
+    },
+
+    "ph_sent": {
+      "type": "system",
+      "thread": "anu",
+      "text": "Photo from Anu, sent at 1:52 a.m., delivered now",
+      "next": "ph_photo"
+    },
+    "ph_photo": {
+      "type": "image",
+      "from": "anu",
+      "thread": "anu",
+      "asset": "ep02_dormitory",
+      "alt": "A dormitory with a low, sloping ceiling, lit by a flash. Six names are painted on the wall, one below the other. The fourth has been scratched out.",
+      "next": "e_photo"
+    },
+    "e_photo": {
+      "type": "evidence",
+      "evidenceId": "ev_dormitory_photo",
+      "next": "un_1"
+    },
+    "un_1": {
+      "type": "message",
+      "from": "unknown",
+      "thread": "unknown",
+      "text": "Show them.",
+      "next": "c_unknown"
+    },
+    "c_unknown": {
+      "type": "choice",
+      "thread": "unknown",
+      "options": [
+        {
+          "text": "Who are you?",
+          "effects": { "trust": { "unknown": 1 } },
+          "next": "un_who"
+        },
+        {
+          "text": "Did you send that photo?",
+          "next": "un_sent"
+        },
+        {
+          "text": "How do you know what I have?",
+          "next": "un_know"
+        }
+      ]
+    },
+    "un_who": {
+      "type": "message",
+      "from": "unknown",
+      "thread": "unknown",
+      "text": "Someone who is awake.",
+      "next": "un_2"
+    },
+    "un_sent": {
+      "type": "message",
+      "from": "unknown",
+      "thread": "unknown",
+      "text": "Her phone did.",
+      "next": "un_2"
+    },
+    "un_know": {
+      "type": "message",
+      "from": "unknown",
+      "thread": "unknown",
+      "text": "I know the wall.",
+      "next": "un_2"
+    },
+    "un_2": {
+      "type": "message",
+      "from": "unknown",
+      "thread": "unknown",
+      "text": "Count the names.",
+      "next": "c_share"
+    },
+    "c_share": {
+      "type": "choice",
+      "thread": "find_anu",
+      "prompt": "They do not know about Unknown Number.",
+      "options": [
+        {
+          "text": "A photo just came from Anu's phone.",
+          "effects": { "flags": { "hid_unknown": true } },
+          "next": "sh_kept"
+        },
+        {
+          "text": "An unknown number told me to show you this.",
+          "effects": { "flags": { "hid_unknown": false }, "trust": { "dev": 1, "riya": 1 } },
+          "next": "sh_told"
+        }
+      ]
+    },
+    "sh_kept": {
+      "type": "system",
+      "thread": "find_anu",
+      "text": "You shared a photo",
+      "next": "sh_kept_1"
+    },
+    "sh_kept_1": {
+      "type": "message",
+      "from": "dev",
+      "thread": "find_anu",
+      "text": "Her phone is on?",
+      "next": "b_cold"
+    },
+    "sh_told": {
+      "type": "system",
+      "thread": "find_anu",
+      "text": "You shared a photo",
+      "next": "sh_told_1"
+    },
+    "sh_told_1": {
+      "type": "message",
+      "from": "dev",
+      "thread": "find_anu",
+      "text": "Told you? Who?",
+      "next": "sh_told_2"
+    },
+    "sh_told_2": {
+      "type": "message",
+      "from": "riya",
+      "thread": "find_anu",
+      "text": "So there are two of them. One has her phone, and one is watching.",
+      "next": "b_cold"
+    },
+
+    "b_cold": {
+      "type": "branch",
+      "cases": [
+        { "if": { "flag": "hid_cold_message" }, "next": "caught_1" }
+      ],
+      "else": "known_1"
+    },
+    "known_1": {
+      "type": "message",
+      "from": "dev",
+      "thread": "find_anu",
+      "text": "So whoever told us to stop texting still has it switched on.",
+      "next": "dorm_1"
+    },
+    "caught_1": {
+      "type": "message",
+      "from": "dev",
+      "thread": "find_anu",
+      "text": "I have her account open. No words, only times.",
+      "next": "caught_2"
+    },
+    "caught_2": {
+      "type": "message",
+      "from": "dev",
+      "thread": "find_anu",
+      "text": "Her phone sent you something at 2:31. You said that was everything.",
+      "next": "c_caught"
+    },
+    "c_caught": {
+      "type": "choice",
+      "thread": "find_anu",
+      "prompt": "He found out.",
+      "options": [
+        {
+          "text": "I didn't want to scare you. It said \"She's fine. Stop texting.\"",
+          "effects": { "trust": { "dev": -1 } },
+          "next": "scare_1"
+        },
+        {
+          "text": "I wasn't sure about you. It said \"She's fine. Stop texting.\"",
+          "effects": { "trust": { "dev": -1 } },
+          "next": "sure_1"
+        }
+      ]
+    },
+    "scare_1": {
+      "type": "message",
+      "from": "dev",
+      "thread": "find_anu",
+      "text": "I was already scared. Don't do that again.",
+      "next": "voice_1"
+    },
+    "sure_1": {
+      "type": "message",
+      "from": "dev",
+      "thread": "find_anu",
+      "text": "Fair. Now be sure.",
+      "next": "voice_1"
+    },
+    "voice_1": {
+      "type": "message",
+      "from": "riya",
+      "thread": "find_anu",
+      "text": "That isn't how Anu talks. Somebody else typed that.",
+      "next": "dorm_1"
+    },
+
+    "dorm_1": {
+      "type": "message",
+      "from": "riya",
+      "thread": "find_anu",
+      "text": "Okay, the photo. That's a dormitory. Those are the names of whoever slept there.",
+      "next": "dorm_2"
+    },
+    "dorm_2": {
+      "type": "message",
+      "from": "riya",
+      "thread": "find_anu",
+      "text": "The school had a website once. It died, but dead pages leave copies.",
+      "next": "dorm_3"
+    },
+    "dorm_3": {
+      "type": "message",
+      "from": "riya",
+      "thread": "find_anu",
+      "text": "Give me a few minutes. Nobody do anything brave.",
+      "next": "dorm_dev"
+    },
+    "dorm_dev": {
+      "type": "message",
+      "from": "dev",
+      "thread": "find_anu",
+      "text": "I'm not promising that.",
+      "next": "w_archive"
+    },
+    "w_archive": {
+      "type": "wait",
+      "thread": "find_anu",
+      "seconds": 180,
+      "label": "Riya is digging up the old school website",
+      "notification": "Riya has found something.",
+      "next": "page_1"
+    },
+    "page_1": {
+      "type": "message",
+      "from": "riya",
+      "thread": "find_anu",
+      "text": "Found it. Four dormitories. This is what the old page says.",
+      "next": "page_oak"
+    },
+    "page_oak": {
+      "type": "message",
+      "from": "riya",
+      "thread": "find_anu",
+      "text": "Silver Oak: ground floor, twelve beds, tall windows on the playing field.",
+      "next": "page_coffee"
+    },
+    "page_coffee": {
+      "type": "message",
+      "from": "riya",
+      "thread": "find_anu",
+      "text": "Coffee Blossom: first floor, eight beds, a long balcony.",
+      "next": "page_pepper"
+    },
+    "page_pepper": {
+      "type": "message",
+      "from": "riya",
+      "thread": "find_anu",
+      "text": "Pepper Vine: top floor, right under the roof, six beds.",
+      "next": "page_jacaranda"
+    },
+    "page_jacaranda": {
+      "type": "message",
+      "from": "riya",
+      "thread": "find_anu",
+      "text": "Jacaranda: the garden annexe, flat roof, six beds.",
+      "next": "page_2"
+    },
+    "page_2": {
+      "type": "message",
+      "from": "riya",
+      "thread": "find_anu",
+      "text": "My screen is cracked, so you look. Which one is it?",
+      "next": "pz_dormitory"
+    },
+    "pz_dormitory": {
+      "type": "puzzle",
+      "puzzleId": "p_dormitory",
+      "onSolved": "vine_ok",
+      "onSkipped": "vine_skip"
+    },
+    "vine_ok": {
+      "type": "message",
+      "from": "riya",
+      "thread": "find_anu",
+      "text": "Pepper Vine. Of course. Six beds, and a ceiling you'd hit your head on.",
+      "next": "vine_ok_set"
+    },
+    "vine_ok_set": {
+      "type": "set",
+      "effects": { "trust": { "riya": 1 } },
+      "next": "names_1"
+    },
+    "vine_skip": {
+      "type": "message",
+      "from": "riya",
+      "thread": "find_anu",
+      "text": "I think it has to be Pepper Vine. Six beds, right under the roof.",
+      "next": "names_1"
+    },
+    "names_1": {
+      "type": "message",
+      "from": "riya",
+      "thread": "find_anu",
+      "text": "There is a list of who slept there. The last year the school was open.",
+      "next": "names_2"
+    },
+    "names_2": {
+      "type": "message",
+      "from": "riya",
+      "thread": "find_anu",
+      "text": "Arun. Selvam. Joseph. Karthik. Imran. Prakash.",
+      "next": "names_3"
+    },
+    "names_3": {
+      "type": "message",
+      "from": "riya",
+      "thread": "find_anu",
+      "text": "Now look at the wall. The fourth name.",
+      "next": "b_claimed"
+    },
+
+    "b_claimed": {
+      "type": "branch",
+      "cases": [
+        { "if": { "flag": "claimed_karthik" }, "next": "claim_1" }
+      ],
+      "else": "plain_1"
+    },
+    "plain_1": {
+      "type": "message",
+      "from": "dev",
+      "thread": "find_anu",
+      "text": "Karthik. The name on your number.",
+      "next": "date_1"
+    },
+    "claim_1": {
+      "type": "message",
+      "from": "dev",
+      "thread": "find_anu",
+      "text": "Karthik. You told me that was you.",
+      "next": "claim_2"
+    },
+    "claim_2": {
+      "type": "message",
+      "from": "riya",
+      "thread": "find_anu",
+      "text": "Wait. You're HIM?",
+      "next": "claim_3"
+    },
+    "claim_3": {
+      "type": "message",
+      "from": "dev",
+      "thread": "find_anu",
+      "text": "Then you know who scratched it out.",
+      "next": "c_claim"
+    },
+    "c_claim": {
+      "type": "choice",
+      "thread": "find_anu",
+      "prompt": "They are both waiting.",
+      "options": [
+        {
+          "text": "I lied. I am not Karthik.",
+          "effects": { "flags": { "claimed_karthik": false }, "trust": { "dev": -1, "riya": 1 } },
+          "next": "claim_truth"
+        },
+        {
+          "text": "I don't remember.",
+          "effects": { "trust": { "dev": -1, "riya": -1 } },
+          "next": "claim_kept"
+        }
+      ]
+    },
+    "claim_truth": {
+      "type": "message",
+      "from": "dev",
+      "thread": "find_anu",
+      "text": "I know. You took too long to answer.",
+      "next": "date_1"
+    },
+    "claim_kept": {
+      "type": "message",
+      "from": "dev",
+      "thread": "find_anu",
+      "text": "You don't remember your own wall.",
+      "next": "date_1"
+    },
+
+    "date_1": {
+      "type": "message",
+      "from": "riya",
+      "thread": "find_anu",
+      "text": "There's something else.",
+      "next": "date_2"
+    },
+    "date_2": {
+      "type": "message",
+      "from": "riya",
+      "thread": "find_anu",
+      "text": "She sent it as a file, not as a picture. Files remember when they were made.",
+      "next": "date_dev"
+    },
+    "date_dev": {
+      "type": "message",
+      "from": "dev",
+      "thread": "find_anu",
+      "text": "Tonight. 1:52.",
+      "next": "date_3"
+    },
+    "date_3": {
+      "type": "message",
+      "from": "riya",
+      "thread": "find_anu",
+      "text": "No. That's when it was sent.",
+      "next": "date_4"
+    },
+    "date_4": {
+      "type": "message",
+      "from": "riya",
+      "thread": "find_anu",
+      "text": "It was taken nine years ago. At 2:07 in the morning.",
+      "next": "e_date"
+    },
+    "e_date": {
+      "type": "evidence",
+      "evidenceId": "ev_photo_date",
+      "next": "fifteen"
+    },
+    "fifteen": {
+      "type": "message",
+      "from": "dev",
+      "thread": "find_anu",
+      "text": "Nine years ago Anu was fifteen.",
+      "next": "who_took"
+    },
+    "who_took": {
+      "type": "message",
+      "from": "riya",
+      "thread": "find_anu",
+      "text": "So who was standing in that room?",
+      "next": "the_end"
+    },
+    "the_end": {
+      "type": "end",
+      "cliffhanger": "Anu did not take this photo. Somebody who was there nine years ago did.",
+      "nextEpisode": "episode_03"
+    }
+  }
+}

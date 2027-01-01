@@ -22,5 +22,17 @@
   "ev_cold_message": {
     "title": "A message from Anu's number",
     "description": "\"She's fine. Stop texting.\" Anu had just said she was alone, and she would never write about herself in the third person."
+  },
+  "ev_letter": {
+    "title": "The letter with no name",
+    "description": "Posted to Anu three weeks ago: \"The warden's register did not burn. Last page, in pencil.\" Somebody wanted her to find your number."
+  },
+  "ev_dormitory_photo": {
+    "title": "The scratched name",
+    "description": "A photo from Anu's phone, sent at 1:52 and delivered an hour late. Six names on a dormitory wall, under a sloping ceiling. The fourth is scratched out."
+  },
+  "ev_photo_date": {
+    "title": "Nine years old",
+    "description": "The photo was sent tonight, but it was taken nine years ago at 2:07 a.m. Anu was fifteen then. Somebody else stood in that room."
   }
 }
