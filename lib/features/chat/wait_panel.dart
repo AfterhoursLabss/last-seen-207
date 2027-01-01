@@ -5,6 +5,7 @@ import 'package:last_seen_207/app/app_scope.dart';
 import 'package:last_seen_207/app/theme/app_theme.dart';
 import 'package:last_seen_207/app/theme/tokens.dart';
 import 'package:last_seen_207/engine/story_engine.dart';
+import 'package:last_seen_207/features/shop/spend_sheets.dart';
 import 'package:last_seen_207/shared/gems.dart';
 
 /// "4:00", "1:05:00". Rounds up, so it never says 0:00 while there is time
@@ -63,7 +64,16 @@ class _WaitPanelState extends State<WaitPanel> {
   }
 
   void _skip() {
-    AppScope.read(context).player.skipWait(widget.wait.node.id);
+    final result = AppScope.read(context).player.skipWait(widget.wait.node.id);
+    if (result case NotEnoughGems(:final cost)) {
+      unawaited(
+        showNotEnoughGems(
+          context,
+          cost: cost,
+          instead: 'You can also wait. The story goes on by itself.',
+        ),
+      );
+    }
   }
 
   @override

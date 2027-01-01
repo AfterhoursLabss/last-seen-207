@@ -33,7 +33,7 @@ lib/
     puzzle/       code, order and choose puzzles
     evidence/     the Evidence Board
     settings/     night mode, quiet hours, notification options
-    shop/         gems and the season pass (later)
+    shop/         the gem balance, free test gems, and the sheets that ask before gems are spent
   shared/         widgets used by more than one feature
 story/            the story JSON (single source of truth, see DATA_MODEL.md)
 assets/audio/     <clip>.m4a

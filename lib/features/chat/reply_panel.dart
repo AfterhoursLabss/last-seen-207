@@ -3,6 +3,7 @@ import 'package:last_seen_207/app/app_scope.dart';
 import 'package:last_seen_207/app/theme/app_theme.dart';
 import 'package:last_seen_207/app/theme/tokens.dart';
 import 'package:last_seen_207/engine/story_engine.dart';
+import 'package:last_seen_207/features/shop/spend_sheets.dart';
 import 'package:last_seen_207/shared/gems.dart';
 
 /// The replies the player can send.
@@ -13,8 +14,27 @@ class ReplyPanel extends StatelessWidget {
   /// The choice to make.
   final AwaitingChoice choice;
 
-  void _pick(BuildContext context, int index) {
-    AppScope.read(context).player.reply(choice.node.id, index);
+  Future<void> _pick(BuildContext context, int index) async {
+    final player = AppScope.read(context).player;
+    final option = choice.options[index].option;
+    final cost = option.gemCost;
+    if (cost > player.gems) {
+      return showNotEnoughGems(
+        context,
+        cost: cost,
+        instead: 'You can also pick a free reply.',
+      );
+    }
+    if (cost > 0) {
+      final agreed = await confirmSpending(
+        context,
+        reply: option.text,
+        cost: cost,
+        balance: player.gems,
+      );
+      if (!agreed) return;
+    }
+    player.reply(choice.node.id, index);
   }
 
   @override

@@ -8,6 +8,7 @@ import 'package:last_seen_207/features/call/missed_call_panel.dart';
 import 'package:last_seen_207/features/chat/typing_indicator.dart';
 import 'package:last_seen_207/features/chat/wait_panel.dart';
 import 'package:last_seen_207/features/episodes/end_panel.dart';
+import 'package:last_seen_207/features/shop/gem_chip.dart';
 import 'package:last_seen_207/shared/avatar.dart';
 import 'package:last_seen_207/shared/message_state.dart';
 import 'package:last_seen_207/shared/previews.dart';
@@ -25,6 +26,7 @@ class InboxPage extends StatelessWidget {
     final now = _nowCard(player, threads);
     return TabPage(
       title: 'Messages',
+      trailing: const GemChip(),
       child: threads.isEmpty
           ? const MessageState(
               icon: Icons.bedtime_outlined,

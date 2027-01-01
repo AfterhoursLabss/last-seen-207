@@ -11,8 +11,9 @@ import 'package:last_seen_207/features/puzzle/choose_input.dart';
 import 'package:last_seen_207/features/puzzle/code_input.dart';
 import 'package:last_seen_207/features/puzzle/order_input.dart';
 import 'package:last_seen_207/features/puzzle/puzzle_help.dart';
+import 'package:last_seen_207/features/shop/gem_chip.dart';
+import 'package:last_seen_207/features/shop/spend_sheets.dart';
 import 'package:last_seen_207/shared/content_width.dart';
-import 'package:last_seen_207/shared/gems.dart';
 
 /// A puzzle on its own screen, with hints and a way out.
 class PuzzleScreen extends StatefulWidget {
@@ -84,7 +85,18 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
     }
   }
 
-  void _showHint() => AppScope.read(context).player.showHint(_nodeId);
+  void _showHint() {
+    final result = AppScope.read(context).player.showHint(_nodeId);
+    if (result case NotEnoughGems(:final cost)) {
+      unawaited(
+        showNotEnoughGems(
+          context,
+          cost: cost,
+          instead: 'You can also go on without the hint.',
+        ),
+      );
+    }
+  }
 
   void _skip() {
     if (AppScope.read(context).player.skipPuzzle(_nodeId) is Accepted) {
@@ -102,10 +114,10 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Puzzle'),
-        actions: [
+        actions: const [
           Padding(
-            padding: const EdgeInsets.only(right: Space.x2),
-            child: GemAmount(player.gems),
+            padding: EdgeInsets.only(right: Space.x1),
+            child: GemChip(),
           ),
         ],
       ),
