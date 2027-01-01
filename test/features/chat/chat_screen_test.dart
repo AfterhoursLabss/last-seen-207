@@ -214,6 +214,34 @@ void main() {
     expect(app.saved.gems, 9);
   });
 
+  testWidgets('of two other chats, the one that wrote first comes first', (
+    tester,
+  ) async {
+    await usePhone(tester);
+    final app = await TestApp.start(
+      tester,
+      bundle: FakeBundle.story({
+        'start': message('Hello', next: 'b'),
+        'b': message('A photo.', from: 'dev', thread: 'dev', next: 'c'),
+        'c': message(
+          'Show them.',
+          from: 'unknown',
+          thread: 'unknown',
+          next: 'end',
+        ),
+        'end': end(),
+      }),
+    );
+    await app.begin();
+    await openChat(app);
+    await tester.pump(const Duration(seconds: 20));
+    await app.settle();
+    expect(find.text('Show them.'), findsNothing);
+    await app.tap(find.text('A photo.'));
+    await app.tap(find.text('Show them.'));
+    expect(find.text('Unknown Number'), findsOneWidget);
+  });
+
   testWidgets('a message in another chat shows at the top', (tester) async {
     await usePhone(tester);
     final app = await TestApp.start(

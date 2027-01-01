@@ -85,9 +85,11 @@ class _ChatScreenState extends State<ChatScreen> {
     );
   }
 
-  /// The newest other chat with something unread.
+  /// The other chat that has been waiting to be read the longest, or null.
   ThreadSummary? _newElsewhere(StoryPlayer player) {
-    for (final summary in player.threads) {
+    // The newest is first in the list. Reading the oldest first keeps the story
+    // in order.
+    for (final summary in player.threads.reversed) {
       if (summary.thread.id != widget.threadId && summary.unread > 0) {
         return summary;
       }
