@@ -30,7 +30,7 @@ Do these in order, one logical commit each (or several), and tick them here as t
 4. [x] **Inbox and chat screens.** Bubbles, typing indicator, system lines, reply bar. Episode 1 playable with text only.
 5. [x] **Media with fallbacks.** Voice note player, image viewer, call screen with captions. Every one works with the
    file missing.
-6. [ ] **Puzzles.** Code first (Episode 1 uses it), then order and choose. Hints, skip after the allowed attempts.
+6. [x] **Puzzles.** Code first (Episode 1 uses it), then order and choose. Hints, skip after the allowed attempts.
 7. [ ] **Waits and notifications.** `resumeAt` in the save, local notification, quiet hours, night mode opt-in.
 8. [ ] **Evidence Board.**
 9. [ ] **Gems and premium options** with test gems only. Real Play Billing comes after the MVP works.
