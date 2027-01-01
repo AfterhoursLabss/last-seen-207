@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:last_seen_207/app/app.dart';
@@ -48,9 +49,20 @@ void testEverySize(
   }
 }
 
-/// Tap targets of 48 dp, labels on everything that can be tapped, and readable
-/// text.
+/// Tap targets of 48 dp, labels on everything that can be tapped, readable
+/// text, and no title that is cut off.
 Future<void> expectAccessible(WidgetTester tester) async {
+  final titles = find.descendant(
+    of: find.byType(AppBar),
+    matching: find.byType(RichText),
+  );
+  for (final title in tester.renderObjectList<RenderParagraph>(titles)) {
+    expect(
+      title.didExceedMaxLines,
+      isFalse,
+      reason: 'the title "${title.text.toPlainText()}" is cut off',
+    );
+  }
   await expectLater(tester, meetsGuideline(const VisibleTapTargets()));
   await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
   await expectLater(tester, meetsGuideline(VisibleTextContrast()));

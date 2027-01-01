@@ -50,12 +50,10 @@ class _PhotoScreenState extends State<PhotoScreen> {
   @override
   Widget build(BuildContext context) {
     final scope = AppScope.read(context);
-    final sender = scope.player.story.characters[widget.node.from]!;
     final asset = scope.media.image(widget.node);
-    final title = 'Photo from ${sender.shortName}';
     if (asset == null || _isBroken) {
       return Scaffold(
-        appBar: AppBar(title: Text(title)),
+        appBar: AppBar(title: const Text('Photo')),
         body: SafeArea(
           top: false,
           child: SingleChildScrollView(
@@ -67,7 +65,7 @@ class _PhotoScreenState extends State<PhotoScreen> {
     }
     return Scaffold(
       appBar: AppBar(
-        title: Text(title),
+        title: const Text('Photo'),
         actions: [
           ListenableBuilder(
             listenable: _transform,

@@ -8,6 +8,7 @@ import 'package:last_seen_207/engine/story_engine.dart';
 import 'package:last_seen_207/engine/story_node.dart';
 import 'package:last_seen_207/features/settings/notification_offer.dart';
 import 'package:last_seen_207/shared/content_width.dart';
+import 'package:last_seen_207/shared/scroll_area.dart';
 
 /// The cliffhanger, and the way to the next episode.
 class EpisodeEndScreen extends StatelessWidget {
@@ -40,7 +41,7 @@ class EpisodeEndScreen extends StatelessWidget {
             children: [
               Expanded(
                 child: Center(
-                  child: SingleChildScrollView(
+                  child: ScrollArea(
                     padding: const EdgeInsets.symmetric(horizontal: Space.x3),
                     child: Column(
                       children: [

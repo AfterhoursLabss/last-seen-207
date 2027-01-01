@@ -92,7 +92,7 @@ void main() {
   testEverySize('the photo screen without the file', (tester) async {
     final app = await openChat(tester);
     await app.tap(find.text('Photo'));
-    expect(find.text('Photo from Anu'), findsOneWidget);
+    expect(find.widgetWithText(AppBar, 'Photo'), findsOneWidget);
     expect(find.text(_alt), findsOneWidget);
     expect(find.byTooltip('Zoom in'), findsNothing);
   });
@@ -151,7 +151,7 @@ void main() {
     expect(find.text(_alt), findsOneWidget);
     await app.tap(find.text(_alt));
     await app.settle();
-    expect(find.text('Photo from Anu'), findsOneWidget);
+    expect(find.widgetWithText(AppBar, 'Photo'), findsOneWidget);
     expect(find.text(_alt), findsOneWidget);
     expect(find.byTooltip('Zoom in'), findsNothing);
   });
