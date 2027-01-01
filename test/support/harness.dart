@@ -12,6 +12,7 @@ import 'package:last_seen_207/engine/json_reader.dart';
 import 'package:last_seen_207/engine/story_engine.dart';
 
 import 'fake_bundle.dart';
+import 'fake_clip_player.dart';
 import 'memory_store.dart';
 
 /// The phone sizes every screen must work at, in dp.
@@ -160,6 +161,12 @@ class TestApp {
   /// Prices and starting values.
   final GameRules rules;
 
+  /// The sounds and films the app opened, by asset.
+  final Map<String, FakeClipPlayer> clips = {};
+
+  /// Assets that turn out to be unplayable.
+  final Set<String> brokenClips = {};
+
   int _launches = 0;
 
   /// Opens the app. Also used to open it again after [kill].
@@ -172,6 +179,9 @@ class TestApp {
           store: store,
           clock: clock,
           rules: rules,
+          makeClipPlayer: (asset) => clips[asset] = FakeClipPlayer(
+            isBroken: brokenClips.contains(asset),
+          ),
         ),
       ),
     );
@@ -216,7 +226,8 @@ class TestApp {
 
   /// Scrolls to [finder] and taps it.
   Future<void> tap(Finder finder) async {
-    await tester.ensureVisible(finder);
+    // To the middle, where no floating button is in the way.
+    await Scrollable.ensureVisible(tester.element(finder), alignment: 0.5);
     await tester.pump();
     await tester.tap(finder);
     await settle();

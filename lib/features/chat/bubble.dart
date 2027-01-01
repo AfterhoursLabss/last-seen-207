@@ -12,11 +12,14 @@ class Bubble extends StatelessWidget {
     this.startsRun = true,
     this.sender,
     this.senderColor = AppColors.glowText,
-    this.padding = const EdgeInsets.symmetric(
-      horizontal: Space.x2,
-      vertical: Space.x1,
-    ),
+    this.padding = textPadding,
   });
+
+  /// Space around text.
+  static const EdgeInsets textPadding = EdgeInsets.symmetric(
+    horizontal: Space.x2,
+    vertical: Space.x1,
+  );
 
   /// Whether the player wrote it.
   final bool isPlayer;

@@ -7,8 +7,11 @@ import 'package:last_seen_207/engine/game_state.dart';
 import 'package:last_seen_207/engine/story.dart';
 import 'package:last_seen_207/engine/story_node.dart';
 import 'package:last_seen_207/features/chat/bubble.dart';
+import 'package:last_seen_207/features/chat/call_record.dart';
 import 'package:last_seen_207/features/chat/keep_place_physics.dart';
+import 'package:last_seen_207/features/chat/photo.dart';
 import 'package:last_seen_207/features/chat/typing_indicator.dart';
+import 'package:last_seen_207/features/chat/voice_note.dart';
 import 'package:last_seen_207/shared/avatar.dart';
 
 /// Everything said in one thread, with the newest at the bottom.
@@ -255,11 +258,14 @@ class _EntryView extends StatelessWidget {
       startsRun: startsRun,
       sender: thread.isGroup ? character.shortName : null,
       senderColor: characterColor(character, AppColors.ink),
+      padding: node is ImageNode
+          ? const EdgeInsets.all(Space.x1)
+          : Bubble.textPadding,
       child: switch (node) {
         MessageNode(:final text) => Text(text, style: AppText.body),
-        VoiceNode(:final transcript) => Text(transcript, style: AppText.body),
-        ImageNode(:final alt) => Text(alt, style: AppText.body),
-        CallNode(:final lines) => Text(lines.join('\n'), style: AppText.body),
+        VoiceNode() => VoiceNote(node: node),
+        ImageNode() => Photo(node: node),
+        CallNode() => CallRecord(node: node),
       },
     );
   }

@@ -1,6 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:last_seen_207/app/app_navigator.dart';
 import 'package:last_seen_207/app/story_player.dart';
+import 'package:last_seen_207/data/clip_player.dart';
+import 'package:last_seen_207/data/media_resolver.dart';
 
 /// Hands the app's shared objects to every screen.
 ///
@@ -12,11 +14,19 @@ class AppScope extends InheritedNotifier<StoryPlayer> {
     super.key,
     required StoryPlayer player,
     required this.navigator,
+    required this.media,
+    required this.clips,
     required super.child,
   }) : super(notifier: player);
 
   /// Moves between screens.
   final AppNavigator navigator;
+
+  /// Knows which media files exist.
+  final MediaResolver media;
+
+  /// Plays them.
+  final ClipDeck clips;
 
   /// The story player.
   StoryPlayer get player => notifier!;

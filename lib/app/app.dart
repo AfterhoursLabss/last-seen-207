@@ -6,7 +6,9 @@ import 'package:last_seen_207/app/app_scope.dart';
 import 'package:last_seen_207/app/load_error_screen.dart';
 import 'package:last_seen_207/app/story_player.dart';
 import 'package:last_seen_207/app/theme/app_theme.dart';
+import 'package:last_seen_207/data/clip_player.dart';
 import 'package:last_seen_207/data/key_value_store.dart';
+import 'package:last_seen_207/data/media_resolver.dart';
 import 'package:last_seen_207/data/save_game.dart';
 import 'package:last_seen_207/data/save_store.dart';
 import 'package:last_seen_207/data/story_loader.dart';
@@ -25,6 +27,7 @@ final class AppDependencies {
     required this.store,
     this.clock = const SystemClock(),
     this.rules = const GameRules(),
+    this.makeClipPlayer = AssetClipPlayer.new,
   });
 
   /// Where the story and the media are read from.
@@ -38,6 +41,9 @@ final class AppDependencies {
 
   /// Prices and starting values.
   final GameRules rules;
+
+  /// Plays sound and film.
+  final ClipPlayerFactory makeClipPlayer;
 }
 
 /// The whole app. It loads the story and the save, and then plays.
@@ -57,7 +63,10 @@ class _LastSeenAppState extends State<LastSeenApp> {
   late final AppLifecycleListener _lifecycle;
   late final SaveStore _saves = SaveStore(widget.dependencies.store);
 
+  late final ClipDeck _clips = ClipDeck(widget.dependencies.makeClipPlayer);
+
   StoryPlayer? _player;
+  MediaResolver _media = const MediaResolver({});
   LoadError? _error;
 
   @override
@@ -80,6 +89,7 @@ class _LastSeenAppState extends State<LastSeenApp> {
     final Story story;
     try {
       story = await StoryLoader(widget.dependencies.bundle).load();
+      _media = await MediaResolver.load(widget.dependencies.bundle);
     } on Object {
       _fail(LoadError.story);
       return;
@@ -141,7 +151,16 @@ class _LastSeenAppState extends State<LastSeenApp> {
         value: systemBars,
         child: player == null
             ? child!
-            : AppScope(player: player, navigator: _navigator, child: child!),
+            : AppScope(
+                player: player,
+                navigator: _navigator,
+                media: _media,
+                clips: _clips,
+                child: DefaultAssetBundle(
+                  bundle: widget.dependencies.bundle,
+                  child: child!,
+                ),
+              ),
       ),
       home: error != null
           ? LoadErrorScreen(
