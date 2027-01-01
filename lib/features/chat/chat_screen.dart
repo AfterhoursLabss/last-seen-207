@@ -33,10 +33,12 @@ class ChatScreen extends StatefulWidget {
 
 class _ChatScreenState extends State<ChatScreen> {
   late final StoryPlayer _player = AppScope.read(context).player;
+  late final DateTime _openedAt;
 
   @override
   void initState() {
     super.initState();
+    _openedAt = _player.engine.clock.now();
     // Marking the thread as read tells other widgets to rebuild, which is not
     // allowed while this one is being built.
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -56,7 +58,7 @@ class _ChatScreenState extends State<ChatScreen> {
     final player = scope.player;
     final thread = player.story.threads[widget.threadId]!;
     final elsewhere = _newElsewhere(player);
-    final panel = _panel(player, hasNewElsewhere: elsewhere != null);
+    final panel = _panel(player, elsewhere?.thread.id);
     return Scaffold(
       appBar: AppBar(
         toolbarHeight: Sizes.chatHeader,
@@ -85,20 +87,25 @@ class _ChatScreenState extends State<ChatScreen> {
     );
   }
 
-  /// The other chat that has been waiting to be read the longest, or null.
+  /// The other chat to read next, or null.
+  ///
+  /// What came in while this chat was open goes first, in the order it came, so
+  /// that the story stays in order. Chats the player left unread before come
+  /// after that.
   ThreadSummary? _newElsewhere(StoryPlayer player) {
-    // The newest is first in the list. Reading the oldest first keeps the story
-    // in order.
-    for (final summary in player.threads.reversed) {
-      if (summary.thread.id != widget.threadId && summary.unread > 0) {
-        return summary;
-      }
-    }
-    return null;
+    final unread = [
+      for (final summary in player.threads.reversed)
+        if (summary.thread.id != widget.threadId && summary.unread > 0) summary,
+    ];
+    return unread
+            .where((summary) => summary.last.event.at.isAfter(_openedAt))
+            .firstOrNull ??
+        unread.firstOrNull;
   }
 
   /// What the player can do now, or null while the story is running.
-  Widget? _panel(StoryPlayer player, {required bool hasNewElsewhere}) {
+  /// [newElsewhere] is the chat that the bar at the top leads to.
+  Widget? _panel(StoryPlayer player, String? newElsewhere) {
     final status = player.status;
     final missedCall = player.missedCall;
     final threadId = switch (status) {
@@ -108,8 +115,7 @@ class _ChatScreenState extends State<ChatScreen> {
       _ => missedCall?.threadId,
     };
     if (threadId != null && threadId != widget.threadId) {
-      // The bar at the top already leads there when there is something to read.
-      if (hasNewElsewhere) return null;
+      if (threadId == newElsewhere) return null;
       final thread = player.story.threads[threadId]!;
       return SafeArea(
         top: false,
@@ -142,7 +148,7 @@ class _ChatScreenState extends State<ChatScreen> {
         key: ValueKey(status.node.id),
         child: WaitPanel(wait: status),
       ),
-      Ended() when !hasNewElsewhere => BottomPanel(
+      Ended() when newElsewhere == null => BottomPanel(
         child: EndPanel(ending: status),
       ),
       _ => null,

@@ -214,6 +214,53 @@ void main() {
     expect(app.saved.gems, 9);
   });
 
+  testWidgets('a chat left unread does not hide that another one writes', (
+    tester,
+  ) async {
+    await usePhone(tester);
+    final app = await TestApp.start(
+      tester,
+      bundle: FakeBundle.story({
+        'start': message('An old line.', next: 'b'),
+        'b': message('Who is this?', from: 'dev', thread: 'dev', next: 'c'),
+        'c': choice(thread: 'dev', [
+          {'text': 'Nobody.', 'next': 'd'},
+          {'text': 'A friend.', 'next': 'd'},
+        ]),
+        'd': message(
+          'Hi, I am Riya.',
+          from: 'riya',
+          thread: 'find_anu',
+          next: 'e',
+        ),
+        'e': choice(thread: 'find_anu', [
+          {'text': 'Hi.', 'next': 'end'},
+          {'text': 'Hello.', 'next': 'end'},
+        ]),
+        'end': end(),
+      }),
+    );
+    await app.begin();
+    await app.waitFor(find.text('Who is this?'));
+    await app.tap(find.text('Dev'));
+    await app.waitFor(find.text('Nobody.'));
+    expect(find.text('An old line.'), findsOneWidget);
+    await app.tap(find.text('Nobody.'));
+    await app.waitFor(find.text('Riya: Hi, I am Riya.'));
+    expect(find.text('An old line.'), findsNothing);
+    await tester.pump(const Duration(seconds: 3));
+    await app.tap(find.text('Riya: Hi, I am Riya.'));
+    expect(find.text('Hello.'), findsOneWidget);
+
+    // The open question is offered next to an older unread chat.
+    await tester.pageBack();
+    await app.settle();
+    await app.tap(find.text('Dev'));
+    expect(find.text('An old line.'), findsOneWidget);
+    await app.tap(find.text('Waiting for your reply'));
+    expect(find.text('Hello.'), findsOneWidget);
+  });
+
   testWidgets('of two other chats, the one that wrote first comes first', (
     tester,
   ) async {
