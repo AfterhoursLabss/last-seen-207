@@ -6,6 +6,7 @@ import 'package:last_seen_207/app/theme/tokens.dart';
 import 'package:last_seen_207/engine/game_state.dart';
 import 'package:last_seen_207/engine/story.dart';
 import 'package:last_seen_207/engine/story_engine.dart';
+import 'package:last_seen_207/features/call/missed_call_panel.dart';
 import 'package:last_seen_207/features/chat/chat_strip.dart';
 import 'package:last_seen_207/features/chat/message_list.dart';
 import 'package:last_seen_207/features/chat/reply_panel.dart';
@@ -96,11 +97,12 @@ class _ChatScreenState extends State<ChatScreen> {
   /// What the player can do now, or null while the story is running.
   Widget? _panel(StoryPlayer player, {required bool hasNewElsewhere}) {
     final status = player.status;
+    final missedCall = player.missedCall;
     final threadId = switch (status) {
       AwaitingChoice(:final node) => node.threadId,
       AwaitingPuzzle(:final threadId) => threadId,
       Waiting(:final threadId) => threadId,
-      _ => null,
+      _ => missedCall?.threadId,
     };
     if (threadId != null && threadId != widget.threadId) {
       // The bar at the top already leads there when there is something to read.
@@ -112,10 +114,15 @@ class _ChatScreenState extends State<ChatScreen> {
           title: thread.title,
           text: status is Waiting
               ? status.node.label
+              : missedCall != null
+              ? 'You missed a call'
               : 'Waiting for your reply',
           onTap: () => AppScope.read(context).navigator.openThread(threadId),
         ),
       );
+    }
+    if (missedCall != null) {
+      return BottomPanel(child: MissedCallPanel(call: missedCall));
     }
     return switch (status) {
       AwaitingChoice() => BottomPanel(

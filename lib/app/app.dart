@@ -16,6 +16,7 @@ import 'package:last_seen_207/engine/clock.dart';
 import 'package:last_seen_207/engine/json_reader.dart';
 import 'package:last_seen_207/engine/story.dart';
 import 'package:last_seen_207/engine/story_engine.dart';
+import 'package:last_seen_207/features/call/call_screen.dart';
 import 'package:last_seen_207/features/home/home_screen.dart';
 import 'package:last_seen_207/features/intro/intro_screen.dart';
 
@@ -67,6 +68,7 @@ class _LastSeenAppState extends State<LastSeenApp> {
 
   StoryPlayer? _player;
   MediaResolver _media = const MediaResolver({});
+  bool _isInCall = false;
   LoadError? _error;
 
   @override
@@ -110,7 +112,8 @@ class _LastSeenAppState extends State<LastSeenApp> {
       return;
     }
     if (!mounted) return;
-    final player = StoryPlayer(engine: engine, saves: _saves, save: save);
+    final player = StoryPlayer(engine: engine, saves: _saves, save: save)
+      ..addListener(_openCall);
     setState(() => _player = player);
     final state = WidgetsBinding.instance.lifecycleState;
     if (state == null || state == AppLifecycleState.resumed) player.resume();
@@ -123,6 +126,26 @@ class _LastSeenAppState extends State<LastSeenApp> {
   Future<void> _startOver() async {
     await _saves.clear();
     await _load();
+  }
+
+  /// Puts a call on top of whatever is on screen.
+  void _openCall() {
+    final player = _player;
+    final call = player?.call;
+    if (player == null || call == null || _isInCall) return;
+    _isInCall = true;
+    final isReturned = player.isCallReturned;
+    unawaited(
+      _navigator.key.currentState
+          ?.push(
+            MaterialPageRoute<void>(
+              fullscreenDialog: true,
+              builder: (context) =>
+                  CallScreen(node: call, isReturned: isReturned),
+            ),
+          )
+          .whenComplete(() => _isInCall = false),
+    );
   }
 
   void _onLifecycle(AppLifecycleState state) {

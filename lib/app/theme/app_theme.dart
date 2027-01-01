@@ -53,6 +53,9 @@ abstract final class AppText {
   /// Messages and reading text.
   static final TextStyle body = _figtree(16, 24);
 
+  /// What is said in a call. Large, because it is read while it is spoken.
+  static final TextStyle caption = _figtree(20, 28);
+
   /// Names, and anything in a list that must stand out.
   static final TextStyle bodyStrong = _figtree(16, 24, weight: FontWeight.w600);
 

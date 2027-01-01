@@ -96,6 +96,10 @@ abstract final class Sizes {
   /// Avatars in lists and the chat header.
   static const double avatar = 40;
 
+  /// From this height on, a call has room for a large avatar. It grows with the
+  /// text.
+  static const double roomyHeight = 600;
+
   /// The avatar on a call screen.
   static const double avatarLarge = 96;
 
@@ -125,6 +129,9 @@ abstract final class Motion {
 
   /// One beat of the typing dots.
   static const Duration beat = Duration(milliseconds: 1200);
+
+  /// One ring of a call.
+  static const Duration ring = Duration(milliseconds: 2400);
 
   /// The one curve used everywhere.
   static const Curve curve = Curves.easeOutCubic;

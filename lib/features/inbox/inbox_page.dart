@@ -4,6 +4,7 @@ import 'package:last_seen_207/app/story_player.dart';
 import 'package:last_seen_207/app/theme/app_theme.dart';
 import 'package:last_seen_207/app/theme/tokens.dart';
 import 'package:last_seen_207/engine/story_engine.dart';
+import 'package:last_seen_207/features/call/missed_call_panel.dart';
 import 'package:last_seen_207/features/chat/typing_indicator.dart';
 import 'package:last_seen_207/features/chat/wait_panel.dart';
 import 'package:last_seen_207/features/episodes/end_panel.dart';
@@ -44,11 +45,14 @@ class InboxPage extends StatelessWidget {
   /// What is going on, when it is not a chat that needs the player.
   Widget? _nowCard(StoryPlayer player, List<ThreadSummary> threads) {
     final hasUnread = threads.any((summary) => summary.unread > 0);
-    final child = switch (player.status) {
-      final Waiting wait => WaitPanel(wait: wait),
-      final Ended ending when !hasUnread => EndPanel(ending: ending),
-      _ => null,
-    };
+    final missedCall = player.missedCall;
+    final child = missedCall != null
+        ? MissedCallPanel(call: missedCall)
+        : switch (player.status) {
+            final Waiting wait => WaitPanel(wait: wait),
+            final Ended ending when !hasUnread => EndPanel(ending: ending),
+            _ => null,
+          };
     if (child == null) return null;
     return Container(
       margin: const EdgeInsets.all(Space.x2),

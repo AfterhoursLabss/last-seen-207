@@ -124,6 +124,7 @@ class StoryPlayer extends ChangeNotifier {
   Typing? _typing;
   CallNode? _call;
   bool _callPostponed = false;
+  bool _callReturned = false;
   bool _isActive = false;
   bool _isDisposed = false;
   bool _saveFailed = false;
@@ -154,6 +155,9 @@ class StoryPlayer extends ChangeNotifier {
 
   /// A call the player did not take yet, or null.
   CallNode? get missedCall => _callPostponed ? _call : null;
+
+  /// Whether the player is calling back, so [call] does not ring.
+  bool get isCallReturned => _callReturned;
 
   /// Whether the last save could not be written.
   bool get saveFailed => _saveFailed;
@@ -204,6 +208,7 @@ class StoryPlayer extends ChangeNotifier {
     _stopTimer();
     _call = null;
     _callPostponed = false;
+    _callReturned = false;
     _openThread = null;
     await _saves.clear();
     _save = null;
@@ -256,6 +261,7 @@ class StoryPlayer extends ChangeNotifier {
   void returnCall() {
     if (_call == null) return;
     _callPostponed = false;
+    _callReturned = true;
     _notify();
   }
 
@@ -264,6 +270,7 @@ class StoryPlayer extends ChangeNotifier {
     if (_call == null) return;
     _call = null;
     _callPostponed = false;
+    _callReturned = false;
     _step();
   }
 
@@ -277,6 +284,9 @@ class StoryPlayer extends ChangeNotifier {
   void closeThread(String threadId) {
     if (_openThread == threadId) _openThread = null;
   }
+
+  /// Whether the thread is on screen now.
+  bool isOpen(String threadId) => _openThread == threadId;
 
   /// The player looked at the Evidence Board.
   void markEvidenceSeen() {
