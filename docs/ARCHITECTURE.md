@@ -82,8 +82,10 @@ A `ChangeNotifier` (for example `StoryPlayer`) wraps the engine for the UI and s
 - A `wait` node stores `resumeAt = now + seconds` in the save game. When the app opens or resumes, it compares with the clock and continues if the time has passed.
 - Schedule a local notification for `resumeAt` with the node's `notification` text. The `flutter_local_notifications` package does this. When checked in January 2027 its latest version was 23.2.0 and `AndroidScheduleMode` was part of its API, so read its README for current names before using it.
 - Android 13 and later ask the user for notification permission at runtime. Ask when it makes sense (after the first cliffhanger), not at first launch.
+- `NotificationCenter` (`lib/app/`) decides what is planned, from the story and the settings, and plans it as soon as a wait begins, because the app may be closed at any moment. It takes the notification back when the wait is over or skipped. At most one is planned at a time. `NotificationService` (`lib/data/`) is the only code that talks to `flutter_local_notifications`, and tests give it a fake.
+- The package needs `compileSdk` 37, Android Gradle Plugin 9.1.1 (with Gradle 9.3.1), core library desugaring, the `RECEIVE_BOOT_COMPLETED` permission and two receivers in the manifest. It was checked at version 23.2.0.
 - **Do not use exact alarms.** On Android 14 and later the exact-alarm permission is off by default for new installs, and Google restricts the `USE_EXACT_ALARM` permission to alarm clock and calendar apps. A story notification can arrive a little late, so use an inexact schedule mode. [Android documentation](https://developer.android.com/about/versions/14/changes/schedule-exact-alarms).
-- **Night mode is opt-in.** Default is quiet hours (no notifications between 22:00 and 08:00 local time). The player can turn night mode on per character.
+- **Night mode is opt-in.** Default is quiet hours (no notifications between 22:00 and 08:00 local time). The player can turn night mode on per character, and change the hours. A notification that falls into quiet hours is moved to their end.
 - Server push (Firebase Cloud Messaging) is for later, when content updates or live events need it. The MVP does not need it.
 
 ## Saving

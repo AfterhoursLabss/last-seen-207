@@ -4,11 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:last_seen_207/app/app_navigator.dart';
 import 'package:last_seen_207/app/app_scope.dart';
 import 'package:last_seen_207/app/load_error_screen.dart';
+import 'package:last_seen_207/app/notification_center.dart';
 import 'package:last_seen_207/app/story_player.dart';
 import 'package:last_seen_207/app/theme/app_theme.dart';
+import 'package:last_seen_207/data/app_settings.dart';
 import 'package:last_seen_207/data/clip_player.dart';
 import 'package:last_seen_207/data/key_value_store.dart';
 import 'package:last_seen_207/data/media_resolver.dart';
+import 'package:last_seen_207/data/notification_service.dart';
 import 'package:last_seen_207/data/save_game.dart';
 import 'package:last_seen_207/data/save_store.dart';
 import 'package:last_seen_207/data/story_loader.dart';
@@ -26,6 +29,7 @@ final class AppDependencies {
   const AppDependencies({
     required this.bundle,
     required this.store,
+    required this.notifications,
     this.clock = const SystemClock(),
     this.rules = const GameRules(),
     this.makeClipPlayer = AssetClipPlayer.new,
@@ -36,6 +40,9 @@ final class AppDependencies {
 
   /// Where the save is kept.
   final KeyValueStore store;
+
+  /// Shows notifications on the phone.
+  final NotificationService notifications;
 
   /// Where the time comes from.
   final Clock clock;
@@ -65,9 +72,11 @@ class _LastSeenAppState extends State<LastSeenApp> {
   late final SaveStore _saves = SaveStore(widget.dependencies.store);
 
   late final ClipDeck _clips = ClipDeck(widget.dependencies.makeClipPlayer);
+  late final SettingsController _settings = SettingsController(
+    widget.dependencies.store,
+  );
 
-  StoryPlayer? _player;
-  MediaResolver _media = const MediaResolver({});
+  AppServices? _services;
   bool _isInCall = false;
   LoadError? _error;
 
@@ -81,7 +90,9 @@ class _LastSeenAppState extends State<LastSeenApp> {
   @override
   void dispose() {
     _lifecycle.dispose();
-    _player?.dispose();
+    _services?.notifications.dispose();
+    _services?.player.dispose();
+    _settings.dispose();
     _navigator.dispose();
     super.dispose();
   }
@@ -89,9 +100,10 @@ class _LastSeenAppState extends State<LastSeenApp> {
   Future<void> _load() async {
     setState(() => _error = null);
     final Story story;
+    final MediaResolver media;
     try {
       story = await StoryLoader(widget.dependencies.bundle).load();
-      _media = await MediaResolver.load(widget.dependencies.bundle);
+      media = await MediaResolver.load(widget.dependencies.bundle);
     } on Object {
       _fail(LoadError.story);
       return;
@@ -107,6 +119,7 @@ class _LastSeenAppState extends State<LastSeenApp> {
       if (save != null && !engine.canPlay(save.state)) {
         throw const DataFormatException('the save does not fit the story');
       }
+      await _settings.load();
     } on Object {
       _fail(LoadError.save);
       return;
@@ -114,9 +127,33 @@ class _LastSeenAppState extends State<LastSeenApp> {
     if (!mounted) return;
     final player = StoryPlayer(engine: engine, saves: _saves, save: save)
       ..addListener(_openCall);
-    setState(() => _player = player);
+    final notifications = NotificationCenter(
+      player: player,
+      settings: _settings,
+      service: widget.dependencies.notifications,
+    );
+    setState(
+      () => _services = AppServices(
+        player: player,
+        settings: _settings,
+        notifications: notifications,
+        navigator: _navigator,
+        media: media,
+        clips: _clips,
+      ),
+    );
     final state = WidgetsBinding.instance.lifecycleState;
     if (state == null || state == AppLifecycleState.resumed) player.resume();
+    final opened = await notifications.start(onOpened: _openThread);
+    if (opened != null) _openThread(opened);
+  }
+
+  /// Opens the chat of a notification that was tapped.
+  void _openThread(String threadId) {
+    final player = _services?.player;
+    if (player == null || _isInCall) return;
+    if (player.entriesOf(threadId).isEmpty) return;
+    _navigator.openThread(threadId);
   }
 
   void _fail(LoadError error) {
@@ -130,7 +167,7 @@ class _LastSeenAppState extends State<LastSeenApp> {
 
   /// Puts a call on top of whatever is on screen.
   void _openCall() {
-    final player = _player;
+    final player = _services?.player;
     final call = player?.call;
     if (player == null || call == null || _isInCall) return;
     _isInCall = true;
@@ -151,11 +188,12 @@ class _LastSeenAppState extends State<LastSeenApp> {
   void _onLifecycle(AppLifecycleState state) {
     switch (state) {
       case AppLifecycleState.resumed:
-        _player?.resume();
+        _services?.player.resume();
+        unawaited(_services?.notifications.refresh());
       case AppLifecycleState.hidden:
       case AppLifecycleState.paused:
       case AppLifecycleState.detached:
-        _player?.pause();
+        _services?.player.pause();
       case AppLifecycleState.inactive:
         break;
     }
@@ -163,7 +201,7 @@ class _LastSeenAppState extends State<LastSeenApp> {
 
   @override
   Widget build(BuildContext context) {
-    final player = _player;
+    final services = _services;
     final error = _error;
     return MaterialApp(
       title: 'Last Seen 2:07',
@@ -172,13 +210,10 @@ class _LastSeenAppState extends State<LastSeenApp> {
       navigatorKey: _navigator.key,
       builder: (context, child) => AnnotatedRegion(
         value: systemBars,
-        child: player == null
+        child: services == null
             ? child!
             : AppScope(
-                player: player,
-                navigator: _navigator,
-                media: _media,
-                clips: _clips,
+                services: services,
                 child: DefaultAssetBundle(
                   bundle: widget.dependencies.bundle,
                   child: child!,
@@ -191,7 +226,7 @@ class _LastSeenAppState extends State<LastSeenApp> {
               onRetry: _load,
               onStartOver: _startOver,
             )
-          : player == null
+          : services == null
           ? const _LoadingScreen()
           : const _Start(),
     );

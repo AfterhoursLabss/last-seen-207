@@ -1,14 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'tap_targets.dart';
+import 'visible_guidelines.dart';
 
-/// Checks the checker: it must still find targets that are too small.
+/// Checks the checkers: they must still find what is wrong.
 void main() {
-  Widget screen(double height, {double scroll = 0}) => MaterialApp(
+  Widget screen({
+    double height = 48,
+    Color color = Colors.black,
+    double scroll = 0,
+  }) => MaterialApp(
     home: Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(),
       body: SingleChildScrollView(
+        key: UniqueKey(),
         controller: ScrollController(initialScrollOffset: scroll),
         child: Column(
           children: [
@@ -21,6 +27,8 @@ void main() {
                 child: SizedBox(width: 100, height: height),
               ),
             ),
+            const SizedBox(height: 40),
+            Text('Some text to read', style: TextStyle(color: color)),
             const SizedBox(height: 2000),
           ],
         ),
@@ -30,7 +38,7 @@ void main() {
 
   testWidgets('a small target fails', (tester) async {
     final semantics = tester.ensureSemantics();
-    await tester.pumpWidget(screen(40));
+    await tester.pumpWidget(screen(height: 40));
     await expectLater(tester, doesNotMeetGuideline(const VisibleTapTargets()));
     semantics.dispose();
   });
@@ -39,11 +47,19 @@ void main() {
     tester,
   ) async {
     final semantics = tester.ensureSemantics();
-    await tester.pumpWidget(screen(48));
-    await expectLater(tester, meetsGuideline(const VisibleTapTargets()));
-    await tester.pumpWidget(const SizedBox());
-    await tester.pumpWidget(screen(48, scroll: 50));
-    await expectLater(tester, meetsGuideline(const VisibleTapTargets()));
+    for (final scroll in [0.0, 50.0]) {
+      await tester.pumpWidget(screen(scroll: scroll));
+      await expectLater(tester, meetsGuideline(const VisibleTapTargets()));
+    }
+    semantics.dispose();
+  });
+
+  testWidgets('pale text fails, and dark text passes', (tester) async {
+    final semantics = tester.ensureSemantics();
+    await tester.pumpWidget(screen(color: const Color(0xFFBBBBBB)));
+    await expectLater(tester, doesNotMeetGuideline(VisibleTextContrast()));
+    await tester.pumpWidget(screen());
+    await expectLater(tester, meetsGuideline(VisibleTextContrast()));
     semantics.dispose();
   });
 }

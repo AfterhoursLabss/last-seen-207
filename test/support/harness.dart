@@ -13,8 +13,9 @@ import 'package:last_seen_207/engine/story_engine.dart';
 
 import 'fake_bundle.dart';
 import 'fake_clip_player.dart';
+import 'fake_notifications.dart';
 import 'memory_store.dart';
-import 'tap_targets.dart';
+import 'visible_guidelines.dart';
 
 /// The phone sizes every screen must work at, in dp.
 const List<Size> phoneSizes = [Size(320, 640), Size(360, 800), Size(412, 915)];
@@ -52,7 +53,7 @@ void testEverySize(
 Future<void> expectAccessible(WidgetTester tester) async {
   await expectLater(tester, meetsGuideline(const VisibleTapTargets()));
   await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
-  await expectLater(tester, meetsGuideline(textContrastGuideline));
+  await expectLater(tester, meetsGuideline(VisibleTextContrast()));
 }
 
 /// Makes the test window a phone with a status bar and a gesture bar, and loads
@@ -127,7 +128,14 @@ class TesterClock implements Clock {
 
 /// The whole app, running in a test.
 class TestApp {
-  TestApp._(this.tester, this.store, this.bundle, this.clock, this.rules);
+  TestApp._(
+    this.tester,
+    this.store,
+    this.bundle,
+    this.clock,
+    this.rules,
+    this.notifications,
+  );
 
   /// Starts the app on a fresh phone.
   static Future<TestApp> start(
@@ -135,6 +143,7 @@ class TestApp {
     FakeBundle? bundle,
     MemoryStore? store,
     int gems = 10,
+    FakeNotifications? notifications,
   }) async {
     final app = TestApp._(
       tester,
@@ -142,6 +151,7 @@ class TestApp {
       bundle ?? FakeBundle.realStory(),
       TesterClock(tester),
       GameRules(startingGems: gems),
+      notifications ?? FakeNotifications(),
     );
     await app.launch();
     return app;
@@ -162,6 +172,9 @@ class TestApp {
   /// Prices and starting values.
   final GameRules rules;
 
+  /// The phone's notifications.
+  final FakeNotifications notifications;
+
   /// The sounds and films the app opened, by asset.
   final Map<String, FakeClipPlayer> clips = {};
 
@@ -180,6 +193,7 @@ class TestApp {
           store: store,
           clock: clock,
           rules: rules,
+          notifications: notifications,
           makeClipPlayer: (asset) => clips[asset] = FakeClipPlayer(
             isBroken: brokenClips.contains(asset),
           ),
@@ -201,6 +215,30 @@ class TestApp {
   Future<void> begin() async {
     await tester.tap(find.text('Start'));
     await tester.pump();
+  }
+
+  /// Leaves the app, like pressing home. It stays in memory.
+  Future<void> leave() async {
+    for (final state in [
+      AppLifecycleState.inactive,
+      AppLifecycleState.hidden,
+      AppLifecycleState.paused,
+    ]) {
+      tester.binding.handleAppLifecycleStateChanged(state);
+    }
+    await tester.pump();
+  }
+
+  /// Comes back after [leave].
+  Future<void> comeBack() async {
+    for (final state in [
+      AppLifecycleState.hidden,
+      AppLifecycleState.inactive,
+      AppLifecycleState.resumed,
+    ]) {
+      tester.binding.handleAppLifecycleStateChanged(state);
+    }
+    await settle();
   }
 
   /// Lets time pass until [finder] finds something.

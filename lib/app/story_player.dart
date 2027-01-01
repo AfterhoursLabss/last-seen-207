@@ -105,18 +105,10 @@ abstract final class Pauses {
 /// screen.
 class StoryPlayer extends ChangeNotifier {
   /// Creates a player that goes on from [save], or waits for [begin].
-  StoryPlayer({
-    required this.engine,
-    required this._saves,
-    this._save,
-    this.onWaitChanged,
-  });
+  StoryPlayer({required this.engine, required this._saves, this._save});
 
   /// The engine, and with it the story and the clock.
   final StoryEngine engine;
-
-  /// Called whenever a wait may have started or ended.
-  final VoidCallback? onWaitChanged;
 
   final SaveStore _saves;
 
@@ -215,7 +207,6 @@ class StoryPlayer extends ChangeNotifier {
     await _saves.clear();
     _save = null;
     _saveFailed = false;
-    onWaitChanged?.call();
     _notify();
   }
 
@@ -335,6 +326,19 @@ class StoryPlayer extends ChangeNotifier {
         return byTime != 0 ? byTime : a.$1.compareTo(b.$1);
       });
     return [for (final (_, summary) in indexed) summary];
+  }
+
+  /// Everyone who has written or called so far, in the order of the cast.
+  List<Character> get peopleMet {
+    if (!hasBegun) return const [];
+    final ids = {
+      for (final thread in story.threads.keys)
+        for (final entry in entriesOf(thread)) ?entry.from,
+    };
+    return [
+      for (final character in story.characters.values)
+        if (ids.contains(character.id)) character,
+    ];
   }
 
   /// The first episode in which a clue was found, or null.
@@ -503,7 +507,6 @@ class StoryPlayer extends ChangeNotifier {
             ),
       );
     }
-    onWaitChanged?.call();
     _notify();
   }
 

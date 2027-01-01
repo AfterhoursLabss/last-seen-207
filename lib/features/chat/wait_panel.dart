@@ -76,10 +76,7 @@ class _WaitPanelState extends State<WaitPanel> {
       children: [
         Text(widget.wait.node.label, style: AppText.bodyStrong),
         const SizedBox(height: Space.half),
-        Text(
-          'You can close the app. The story goes on when you come back.',
-          style: AppText.small,
-        ),
+        Text('You can close the app in the meantime.', style: AppText.small),
         const SizedBox(height: Space.x1),
         Wrap(
           alignment: WrapAlignment.spaceBetween,
