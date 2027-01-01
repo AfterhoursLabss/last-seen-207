@@ -50,8 +50,20 @@ void testEverySize(
 }
 
 /// Tap targets of 48 dp, labels on everything that can be tapped, readable
-/// text, and no title that is cut off.
+/// text, no title that is cut off, and no word that is broken in two.
 Future<void> expectAccessible(WidgetTester tester) async {
+  final texts = find.byType(RichText);
+  for (final text in tester.renderObjectList<RenderParagraph>(texts)) {
+    // An address in a licence has nowhere to break.
+    if (text.text.toPlainText().contains(RegExp('@|://'))) continue;
+    // The least width a text can have is that of its longest word.
+    final longestWord = text.getMinIntrinsicWidth(double.infinity);
+    expect(
+      longestWord,
+      lessThanOrEqualTo(text.constraints.maxWidth + 0.5),
+      reason: 'a word in "${text.text.toPlainText()}" does not fit on a line',
+    );
+  }
   final titles = find.descendant(
     of: find.byType(AppBar),
     matching: find.byType(RichText),

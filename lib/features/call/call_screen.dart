@@ -220,28 +220,7 @@ class _CallScreenState extends State<CallScreen>
   }
 
   Widget _buttons() => switch (_phase) {
-    _Phase.ringing => Row(
-      children: [
-        Expanded(
-          child: OutlinedButton(
-            style: const ButtonStyle(
-              minimumSize: WidgetStatePropertyAll(
-                Size(Sizes.tapTarget, Sizes.button),
-              ),
-            ),
-            onPressed: _postpone,
-            child: const Text('Not now', textAlign: TextAlign.center),
-          ),
-        ),
-        const SizedBox(width: Space.x2),
-        Expanded(
-          child: FilledButton(
-            onPressed: _answer,
-            child: const Text('Answer', textAlign: TextAlign.center),
-          ),
-        ),
-      ],
-    ),
+    _Phase.ringing => _RingingButtons(onPostpone: _postpone, onAnswer: _answer),
     _Phase.talking => SizedBox(
       width: double.infinity,
       child: FilledButton.icon(
@@ -479,6 +458,50 @@ class _Talking extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// "Not now" and "Answer", below each other when large text needs the room.
+class _RingingButtons extends StatelessWidget {
+  const _RingingButtons({required this.onPostpone, required this.onAnswer});
+
+  final VoidCallback onPostpone;
+  final VoidCallback onAnswer;
+
+  @override
+  Widget build(BuildContext context) {
+    final answer = FilledButton(
+      onPressed: onAnswer,
+      child: const Text('Answer', textAlign: TextAlign.center),
+    );
+    final postpone = OutlinedButton(
+      style: const ButtonStyle(
+        minimumSize: WidgetStatePropertyAll(
+          Size(Sizes.tapTarget, Sizes.button),
+        ),
+      ),
+      onPressed: onPostpone,
+      child: const Text('Not now', textAlign: TextAlign.center),
+    );
+    final pairWidth = MediaQuery.textScalerOf(context).scale(Sizes.buttonPair);
+    return LayoutBuilder(
+      builder: (context, space) => space.maxWidth < pairWidth
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                answer,
+                const SizedBox(height: Space.x1),
+                postpone,
+              ],
+            )
+          : Row(
+              children: [
+                Expanded(child: postpone),
+                const SizedBox(width: Space.x2),
+                Expanded(child: answer),
+              ],
+            ),
     );
   }
 }

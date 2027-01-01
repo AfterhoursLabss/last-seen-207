@@ -42,7 +42,7 @@ class EpisodeEndScreen extends StatelessWidget {
               Expanded(
                 child: Center(
                   child: ScrollArea(
-                    padding: const EdgeInsets.symmetric(horizontal: Space.x3),
+                    padding: const EdgeInsets.symmetric(horizontal: Space.x2),
                     child: Column(
                       children: [
                         Text(

@@ -127,16 +127,16 @@ class _ThreadTile extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Expanded(
-                        child: Text(thread.title, style: AppText.bodyStrong),
-                      ),
-                      const SizedBox(width: Space.x1),
-                      Padding(
-                        padding: const EdgeInsets.only(top: Space.half / 2),
-                        child: Text(
+                  SizedBox(
+                    width: double.infinity,
+                    // With large text the time goes below the name.
+                    child: Wrap(
+                      alignment: WrapAlignment.spaceBetween,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      spacing: Space.x1,
+                      children: [
+                        Text(thread.title, style: AppText.bodyStrong),
+                        Text(
                           formatMoment(
                             context,
                             summary.last.event.at,
@@ -144,8 +144,8 @@ class _ThreadTile extends StatelessWidget {
                           ),
                           style: AppText.small,
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,

@@ -106,6 +106,9 @@ abstract final class Sizes {
   /// Widest box for one character of a code.
   static const double digitBox = 56;
 
+  /// Two buttons fit side by side from this width on. It grows with the text.
+  static const double buttonPair = 184;
+
   /// The unread dot.
   static const double dot = 8;
 
