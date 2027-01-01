@@ -1,10 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:last_seen_207/app/app.dart';
+import 'package:last_seen_207/data/key_value_store.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
-  runApp(const LastSeenApp());
+  runApp(
+    LastSeenApp(
+      dependencies: AppDependencies(
+        bundle: rootBundle,
+        store: PreferencesStore(),
+      ),
+    ),
+  );
 }

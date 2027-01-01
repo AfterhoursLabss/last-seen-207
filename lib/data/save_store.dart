@@ -48,6 +48,9 @@ class SaveStore {
   }
 
   Future<void> _writeAll() async {
+    // Never finish before the caller has stored this future in [_writing], or
+    // a write that fails at once would block every later one.
+    await null;
     try {
       while (_next != null) {
         final save = _next!;

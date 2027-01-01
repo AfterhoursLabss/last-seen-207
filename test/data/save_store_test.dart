@@ -70,10 +70,23 @@ void main() {
 
   test('writes never overtake each other, and the newest wins', () async {
     memory.writeDelay = const Duration(milliseconds: 5);
-    final writes = [for (var i = 0; i < 10; i++) store.write(saveWith(i))];
-    await Future.wait(writes);
+    final first = store.write(saveWith(0));
+    await Future<void>.delayed(const Duration(milliseconds: 1));
+    await Future.wait([
+      first,
+      for (var i = 1; i < 10; i++) store.write(saveWith(i)),
+    ]);
     expect((await store.load())!.state.gems, 9);
     expect(memory.writes, hasLength(2));
+  });
+
+  test('a write that fails does not block the next one', () async {
+    final failing = _FailingStore();
+    final broken = SaveStore(failing);
+    await expectLater(broken.write(saveWith(1)), throwsStateError);
+    failing.isBroken = false;
+    await broken.write(saveWith(2));
+    expect((await broken.load())!.state.gems, 2);
   });
 
   test('a cleared save stays cleared, even during a write', () async {
@@ -113,4 +126,15 @@ void main() {
     await first.remove('save');
     expect(await PreferencesStore().read('save'), isNull);
   });
+}
+
+/// Fails at once, without waiting for anything.
+class _FailingStore extends MemoryStore {
+  bool isBroken = true;
+
+  @override
+  Future<void> write(String key, String value) {
+    if (isBroken) throw StateError('disk full');
+    return super.write(key, value);
+  }
 }
