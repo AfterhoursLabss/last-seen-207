@@ -77,7 +77,7 @@ Future<void> expectAccessible(WidgetTester tester) async {
   }
   await expectLater(tester, meetsGuideline(const VisibleTapTargets()));
   await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
-  await expectLater(tester, meetsGuideline(VisibleTextContrast()));
+  await expectLater(tester, meetsGuideline(const VisibleTextContrast()));
 }
 
 /// Makes the test window a phone with a status bar and a gesture bar, and loads

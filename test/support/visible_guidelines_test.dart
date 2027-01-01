@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'harness.dart';
 import 'visible_guidelines.dart';
 
 /// Checks the checkers: they must still find what is wrong.
@@ -57,9 +58,43 @@ void main() {
   testWidgets('pale text fails, and dark text passes', (tester) async {
     final semantics = tester.ensureSemantics();
     await tester.pumpWidget(screen(color: const Color(0xFFBBBBBB)));
-    await expectLater(tester, doesNotMeetGuideline(VisibleTextContrast()));
+    await expectLater(
+      tester,
+      doesNotMeetGuideline(const VisibleTextContrast()),
+    );
     await tester.pumpWidget(screen());
-    await expectLater(tester, meetsGuideline(VisibleTextContrast()));
+    await expectLater(tester, meetsGuideline(const VisibleTextContrast()));
+    semantics.dispose();
+  });
+
+  testWidgets('thin text is judged by its real colour', (tester) async {
+    final semantics = tester.ensureSemantics();
+    await usePhone(tester);
+    Widget thin(Color color) => MaterialApp(
+      home: ColoredBox(
+        color: Colors.white,
+        child: Center(
+          child: Text(
+            'Stuck? After 3 wrong tries you can skip it.',
+            style: TextStyle(
+              fontFamily: 'Figtree',
+              fontSize: 14,
+              fontWeight: FontWeight.normal,
+              decoration: TextDecoration.none,
+              color: color,
+            ),
+          ),
+        ),
+      ),
+    );
+    // 4.54:1, and then 4.29:1.
+    await tester.pumpWidget(thin(const Color(0xFF767676)));
+    await expectLater(tester, meetsGuideline(const VisibleTextContrast()));
+    await tester.pumpWidget(thin(const Color(0xFF7A7A7A)));
+    await expectLater(
+      tester,
+      doesNotMeetGuideline(const VisibleTextContrast()),
+    );
     semantics.dispose();
   });
 }
