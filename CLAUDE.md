@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 Rules for anyone (human or AI) working in this repo. Read this first, then `docs/GAME_PLAN.md` for the product,
-`docs/DATA_MODEL.md` for the story format and `docs/ARCHITECTURE.md` for how the app should be built.
+`docs/DATA_MODEL.md` for the story format and `docs/ARCHITECTURE.md` for how the app is built.
 
 ## What this is
 
@@ -12,11 +12,11 @@ cliffhangers. Some replies cost gems and open extra story. It is built by AfterH
 
 ## Where things stand
 
-Only the plan, the story data model, Episode 1 and the story checker exist. **There is no app yet.** The first job is
-to create the Flutter app at the repo root and build the MVP described in `docs/GAME_PLAN.md`, section 10:
-Episodes 1 and 2 playable, with the chat engine, one puzzle, one premium choice and real-time timers.
+The MVP described in `docs/GAME_PLAN.md`, section 10, is built: Episodes 1 and 2 are playable on Android. What was
+tested, and how, is in `docs/MVP_CHECKLIST.md`.
 
-Episode 2 is not written. Episodes 3 to 8 are outlined in the plan only. No voice, image or video files exist yet.
+Episode 2 is a draft that Mani still has to review. Episodes 3 to 8 are outlined in the plan only. No voice, image or
+video files exist yet, so the app shows their text. Next is the closed beta (plan, phase 3).
 
 ## Build order
 
@@ -47,7 +47,7 @@ cd tools && npm run check   # must say "Story OK." before every commit that touc
 cd tools && npm run media   # rewrite docs/MEDIA_LIST.md after changing a voice note, call or image
 ```
 
-Once the app exists, these must also pass before every commit:
+These must also pass before every commit:
 
 ```sh
 flutter analyze        # "No issues found!"
@@ -60,9 +60,8 @@ dart format lib test
 These are the starting choices. Change one on purpose, with the team, and update this file when you do.
 
 - **Flutter, Android first**, same as the other AfterHours apps. (The plan said "Flutter or React Native"; the repo
-  assumes Flutter.) The app lives at the repo root (`lib/`, `android/`, `test/`), not in a subfolder. Suggested first
-  command: `flutter create --org <reverse-domain> --platforms=android --project-name last_seen_207 .`
-  The application id is still open: Mani picks it (Savvo uses `com.oxvishall.savvo`). Ask before you choose one.
+  assumes Flutter.) The app lives at the repo root (`lib/`, `android/`, `test/`), not in a subfolder. The application id and
+  the namespace are `space.afterhourslabs.lastseen207`. They cannot change after the first release.
 - **Material widgets are fine here.** Savvo's "Cupertino only" rule is Savvo's, because Savvo also ships on iOS.
 - **Offline first.** The whole story runs on the phone. A server comes later for sync, purchase checks and content
   updates, and the app must still play without it.
@@ -101,7 +100,7 @@ Same as `savvo.app`.
   `--dart-define` or a gitignored file.
 - The checker and the tests must pass on every commit.
 
-## Code rules (for when the app exists)
+## Code rules
 
 - Feature-first layout (see `docs/ARCHITECTURE.md`). Models are immutable: `final` fields, `const` constructors,
   `copyWith`.
