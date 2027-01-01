@@ -103,6 +103,12 @@ class _ChatScreenState extends State<ChatScreen> {
         unread.firstOrNull;
   }
 
+  /// Whether another chat has something unread that is newer than this chat.
+  /// The end of an episode waits for it, as it can be the last line.
+  bool _hasNewerElsewhere(StoryPlayer player) => player.threads
+      .takeWhile((summary) => summary.thread.id != widget.threadId)
+      .any((summary) => summary.unread > 0);
+
   /// What the player can do now, or null while the story is running.
   /// [newElsewhere] is the chat that the bar at the top leads to.
   Widget? _panel(StoryPlayer player, String? newElsewhere) {
@@ -148,7 +154,7 @@ class _ChatScreenState extends State<ChatScreen> {
         key: ValueKey(status.node.id),
         child: WaitPanel(wait: status),
       ),
-      Ended() when newElsewhere == null => BottomPanel(
+      Ended() when !_hasNewerElsewhere(player) => BottomPanel(
         child: EndPanel(ending: status),
       ),
       _ => null,

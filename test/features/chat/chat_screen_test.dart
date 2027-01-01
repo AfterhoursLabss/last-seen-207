@@ -261,6 +261,43 @@ void main() {
     expect(find.text('Hello.'), findsOneWidget);
   });
 
+  testWidgets('the end waits for newer messages, not for older ones', (
+    tester,
+  ) async {
+    await usePhone(tester);
+    final app = await TestApp.start(
+      tester,
+      bundle: FakeBundle.story({
+        'start': message('An old line.', next: 'b'),
+        'b': message(
+          'The photo is old.',
+          from: 'dev',
+          thread: 'dev',
+          next: 'c',
+        ),
+        'c': message(
+          'Count the names.',
+          from: 'unknown',
+          thread: 'unknown',
+          next: 'end',
+        ),
+        'end': end(),
+      }),
+    );
+    await app.begin();
+    await app.waitFor(find.text('The photo is old.'));
+    await app.tap(find.text('Dev'));
+    await app.waitFor(find.text('Count the names.'));
+    await tester.pump(const Duration(seconds: 5));
+    await app.settle();
+    expect(find.text('Continue'), findsNothing);
+
+    // Anu's line is still unread, but it is older than this one.
+    await app.tap(find.text('Count the names.'));
+    expect(find.text('An old line.'), findsOneWidget);
+    expect(find.text('Continue'), findsOneWidget);
+  });
+
   testWidgets('of two other chats, the one that wrote first comes first', (
     tester,
   ) async {
