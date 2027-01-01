@@ -34,7 +34,7 @@ Do these in order, one logical commit each (or several), and tick them here as t
 7. [x] **Waits and notifications.** `resumeAt` in the save, local notification, quiet hours, night mode opt-in.
 8. [x] **Evidence Board.**
 9. [x] **Gems and premium options** with test gems only. Real Play Billing comes after the MVP works.
-10. [ ] **Episode 2.** Write it in `story/episodes/episode_02.json`, check it, then play it.
+10. [x] **Episode 2.** Write it in `story/episodes/episode_02.json`, check it, then play it.
 
 Then the closed beta (plan, phase 3).
 
