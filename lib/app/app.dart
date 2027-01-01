@@ -153,7 +153,11 @@ class _LastSeenAppState extends State<LastSeenApp> {
     final player = _services?.player;
     if (player == null || _isInCall) return;
     if (player.entriesOf(threadId).isEmpty) return;
-    _navigator.openThread(threadId);
+    if (player.isOpen(threadId)) {
+      _navigator.backToThread(threadId);
+    } else {
+      _navigator.openThread(threadId);
+    }
   }
 
   void _fail(LoadError error) {

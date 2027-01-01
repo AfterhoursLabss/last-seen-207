@@ -121,7 +121,10 @@ class StoryPlayer extends ChangeNotifier {
   bool _isActive = false;
   bool _isDisposed = false;
   bool _saveFailed = false;
-  String? _openThread;
+
+  /// The chat screens that are open, newest last. While one replaces another
+  /// both are here for a moment, and sometimes they show the same thread.
+  final List<String> _openThreads = [];
   Timer? _timer;
 
   /// The story being played.
@@ -203,7 +206,7 @@ class StoryPlayer extends ChangeNotifier {
     _call = null;
     _callPostponed = false;
     _callReturned = false;
-    _openThread = null;
+    _openThreads.clear();
     await _saves.clear();
     _save = null;
     _saveFailed = false;
@@ -277,17 +280,17 @@ class StoryPlayer extends ChangeNotifier {
 
   /// Marks a thread as being read, until [closeThread].
   void openThread(String threadId) {
-    _openThread = threadId;
+    _openThreads.add(threadId);
     if (_markOpenThreadRead()) _changed();
   }
 
   /// The player left the thread.
   void closeThread(String threadId) {
-    if (_openThread == threadId) _openThread = null;
+    _openThreads.remove(threadId);
   }
 
   /// Whether the thread is on screen now.
-  bool isOpen(String threadId) => _openThread == threadId;
+  bool isOpen(String threadId) => _openThreads.lastOrNull == threadId;
 
   /// The player looked at the Evidence Board.
   void markEvidenceSeen() {
@@ -484,7 +487,7 @@ class StoryPlayer extends ChangeNotifier {
   }
 
   bool _markOpenThreadRead() {
-    final threadId = _openThread;
+    final threadId = _openThreads.lastOrNull;
     if (threadId == null || !_isActive || !hasBegun) return false;
     final count = entriesOf(threadId).length;
     if (_save!.readCounts[threadId] == count) return false;

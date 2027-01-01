@@ -132,6 +132,24 @@ void main() {
     expect(player.threads.single.unread, 1);
   });
 
+  testWidgets('a chat stays open until its last screen is closed', (
+    tester,
+  ) async {
+    final player = await makePlayer(tester, twoLines);
+    player
+      ..begin()
+      ..openThread('anu')
+      ..openThread('anu')
+      ..closeThread('anu');
+    expect(player.isOpen('anu'), isTrue);
+    player
+      ..openThread('dev')
+      ..closeThread('anu');
+    expect(player.isOpen('dev'), isTrue);
+    player.closeThread('dev');
+    expect(player.isOpen('dev'), isFalse);
+  });
+
   testWidgets('a wait that ended while the app was closed goes on', (
     tester,
   ) async {

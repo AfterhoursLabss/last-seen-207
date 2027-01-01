@@ -140,6 +140,21 @@ void main() {
     expect(find.text('Messages'), findsWidgets);
   });
 
+  testWidgets('a notification for the chat that is open changes nothing', (
+    tester,
+  ) async {
+    final app = await startWaiting(tester, bundle: waitStory(seconds: 30));
+    await app.tap(find.text('Anu'));
+    app.notifications.tap('anu');
+    await app.settle();
+    await app.waitFor(find.text('Back.'));
+    await app.waitFor(find.text('Continue'));
+    await tester.pageBack();
+    await app.settle();
+    expect(find.text('Wait.'), findsNothing);
+    expect(find.bySemanticsLabel(RegExp('unread')), findsNothing);
+  });
+
   testWidgets('a notification can start the app in its chat', (tester) async {
     final app = await startWaiting(tester);
     await app.kill();
