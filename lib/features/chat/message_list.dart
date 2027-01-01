@@ -12,6 +12,7 @@ import 'package:last_seen_207/features/chat/keep_place_physics.dart';
 import 'package:last_seen_207/features/chat/photo.dart';
 import 'package:last_seen_207/features/chat/typing_indicator.dart';
 import 'package:last_seen_207/features/chat/voice_note.dart';
+import 'package:last_seen_207/features/evidence/evidence_screen.dart';
 import 'package:last_seen_207/shared/avatar.dart';
 
 /// Everything said in one thread, with the newest at the bottom.
@@ -231,6 +232,8 @@ class _EntryView extends StatelessWidget {
         return NoteLine(
           icon: Icons.push_pin_outlined,
           text: 'Added to the Evidence Board: ${item.title}',
+          onTap: () =>
+              AppScope.read(context).navigator.open(EvidenceScreen(clue: item)),
         );
       case EventKind.solved:
       case EventKind.skipped:

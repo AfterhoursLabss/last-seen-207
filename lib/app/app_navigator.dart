@@ -6,6 +6,9 @@ enum HomeTab {
   /// The inbox.
   messages,
 
+  /// The Evidence Board.
+  evidence,
+
   /// The episode list.
   episodes,
 
