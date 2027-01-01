@@ -47,8 +47,9 @@ class NotificationCenter extends ChangeNotifier {
     try {
       threadId = await _service.start(onOpened: onOpened);
       _isAllowed = await _service.isAllowed();
-    } on Object {
+    } on Object catch (error) {
       // The story plays without notifications too.
+      debugPrint('notifications do not work: $error');
       return null;
     }
     if (_isDisposed) return null;

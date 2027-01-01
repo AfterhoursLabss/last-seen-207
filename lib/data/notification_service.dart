@@ -71,6 +71,10 @@ final class AndroidNotificationService implements NotificationService {
   /// Creates the service.
   AndroidNotificationService();
 
+  /// The icon in `android/app/src/main/res/drawable`. `res/raw/keep.xml` keeps
+  /// it in the release build.
+  static const String icon = 'ic_notification';
+
   static const int _id = 207;
 
   final FlutterLocalNotificationsPlugin _plugin =
@@ -85,7 +89,7 @@ final class AndroidNotificationService implements NotificationService {
   Future<String?> start({required ValueChanged<String> onOpened}) async {
     await _plugin.initialize(
       settings: const InitializationSettings(
-        android: AndroidInitializationSettings('ic_notification'),
+        android: AndroidInitializationSettings(icon),
       ),
       onDidReceiveNotificationResponse: (response) {
         final threadId = response.payload;
