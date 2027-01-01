@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:last_seen_207/app/theme/page_transition.dart';
 import 'package:last_seen_207/app/theme/tokens.dart';
 
 /// Font families bundled with the app.
@@ -61,6 +62,16 @@ abstract final class AppText {
   /// Secondary text.
   static final TextStyle small = _figtree(14, 20, color: AppColors.mist);
 
+  /// A running clock. Every digit is equally wide, so it does not jitter.
+  static final TextStyle countdown = _figtree(
+    24,
+    32,
+    weight: FontWeight.w600,
+  ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]);
+
+  /// Labels under the tab icons. The smallest text in the app.
+  static final TextStyle tab = _figtree(12, 16, weight: FontWeight.w600);
+
   /// Secondary text that must stand out.
   static final TextStyle smallStrong = _figtree(
     14,
@@ -112,6 +123,9 @@ ThemeData buildAppTheme() {
     scaffoldBackgroundColor: AppColors.ink,
     canvasColor: AppColors.ink,
     splashFactory: InkRipple.splashFactory,
+    pageTransitionsTheme: const PageTransitionsTheme(
+      builders: {TargetPlatform.android: FadePageTransitionsBuilder()},
+    ),
     materialTapTargetSize: MaterialTapTargetSize.padded,
     visualDensity: VisualDensity.standard,
     textTheme: TextTheme(
@@ -199,7 +213,7 @@ ThemeData buildAppTheme() {
       elevation: 0,
       indicatorColor: AppColors.liquid,
       labelTextStyle: WidgetStateProperty.resolveWith(
-        (states) => AppText.small.copyWith(
+        (states) => AppText.tab.copyWith(
           color: states.contains(WidgetState.selected)
               ? AppColors.paper
               : AppColors.mist,
@@ -253,9 +267,6 @@ const SystemUiOverlayStyle systemBars = SystemUiOverlayStyle(
 final ButtonStyle quietButtonStyle = FilledButton.styleFrom(
   backgroundColor: AppColors.liquid,
   foregroundColor: AppColors.paper,
-  disabledBackgroundColor: AppColors.dusk,
-  disabledForegroundColor: AppColors.mist,
-  minimumSize: const Size(Sizes.tapTarget, Sizes.tapTarget),
 );
 
 /// Contrast ratio between two colours, from 1 to 21 (WCAG 2).

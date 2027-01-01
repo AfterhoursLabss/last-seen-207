@@ -84,6 +84,9 @@ abstract final class Sizes {
   /// Height of the main buttons.
   static const double button = 56;
 
+  /// Height of the chat header, which has two lines of text.
+  static const double chatHeader = 64;
+
   /// Small icons that sit inside a line of text.
   static const double iconSmall = 16;
 
