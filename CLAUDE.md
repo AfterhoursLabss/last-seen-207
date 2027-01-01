@@ -22,7 +22,7 @@ Episode 2 is not written. Episodes 3 to 8 are outlined in the plan only. No voic
 
 Do these in order, one logical commit each (or several), and tick them here as they land.
 
-1. [ ] **App shell.** `flutter create` at the root, theme tokens, fonts, an empty home screen. Turn on the
+1. [x] **App shell.** `flutter create` at the root, theme tokens, fonts, an empty home screen. Turn on the
    `public_member_api_docs` lint in `analysis_options.yaml`. `flutter analyze` and `flutter test` pass.
 2. [ ] **Engine (pure Dart).** Models, loader for the JSON in `story/`, conditions, effects, `StoryEngine`, `Clock`.
    Tests that walk every episode to an `end` and play a scripted walkthrough of Episode 1.
