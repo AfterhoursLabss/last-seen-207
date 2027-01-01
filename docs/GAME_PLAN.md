@@ -84,10 +84,14 @@ Each episode is about 15–25 minutes of play spread across a real-time schedule
 - **Cliffhanger:** her phone goes silent. Then a message from her number: *"She's fine. Stop texting."* Her last message said she was alone.
 
 ### Episode 2: "Wrong Number"
-- Dev joins, furious. He thinks you know something.
-- You get a photo Anu took inside the building: a dormitory wall with a name scratched out.
-- **Puzzle 1:** match the photo against the old school website's archived pages to find which dormitory it is.
-- **Cliffhanger:** the scratched name is *Karthik*, and a timestamp shows the photo was taken 9 years ago, not today.
+- Dev joins, furious. At 2:34 Anu's phone sent him a contact card: your number, under the name Karthik. Her location had already stopped at 2:29, so it was not Anu who sent it.
+- Choices: tell Dev the truth, tell him about *"She's fine. Stop texting."* or hide it, and tell the group about Unknown Number or not. Lies to Dev come out later.
+- Dev starts the group "Find Anu" with Riya.
+- **Premium choice:** why Anu really went. An unsigned letter told her to look in the warden's register.
+- **Puzzle 1:** put the events of the night in order.
+- You get a photo from Anu's phone, sent at 1:52 and delivered an hour late: a dormitory wall with a name scratched out. Unknown Number says to show it to the others.
+- **Puzzle 2:** match the photo against the old school website's archived pages to find which dormitory it is.
+- **Cliffhanger:** the scratched name is *Karthik*, and a timestamp shows the photo was taken 9 years ago, not today. It was taken at 2:07 a.m.
 
 ### Episode 3: "The Warden"
 - You contact Mrs. Rao. She recognises Karthik's old number on the caller ID and goes quiet.
