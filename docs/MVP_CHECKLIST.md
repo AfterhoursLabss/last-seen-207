@@ -249,4 +249,5 @@ yet.
   *done. It led to the last commits on the branch: the end of an episode, clips that are tapped quickly, quiet nights, load errors, and the way out of a puzzle.*
 - [x] H12. Docs match the app: `CLAUDE.md` steps ticked, README, ARCHITECTURE and MANI_TODO updated.
   *review.*
-- [ ] H13. `mvp` is pushed and a pull request to `main` is open.
+- [x] H13. `mvp` is pushed and a pull request to `main` is open.
+  *pull request #1.*
