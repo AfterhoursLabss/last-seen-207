@@ -31,7 +31,7 @@ Do these in order, one logical commit each (or several), and tick them here as t
 5. [x] **Media with fallbacks.** Voice note player, image viewer, call screen with captions. Every one works with the
    file missing.
 6. [x] **Puzzles.** Code first (Episode 1 uses it), then order and choose. Hints, skip after the allowed attempts.
-7. [ ] **Waits and notifications.** `resumeAt` in the save, local notification, quiet hours, night mode opt-in.
+7. [x] **Waits and notifications.** `resumeAt` in the save, local notification, quiet hours, night mode opt-in.
 8. [ ] **Evidence Board.**
 9. [ ] **Gems and premium options** with test gems only. Real Play Billing comes after the MVP works.
 10. [ ] **Episode 2.** Write it in `story/episodes/episode_02.json`, check it, then play it.
