@@ -1,0 +1,26 @@
+{
+  "ev_voice_0207": {
+    "title": "Voice message, 2:07 a.m.",
+    "description": "Anu whispers that they are already inside and begs you not to call the police. She believes she has reached Karthik."
+  },
+  "ev_number_source": {
+    "title": "The number that never lapsed",
+    "description": "Karthik's number came from the old warden's register, and someone has kept the SIM alive for nine years."
+  },
+  "ev_location_pin": {
+    "title": "Anu's last location",
+    "description": "Her shared location stopped updating on the hill road below Marigold Hall."
+  },
+  "ev_overheard": {
+    "title": "What Anu overheard",
+    "description": "Two car doors, then a man saying to check the records room first. An older voice answered. Anu thinks she has heard it before."
+  },
+  "ev_gate_plaque": {
+    "title": "The brass plaque",
+    "description": "A weathered plaque on the front pillar reads MARIGOLD HALL, EST. MCMLVIII. The side-gate padlock uses the year the school began."
+  },
+  "ev_cold_message": {
+    "title": "A message from Anu's number",
+    "description": "\"She's fine. Stop texting.\" Anu had just said she was alone, and she would never write about herself in the third person."
+  }
+}
