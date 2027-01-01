@@ -232,8 +232,10 @@ void main() {
     await type(app, '1111');
     await app.tap(submit);
     expect(find.textContaining('After 1 more wrong try'), findsOneWidget);
+    expect(find.textContaining('or skip it below'), findsNothing);
     await type(app, '2222');
     await app.tap(submit);
+    expect(find.textContaining('or skip it below'), findsOneWidget);
     await app.tap(find.text('Skip this puzzle'));
     expect(find.text('You skipped it: The side-gate padlock'), findsOneWidget);
     await app.waitFor(find.text('Never mind.'));

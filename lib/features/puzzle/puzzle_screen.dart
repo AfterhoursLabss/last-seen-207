@@ -14,6 +14,7 @@ import 'package:last_seen_207/features/puzzle/puzzle_help.dart';
 import 'package:last_seen_207/features/shop/gem_chip.dart';
 import 'package:last_seen_207/features/shop/spend_sheets.dart';
 import 'package:last_seen_207/shared/content_width.dart';
+import 'package:last_seen_207/shared/scroll_area.dart';
 
 /// A puzzle on its own screen, with hints and a way out.
 class PuzzleScreen extends StatefulWidget {
@@ -123,7 +124,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
       ),
       body: SafeArea(
         top: false,
-        child: SingleChildScrollView(
+        child: ScrollArea(
           padding: const EdgeInsets.all(Space.x2),
           child: ContentWidth(
             child: Column(
@@ -139,7 +140,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
                 _input(puzzle),
                 if (_wasWrong) ...[
                   const SizedBox(height: Space.x2),
-                  const _WrongLine(),
+                  _WrongLine(canSkip: _status.canSkip),
                 ],
                 const SizedBox(height: Space.x3),
                 FilledButton(
@@ -178,7 +179,10 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
 }
 
 class _WrongLine extends StatelessWidget {
-  const _WrongLine();
+  const _WrongLine({required this.canSkip});
+
+  /// Whether to point at the way out. It can be out of sight.
+  final bool canSkip;
 
   @override
   Widget build(BuildContext context) => Semantics(
@@ -197,7 +201,9 @@ class _WrongLine extends StatelessWidget {
         const SizedBox(width: Space.x1),
         Expanded(
           child: Text(
-            "That isn't it. Look again, and try once more.",
+            canSkip
+                ? "That isn't it. Try again, or skip it below."
+                : "That isn't it. Look again, and try once more.",
             style: AppText.bodyStrong,
           ),
         ),
