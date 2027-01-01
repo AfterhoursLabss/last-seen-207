@@ -27,7 +27,7 @@ Do these in order, one logical commit each (or several), and tick them here as t
 2. [x] **Engine (pure Dart).** Models, loader for the JSON in `story/`, conditions, effects, `StoryEngine`, `Clock`.
    Tests that walk every episode to an `end` and play a scripted walkthrough of Episode 1.
 3. [x] **Save game** in `shared_preferences`, with a `saveVersion`.
-4. [ ] **Inbox and chat screens.** Bubbles, typing indicator, system lines, reply bar. Episode 1 playable with text only.
+4. [x] **Inbox and chat screens.** Bubbles, typing indicator, system lines, reply bar. Episode 1 playable with text only.
 5. [ ] **Media with fallbacks.** Voice note player, image viewer, call screen with captions. Every one works with the
    file missing.
 6. [ ] **Puzzles.** Code first (Episode 1 uses it), then order and choose. Hints, skip after the allowed attempts.
