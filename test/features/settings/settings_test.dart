@@ -241,6 +241,23 @@ void main() {
       expect(find.textContaining('Notifications are off'), findsOneWidget);
     });
 
+    testWidgets('quiet nights are only promised while they are on', (
+      tester,
+    ) async {
+      await usePhone(tester);
+      final app = await finish(tester);
+      expect(find.textContaining('Nights stay quiet.'), findsOneWidget);
+      await app.tap(find.text('Back to messages'));
+      await app.tap(find.text('Settings'));
+      await app.tap(find.text('Quiet hours'));
+      await app.tap(find.text('Episodes'));
+      await app.tap(find.text('See how it ended'));
+      expect(find.text('Turn on notifications'), findsOneWidget);
+      expect(find.textContaining('Nights stay quiet.'), findsNothing);
+      await app.tap(find.text('Turn on notifications'));
+      expect(find.text('Notifications are on.'), findsOneWidget);
+    });
+
     testWidgets('nothing is offered when the phone already allows it', (
       tester,
     ) async {

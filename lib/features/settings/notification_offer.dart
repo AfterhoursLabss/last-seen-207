@@ -15,12 +15,17 @@ class NotificationOffer extends StatefulWidget {
 class _NotificationOfferState extends State<NotificationOffer> {
   String? _answer;
 
+  /// Only true while quiet hours are on.
+  String get _nights => AppScope.read(context).settings.value.quietHours.isOn
+      ? ' Nights stay quiet.'
+      : '';
+
   Future<void> _accept() async {
     final isOn = await AppScope.read(context).notifications.turnOn();
     if (!mounted) return;
     setState(
       () => _answer = isOn
-          ? 'Notifications are on. Nights stay quiet.'
+          ? 'Notifications are on.$_nights'
           : 'Notifications are off. You can turn them on in the settings.',
     );
   }
@@ -49,7 +54,7 @@ class _NotificationOfferState extends State<NotificationOffer> {
           const SizedBox(height: Space.half),
           Text(
             'People in the story need time to answer. A notification tells you '
-            'when they do. Nights stay quiet.',
+            'when they do.$_nights',
             style: AppText.small,
           ),
           const SizedBox(height: Space.x2),
