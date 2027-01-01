@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The status bar icon. Android only uses its shape. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M2.60,14.12 A10.00,10.00 0 1,1 9.88,21.40 Q5.81,20.39 2.10,21.70 Q3.81,18.97 2.60,14.12 Z M12.54,10.66 L16.87,5.85 A0.52,0.52 0 0,1 17.64,6.55 L14.81,9.69 L16.87,8.66 A0.68,0.68 0 0,1 17.47,9.88 L13.35,11.94 A1.04,1.04 0 1,1 12.54,10.66 Z" />
+</vector>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The same values as lib/app/theme/tokens.dart. -->
+<resources>
+    <color name="ink">#FF15142B</color>
+    <color name="moon">#FFFFD27A</color>
+</resources>
