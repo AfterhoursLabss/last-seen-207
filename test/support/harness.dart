@@ -14,6 +14,7 @@ import 'package:last_seen_207/engine/story_engine.dart';
 import 'fake_bundle.dart';
 import 'fake_clip_player.dart';
 import 'memory_store.dart';
+import 'tap_targets.dart';
 
 /// The phone sizes every screen must work at, in dp.
 const List<Size> phoneSizes = [Size(320, 640), Size(360, 800), Size(412, 915)];
@@ -49,7 +50,7 @@ void testEverySize(
 /// Tap targets of 48 dp, labels on everything that can be tapped, and readable
 /// text.
 Future<void> expectAccessible(WidgetTester tester) async {
-  await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+  await expectLater(tester, meetsGuideline(const VisibleTapTargets()));
   await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
   await expectLater(tester, meetsGuideline(textContrastGuideline));
 }

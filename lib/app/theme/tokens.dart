@@ -103,6 +103,9 @@ abstract final class Sizes {
   /// The avatar on a call screen.
   static const double avatarLarge = 96;
 
+  /// Widest box for one character of a code.
+  static const double digitBox = 56;
+
   /// The unread dot.
   static const double dot = 8;
 

@@ -123,6 +123,7 @@ class StoryPlayer extends ChangeNotifier {
   SaveGame? _save;
   Typing? _typing;
   CallNode? _call;
+  (String, PuzzleAnswer)? _draft;
   bool _callPostponed = false;
   bool _callReturned = false;
   bool _isActive = false;
@@ -206,6 +207,7 @@ class StoryPlayer extends ChangeNotifier {
   /// Deletes all progress, and goes back to the first launch.
   Future<void> reset() async {
     _stopTimer();
+    _draft = null;
     _call = null;
     _callPostponed = false;
     _callReturned = false;
@@ -233,6 +235,14 @@ class StoryPlayer extends ChangeNotifier {
   /// Answers a puzzle.
   ActionResult answer(String nodeId, PuzzleAnswer answer) =>
       _act(engine.answer(state, nodeId, answer));
+
+  /// What the player had put in before leaving a puzzle to look something up.
+  PuzzleAnswer? draftOf(String nodeId) =>
+      _draft?.$1 == nodeId ? _draft?.$2 : null;
+
+  /// Keeps an unfinished answer until the puzzle is opened again.
+  void keepDraft(String nodeId, PuzzleAnswer answer) =>
+      _draft = (nodeId, answer);
 
   /// Shows the next hint.
   ActionResult showHint(String nodeId) => _act(engine.showHint(state, nodeId));

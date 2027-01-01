@@ -13,6 +13,7 @@ import 'package:last_seen_207/features/chat/reply_panel.dart';
 import 'package:last_seen_207/features/chat/typing_indicator.dart';
 import 'package:last_seen_207/features/chat/wait_panel.dart';
 import 'package:last_seen_207/features/episodes/end_panel.dart';
+import 'package:last_seen_207/features/puzzle/puzzle_panel.dart';
 import 'package:last_seen_207/shared/avatar.dart';
 import 'package:last_seen_207/shared/bottom_panel.dart';
 import 'package:last_seen_207/shared/previews.dart';
@@ -116,6 +117,8 @@ class _ChatScreenState extends State<ChatScreen> {
               ? status.node.label
               : missedCall != null
               ? 'You missed a call'
+              : status is AwaitingPuzzle
+              ? 'A puzzle is waiting for you'
               : 'Waiting for your reply',
           onTap: () => AppScope.read(context).navigator.openThread(threadId),
         ),
@@ -128,6 +131,10 @@ class _ChatScreenState extends State<ChatScreen> {
       AwaitingChoice() => BottomPanel(
         key: ValueKey(status.node.id),
         child: ReplyPanel(choice: status),
+      ),
+      AwaitingPuzzle() => BottomPanel(
+        key: ValueKey(status.node.id),
+        child: PuzzlePanel(status: status),
       ),
       Waiting() => BottomPanel(
         key: ValueKey(status.node.id),
