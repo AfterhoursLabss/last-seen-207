@@ -292,8 +292,16 @@ void main() {
     await app.settle();
     expect(find.text('Continue'), findsNothing);
 
+    await tester.pageBack();
+    await app.settle();
+    expect(find.text('Continue'), findsNothing);
+
     // Anu's line is still unread, but it is older than this one.
     await app.tap(find.text('Count the names.'));
+    expect(find.text('An old line.'), findsOneWidget);
+    expect(find.text('Continue'), findsOneWidget);
+    await tester.pageBack();
+    await app.settle();
     expect(find.text('An old line.'), findsOneWidget);
     expect(find.text('Continue'), findsOneWidget);
   });

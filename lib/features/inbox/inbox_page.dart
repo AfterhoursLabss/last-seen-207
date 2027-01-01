@@ -46,13 +46,14 @@ class InboxPage extends StatelessWidget {
 
   /// What is going on, when it is not a chat that needs the player.
   Widget? _nowCard(StoryPlayer player, List<ThreadSummary> threads) {
-    final hasUnread = threads.any((summary) => summary.unread > 0);
     final missedCall = player.missedCall;
     final child = missedCall != null
         ? MissedCallPanel(call: missedCall)
         : switch (player.status) {
             final Waiting wait => WaitPanel(wait: wait),
-            final Ended ending when !hasUnread => EndPanel(ending: ending),
+            // The newest line can be the last one of the episode: read it first.
+            final Ended ending when threads.firstOrNull?.unread == 0 =>
+              EndPanel(ending: ending),
             _ => null,
           };
     if (child == null) return null;
