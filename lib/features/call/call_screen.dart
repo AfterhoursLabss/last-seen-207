@@ -12,6 +12,7 @@ import 'package:last_seen_207/features/call/captions.dart';
 import 'package:last_seen_207/shared/avatar.dart';
 import 'package:last_seen_207/shared/content_width.dart';
 import 'package:last_seen_207/shared/durations.dart';
+import 'package:last_seen_207/shared/text_growth.dart';
 
 enum _Phase { ringing, talking, ended }
 
@@ -385,7 +386,7 @@ class _Talking extends StatelessWidget {
     final isRoomy =
         picture == null &&
         MediaQuery.sizeOf(context).height >
-            MediaQuery.textScalerOf(context).scale(Sizes.roomyHeight);
+            Sizes.roomyHeight * textGrowth(context);
     return Column(
       children: [
         if (isRoomy)
@@ -484,7 +485,7 @@ class _RingingButtons extends StatelessWidget {
       onPressed: onPostpone,
       child: const Text('Not now', textAlign: TextAlign.center),
     );
-    final pairWidth = MediaQuery.textScalerOf(context).scale(Sizes.buttonPair);
+    final pairWidth = Sizes.buttonPair * textGrowth(context);
     return LayoutBuilder(
       builder: (context, space) => space.maxWidth < pairWidth
           ? Column(

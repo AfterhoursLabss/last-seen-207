@@ -1,8 +1,11 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:last_seen_207/app/theme/app_theme.dart';
 import 'package:last_seen_207/app/theme/tokens.dart';
 import 'package:last_seen_207/engine/puzzle.dart';
+import 'package:last_seen_207/shared/text_growth.dart';
 
 /// Where the player types a code: one box for each character when the length
 /// is known, and a plain field when it is not.
@@ -148,9 +151,7 @@ class _Box extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     constraints: const BoxConstraints(maxWidth: Sizes.digitBox),
-    height: MediaQuery.textScalerOf(
-      context,
-    ).clamp(maxScaleFactor: 1.5).scale(Sizes.digitBox),
+    height: Sizes.digitBox * min(textGrowth(context), 1.5),
     alignment: Alignment.center,
     decoration: BoxDecoration(
       color: AppColors.dusk,
