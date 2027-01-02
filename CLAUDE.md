@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 Rules for anyone (human or AI) working in this repo. Read this first, then `docs/GAME_PLAN.md` for the product,
-`docs/DATA_MODEL.md` for the story format and `docs/ARCHITECTURE.md` for how the app should be built.
+`docs/DATA_MODEL.md` for the story format and `docs/ARCHITECTURE.md` for how the app is built.
 
 ## What this is
 
@@ -12,29 +12,29 @@ cliffhangers. Some replies cost gems and open extra story. It is built by AfterH
 
 ## Where things stand
 
-Only the plan, the story data model, Episode 1 and the story checker exist. **There is no app yet.** The first job is
-to create the Flutter app at the repo root and build the MVP described in `docs/GAME_PLAN.md`, section 10:
-Episodes 1 and 2 playable, with the chat engine, one puzzle, one premium choice and real-time timers.
+The MVP described in `docs/GAME_PLAN.md`, section 10, is built: Episodes 1 and 2 are playable on Android. What was
+tested, and how, is in `docs/MVP_CHECKLIST.md`.
 
-Episode 2 is not written. Episodes 3 to 8 are outlined in the plan only. No voice, image or video files exist yet.
+Episode 2 is a draft that Mani still has to review. Episodes 3 to 8 are outlined in the plan only. No voice, image or
+video files exist yet, so the app shows their text. Next is the closed beta (plan, phase 3).
 
 ## Build order
 
 Do these in order, one logical commit each (or several), and tick them here as they land.
 
-1. [ ] **App shell.** `flutter create` at the root, theme tokens, fonts, an empty home screen. Turn on the
+1. [x] **App shell.** `flutter create` at the root, theme tokens, fonts, an empty home screen. Turn on the
    `public_member_api_docs` lint in `analysis_options.yaml`. `flutter analyze` and `flutter test` pass.
-2. [ ] **Engine (pure Dart).** Models, loader for the JSON in `story/`, conditions, effects, `StoryEngine`, `Clock`.
+2. [x] **Engine (pure Dart).** Models, loader for the JSON in `story/`, conditions, effects, `StoryEngine`, `Clock`.
    Tests that walk every episode to an `end` and play a scripted walkthrough of Episode 1.
-3. [ ] **Save game** in `shared_preferences`, with a `saveVersion`.
-4. [ ] **Inbox and chat screens.** Bubbles, typing indicator, system lines, reply bar. Episode 1 playable with text only.
-5. [ ] **Media with fallbacks.** Voice note player, image viewer, call screen with captions. Every one works with the
+3. [x] **Save game** in `shared_preferences`, with a `saveVersion`.
+4. [x] **Inbox and chat screens.** Bubbles, typing indicator, system lines, reply bar. Episode 1 playable with text only.
+5. [x] **Media with fallbacks.** Voice note player, image viewer, call screen with captions. Every one works with the
    file missing.
-6. [ ] **Puzzles.** Code first (Episode 1 uses it), then order and choose. Hints, skip after the allowed attempts.
-7. [ ] **Waits and notifications.** `resumeAt` in the save, local notification, quiet hours, night mode opt-in.
-8. [ ] **Evidence Board.**
-9. [ ] **Gems and premium options** with test gems only. Real Play Billing comes after the MVP works.
-10. [ ] **Episode 2.** Write it in `story/episodes/episode_02.json`, check it, then play it.
+6. [x] **Puzzles.** Code first (Episode 1 uses it), then order and choose. Hints, skip after the allowed attempts.
+7. [x] **Waits and notifications.** `resumeAt` in the save, local notification, quiet hours, night mode opt-in.
+8. [x] **Evidence Board.**
+9. [x] **Gems and premium options** with test gems only. Real Play Billing comes after the MVP works.
+10. [x] **Episode 2.** Write it in `story/episodes/episode_02.json`, check it, then play it.
 
 Then the closed beta (plan, phase 3).
 
@@ -47,7 +47,7 @@ cd tools && npm run check   # must say "Story OK." before every commit that touc
 cd tools && npm run media   # rewrite docs/MEDIA_LIST.md after changing a voice note, call or image
 ```
 
-Once the app exists, these must also pass before every commit:
+These must also pass before every commit:
 
 ```sh
 flutter analyze        # "No issues found!"
@@ -60,9 +60,8 @@ dart format lib test
 These are the starting choices. Change one on purpose, with the team, and update this file when you do.
 
 - **Flutter, Android first**, same as the other AfterHours apps. (The plan said "Flutter or React Native"; the repo
-  assumes Flutter.) The app lives at the repo root (`lib/`, `android/`, `test/`), not in a subfolder. Suggested first
-  command: `flutter create --org <reverse-domain> --platforms=android --project-name last_seen_207 .`
-  The application id is still open: Mani picks it (Savvo uses `com.oxvishall.savvo`). Ask before you choose one.
+  assumes Flutter.) The app lives at the repo root (`lib/`, `android/`, `test/`), not in a subfolder. The application id and
+  the namespace are `space.afterhourslabs.lastseen207`. They cannot change after the first release.
 - **Material widgets are fine here.** Savvo's "Cupertino only" rule is Savvo's, because Savvo also ships on iOS.
 - **Offline first.** The whole story runs on the phone. A server comes later for sync, purchase checks and content
   updates, and the app must still play without it.
@@ -101,7 +100,7 @@ Same as `savvo.app`.
   `--dart-define` or a gitignored file.
 - The checker and the tests must pass on every commit.
 
-## Code rules (for when the app exists)
+## Code rules
 
 - Feature-first layout (see `docs/ARCHITECTURE.md`). Models are immutable: `final` fields, `const` constructors,
   `copyWith`.

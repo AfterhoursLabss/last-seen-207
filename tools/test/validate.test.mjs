@@ -85,6 +85,6 @@ test('reports an unknown field against the schema', () => {
 
 test('collects the audio and image files the story needs', () => {
   const { media } = validateStory(fresh());
-  assert.deepEqual(media.audio.map((a) => a.clip), ['ep01_anu_001', 'ep01_anu_002']);
-  assert.deepEqual(media.images.map((i) => i.asset), ['ep01_plaque']);
+  assert.deepEqual(media.audio.map((a) => a.clip), ['ep01_anu_001', 'ep01_anu_002', 'ep02_dev_001']);
+  assert.deepEqual(media.images.map((i) => i.asset), ['ep01_plaque', 'ep02_letter', 'ep02_dormitory']);
 });

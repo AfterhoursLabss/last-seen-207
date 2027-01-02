@@ -1,0 +1,47 @@
+name: last_seen_207
+description: "Last Seen 2:07, a real-time chat thriller for Android."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.12.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_local_notifications: ^23.2.0
+  shared_preferences: ^2.5.6
+  timezone: ^0.11.2
+  video_player: ^2.14.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  shared_preferences_platform_interface: ^2.4.2
+
+flutter:
+  uses-material-design: true
+
+  # The story and its media are read from where they live, so there is one copy.
+  # Asset folders are not recursive, and each one must exist.
+  assets:
+    - story/characters.json
+    - story/threads.json
+    - story/evidence.json
+    - story/episodes/
+    - assets/audio/
+    - assets/video/
+    - assets/images/
+    - assets/fonts/OFL-Figtree.txt
+    - assets/fonts/OFL-TenorSans.txt
+
+  # Both are OFL. Figtree has a variable weight and is used for text.
+  # Tenor Sans has one weight and is used for headings.
+  fonts:
+    - family: Figtree
+      fonts:
+        - asset: assets/fonts/Figtree-Variable.ttf
+    - family: Tenor Sans
+      fonts:
+        - asset: assets/fonts/TenorSans-Regular.ttf

@@ -4,6 +4,11 @@
     "kind": "direct",
     "members": ["anu"]
   },
+  "dev": {
+    "title": "Dev",
+    "kind": "direct",
+    "members": ["dev"]
+  },
   "find_anu": {
     "title": "Find Anu",
     "kind": "group",
