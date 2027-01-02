@@ -285,6 +285,7 @@
     {"id":"0z0gkd","type":"note","thread":"li","at":94055,"text":"Nandu doesn't look at the phone. She is looking at you, and she reads it in your face: nothing. Nothing. Nothing."},
     {"id":"mj0hwy","type":"beat","thread":"li","seconds":6},
     {"id":"n6mbhi","type":"beat","thread":"li","seconds":5},
+    {"id":"ue92k1","type":"seen","thread":"li","text":"online"},
     {"id":"vc6pp7","type":"note","thread":"li","at":94085,"text":"At the top of the chat something is different. You need a moment to understand it. It doesn't say \"last seen\". It says: online."},
     {"id":"5n4p7g","type":"beat","thread":"li","seconds":4},
     {"id":"jcwx8f","type":"say","thread":"li","at":94091,"from":"li","text":"it's 2:08","if":{"var":"li","is":"ira"},"pace":"slow"},

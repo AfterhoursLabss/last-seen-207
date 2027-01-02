@@ -361,6 +361,7 @@ note: Nandu doesn't look at the phone. She is looking at you, and she reads it i
 beat 6
 @ 02:08
 beat 5
+seen "online"
 note: At the top of the chat something is different. You need a moment to understand it. It doesn't say "last seen". It says: online.
 beat 4
 I| it's 2:08 {slow}
