@@ -1,265 +1,201 @@
 import 'package:last_seen_207/engine/json_reader.dart';
-import 'package:last_seen_207/engine/puzzle.dart';
-import 'package:last_seen_207/engine/story_node.dart';
+import 'package:last_seen_207/engine/node.dart';
+import 'package:last_seen_207/engine/people.dart';
+import 'package:last_seen_207/engine/words.dart';
 
-/// Someone who can write to the player.
-final class Character {
-  /// Creates the character.
-  const Character({
-    required this.id,
-    required this.name,
-    required this.shortName,
-    required this.colorValue,
-  });
-
-  /// Reads a character from `characters.json`.
-  factory Character.fromJson(String id, JsonReader json) {
-    final color = json.required<String>('color');
-    if (!RegExp(r'^#[0-9A-Fa-f]{6}$').hasMatch(color)) {
-      throw DataFormatException('${json.where}.color must look like #A1B2C3');
-    }
-    return Character(
-      id: id,
-      name: json.required<String>('name'),
-      shortName: json.required<String>('short'),
-      colorValue: 0xFF000000 | int.parse(color.substring(1), radix: 16),
-    );
-  }
-
-  /// The character's id.
-  final String id;
-
-  /// Full name.
-  final String name;
-
-  /// The name used in bubbles and notifications.
-  final String shortName;
-
-  /// Accent colour as 0xAARRGGBB. The engine has no Flutter colour type.
-  final int colorValue;
-}
-
-/// One conversation in the inbox.
-final class ChatThread {
-  /// Creates the thread.
-  const ChatThread({
+/// Something that hangs on the board.
+final class Clue {
+  /// Creates a clue.
+  const Clue({
     required this.id,
     required this.title,
-    required this.isGroup,
-    required this.members,
+    required this.text,
+    this.picture,
   });
 
-  /// Reads a thread from `threads.json`.
-  factory ChatThread.fromJson(String id, JsonReader json) => ChatThread(
+  /// Reads a clue.
+  factory Clue.fromJson(String id, JsonReader json) => Clue(
     id: id,
     title: json.required<String>('title'),
-    isGroup: json.required<String>('kind') == 'group',
-    members: json.list<String>('members'),
+    text: json.required<String>('text'),
+    picture: json.optional<String>('picture'),
   );
 
-  /// The thread's id.
+  /// The id the scripts use.
   final String id;
 
-  /// What the inbox calls it.
+  /// What stands at the top of the card.
   final String title;
 
-  /// Whether several characters write in it.
-  final bool isGroup;
+  /// What it says.
+  final String text;
 
-  /// The ids of the characters in it.
-  final List<String> members;
+  /// A picture on the card.
+  final String? picture;
 }
 
-/// A clue on the Evidence Board.
-final class EvidenceItem {
-  /// Creates the clue.
-  const EvidenceItem({
+/// A day of the story, or a side story.
+final class Day {
+  /// Creates a day.
+  Day({
     required this.id,
-    required this.title,
-    required this.description,
-  });
-
-  /// Reads a clue from `evidence.json`.
-  factory EvidenceItem.fromJson(String id, JsonReader json) => EvidenceItem(
-    id: id,
-    title: json.required<String>('title'),
-    description: json.required<String>('description'),
-  );
-
-  /// The clue's id.
-  final String id;
-
-  /// Short name.
-  final String title;
-
-  /// What the player knows about it.
-  final String description;
-}
-
-/// One episode: a graph of nodes.
-final class Episode {
-  /// Creates the episode.
-  const Episode({
-    required this.id,
+    required this.isSide,
+    required this.episode,
     required this.number,
     required this.title,
-    required this.summary,
-    required this.start,
-    required this.puzzles,
+    required this.date,
+    required this.clues,
     required this.nodes,
-  });
+  }) : _places = {for (final (index, node) in nodes.indexed) node.id: index};
 
-  /// Reads an episode and checks that every link leads somewhere.
-  factory Episode.fromJson(JsonReader json) {
-    final episode = Episode(
+  /// Reads a day.
+  factory Day.fromJson(JsonReader json) {
+    final raw = json.objects('nodes', (node) => node);
+    return Day(
       id: json.required<String>('id'),
+      isSide: json.required<String>('kind') == 'side',
+      episode: json.required<int>('episode'),
       number: json.required<int>('number'),
       title: json.required<String>('title'),
-      summary: json.required<String>('summary'),
-      start: json.required<String>('start'),
-      puzzles: json.mapOf('puzzles', Puzzle.fromJson),
-      nodes: json.mapOf('nodes', StoryNode.fromJson),
+      date: DateTime.parse('${json.required<String>('date')}T00:00:00'),
+      clues: json.mapOf('clues', Clue.fromJson),
+      nodes: List.unmodifiable([
+        for (final (index, node) in raw.indexed)
+          Node.fromJson(
+            node,
+            following: index + 1 < raw.length
+                ? raw[index + 1].required<String>('id')
+                : null,
+          ),
+      ]),
     );
-    void mustExist(String id, String from) {
-      if (!episode.nodes.containsKey(id)) {
-        throw DataFormatException(
-          '${json.where}: $from points at "$id", which does not exist',
-        );
-      }
-    }
-
-    mustExist(episode.start, 'start');
-    for (final node in episode.nodes.values) {
-      for (final target in node.targets) {
-        mustExist(target, node.id);
-      }
-      if (node is PuzzleNode && !episode.puzzles.containsKey(node.puzzleId)) {
-        throw DataFormatException(
-          '${json.where}: ${node.id} opens "${node.puzzleId}", '
-          'which does not exist',
-        );
-      }
-    }
-    return episode;
   }
 
-  /// The episode's id, such as `episode_01`.
+  /// The id, such as `d01` or `s01`.
   final String id;
 
-  /// Its place in the season, from 1.
+  /// Whether it is a side story.
+  final bool isSide;
+
+  /// The episode it belongs to.
+  final int episode;
+
+  /// Which day or side story it is, counted from 1.
   final int number;
 
-  /// Its title.
+  /// The name of the day.
   final String title;
 
-  /// One line for the episode list.
-  final String summary;
+  /// The date in the story, at midnight.
+  final DateTime date;
 
-  /// The id of the first node.
-  final String start;
+  /// The clues that can be found on this day.
+  final Map<String, Clue> clues;
 
-  /// The puzzles, by id.
-  final Map<String, Puzzle> puzzles;
+  /// Every step, in the order of the script.
+  final List<Node> nodes;
 
-  /// The nodes, by id.
-  final Map<String, StoryNode> nodes;
-}
+  final Map<String, int> _places;
 
-/// Everything the writers made: characters, threads, evidence and episodes.
-final class Story {
-  /// Creates the story.
-  const Story({
-    required this.characters,
-    required this.threads,
-    required this.evidence,
-    required this.episodes,
-  });
-
-  /// Reads the story from decoded JSON files.
-  factory Story.fromJson({
-    required Object? characters,
-    required Object? threads,
-    required Object? evidence,
-    required Map<String, Object?> episodes,
-  }) {
-    final read = [
-      for (final entry in episodes.entries)
-        Episode.fromJson(JsonReader(entry.value, entry.key)),
-    ]..sort((a, b) => a.number.compareTo(b.number));
-    if (read.isEmpty) {
-      throw const DataFormatException('there are no episodes');
-    }
-    final story = Story(
-      characters: JsonReader(
-        characters,
-        'characters.json',
-      ).entries(Character.fromJson),
-      threads: JsonReader(threads, 'threads.json').entries(ChatThread.fromJson),
-      evidence: JsonReader(
-        evidence,
-        'evidence.json',
-      ).entries(EvidenceItem.fromJson),
-      episodes: List.unmodifiable(read),
-    );
-    story._checkReferences();
-    return story;
+  /// The node with this id, or null.
+  Node? node(String id) {
+    final place = _places[id];
+    return place == null ? null : nodes[place];
   }
 
-  /// The characters, by id.
-  final Map<String, Character> characters;
+  /// When something happens that is [seconds] after midnight.
+  DateTime timeOf(int seconds) =>
+      DateTime(date.year, date.month, date.day, 0, 0, seconds);
+}
 
-  /// The threads, by id.
-  final Map<String, ChatThread> threads;
+/// Three days that belong together.
+final class Episode {
+  /// Creates an episode.
+  const Episode({
+    required this.number,
+    required this.title,
+    required this.line,
+    required this.days,
+    required this.sides,
+  });
 
-  /// The clues, by id.
-  final Map<String, EvidenceItem> evidence;
+  /// Reads an episode.
+  factory Episode.fromJson(JsonReader json) => Episode(
+    number: json.required<int>('number'),
+    title: json.required<String>('title'),
+    line: json.required<String>('line'),
+    days: json.list<String>('days'),
+    sides: json.list<String>('sides'),
+  );
+
+  /// Which episode it is, counted from 1.
+  final int number;
+
+  /// The name.
+  final String title;
+
+  /// One sentence about it.
+  final String line;
+
+  /// The ids of its days.
+  final List<String> days;
+
+  /// The ids of its side stories.
+  final List<String> sides;
+}
+
+/// The whole story, as it was written.
+final class Story {
+  /// Creates a story.
+  const Story({
+    required this.episodes,
+    required this.days,
+    required this.people,
+    required this.chats,
+    required this.words,
+    required this.pictures,
+  });
 
   /// The episodes, in order.
   final List<Episode> episodes;
 
-  /// The episode with this id, or null when it is not written yet.
-  Episode? episode(String id) {
-    for (final episode in episodes) {
-      if (episode.id == id) return episode;
-    }
-    return null;
+  /// Days and side stories, by id.
+  final Map<String, Day> days;
+
+  /// Everybody, by id.
+  final Map<String, Person> people;
+
+  /// Every chat, by id.
+  final Map<String, Chat> chats;
+
+  /// The words that change with the player.
+  final Words words;
+
+  /// What can be seen in each picture, by id.
+  final Map<String, String> pictures;
+
+  /// The ids of the main days, in order.
+  List<String> get mainDays => [
+    for (final episode in episodes) ...episode.days,
+  ];
+
+  /// The main day after [id], or null after the last one.
+  String? dayAfter(String id) {
+    final order = mainDays;
+    final place = order.indexOf(id);
+    return place < 0 || place + 1 >= order.length ? null : order[place + 1];
   }
 
-  void _checkReferences() {
-    void need(bool exists, String what) {
-      if (!exists) throw DataFormatException('$what is not defined');
-    }
+  /// The episode of a day or a side story.
+  Episode episodeOf(Day day) =>
+      episodes.firstWhere((episode) => episode.number == day.episode);
 
-    for (final thread in threads.values) {
-      for (final member in thread.members) {
-        need(characters.containsKey(member), 'character "$member"');
-      }
+  /// The clue with this id, wherever it was found.
+  Clue? clue(String id) {
+    for (final day in days.values) {
+      final clue = day.clues[id];
+      if (clue != null) return clue;
     }
-    for (final episode in episodes) {
-      for (final node in episode.nodes.values) {
-        final at = '${episode.id} ${node.id}:';
-        final threadId = switch (node) {
-          LineNode(:final threadId) => threadId,
-          ChoiceNode(:final threadId) => threadId,
-          WaitNode(:final threadId) => threadId,
-          _ => null,
-        };
-        if (threadId != null) {
-          need(threads.containsKey(threadId), '$at thread "$threadId"');
-        }
-        if (node is SpokenNode) {
-          need(
-            characters.containsKey(node.from),
-            '$at character "${node.from}"',
-          );
-        }
-        if (node is EvidenceNode) {
-          need(
-            evidence.containsKey(node.evidenceId),
-            '$at evidence "${node.evidenceId}"',
-          );
-        }
-      }
-    }
+    return null;
   }
 }

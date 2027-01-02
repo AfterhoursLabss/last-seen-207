@@ -4,12 +4,12 @@ import 'dart:math';
 
 import 'package:last_seen_207/data/season_loader.dart';
 import 'package:last_seen_207/engine/json_reader.dart';
-import 'package:last_seen_207/play/game_state.dart';
-import 'package:last_seen_207/play/node.dart';
-import 'package:last_seen_207/play/people.dart';
-import 'package:last_seen_207/play/story.dart';
-import 'package:last_seen_207/play/story_engine.dart';
-import 'package:last_seen_207/play/words.dart';
+import 'package:last_seen_207/engine/game_state.dart';
+import 'package:last_seen_207/engine/node.dart';
+import 'package:last_seen_207/engine/people.dart';
+import 'package:last_seen_207/engine/story.dart';
+import 'package:last_seen_207/engine/story_engine.dart';
+import 'package:last_seen_207/engine/words.dart';
 
 JsonReader _read(String path) =>
     JsonReader(jsonDecode(File(path).readAsStringSync()), path);

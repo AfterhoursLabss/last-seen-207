@@ -1,6 +1,6 @@
 import 'package:last_seen_207/data/key_value_store.dart';
 import 'package:last_seen_207/engine/json_reader.dart';
-import 'package:last_seen_207/play/game_state.dart';
+import 'package:last_seen_207/engine/game_state.dart';
 
 /// Keeps the game on the phone: one text for the whole, and one for each day.
 /// A new message only writes the day it belongs to.

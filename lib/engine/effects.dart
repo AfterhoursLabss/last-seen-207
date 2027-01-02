@@ -1,49 +1,52 @@
 import 'package:last_seen_207/engine/json_reader.dart';
 
-/// Changes to the game state, made by a `set` node or a chosen option.
+/// What a line or a reply changes.
 final class Effects {
-  /// Creates a set of changes.
+  /// Creates the effects.
   const Effects({
     this.flags = const {},
+    this.values = const {},
     this.trust = const {},
+    this.clues = const [],
     this.gems = 0,
-    this.evidence = const [],
   });
 
-  /// Reads the effects from a story file.
-  factory Effects.fromJson(JsonReader json) {
-    final gems = json.optional<int>('gems') ?? 0;
-    if (gems < 0) {
-      throw DataFormatException('${json.where}.gems must not be negative');
-    }
-    final flags = json.has('flags') ? json.object('flags') : null;
-    final trust = json.has('trust') ? json.object('trust') : null;
-    return Effects(
-      flags: Map.unmodifiable({
-        for (final key in flags?.keys ?? const <String>[])
-          key: flags!.required<Object>(key),
-      }),
-      trust: Map.unmodifiable({
-        for (final key in trust?.keys ?? const <String>[])
-          key: trust!.required<int>(key),
-      }),
-      gems: gems,
-      evidence: json.list<String>('evidence'),
-    );
-  }
+  /// Reads the `effects` of a node or an option.
+  factory Effects.fromJson(JsonReader json) => Effects(
+    flags: {
+      if (json.has('flags'))
+        for (final name in json.object('flags').keys)
+          name: json.object('flags').required<bool>(name),
+    },
+    values: {
+      if (json.has('vars'))
+        for (final name in json.object('vars').keys)
+          name: json.object('vars').required<String>(name),
+    },
+    trust: {
+      if (json.has('trust'))
+        for (final name in json.object('trust').keys)
+          name: json.object('trust').required<int>(name),
+    },
+    clues: json.list<String>('clues'),
+    gems: json.optional<int>('gems') ?? 0,
+  );
 
-  /// No change at all.
+  /// Nothing changes.
   static const Effects none = Effects();
 
-  /// Flags to set, by name.
-  final Map<String, Object> flags;
+  /// Things that are now true, or no longer true.
+  final Map<String, bool> flags;
 
-  /// Trust to add, by character id. Can be negative.
+  /// Values that are set, such as the city.
+  final Map<String, String> values;
+
+  /// By how much somebody comes closer, or moves away.
   final Map<String, int> trust;
 
-  /// Gems given to the player. Never negative: costs use `gemCost`.
-  final int gems;
+  /// Clues that go on the board.
+  final List<String> clues;
 
-  /// Evidence to collect.
-  final List<String> evidence;
+  /// Gems the player gets.
+  final int gems;
 }

@@ -2,14 +2,11 @@
   "name": "last-seen-207-tools",
   "private": true,
   "type": "module",
-  "description": "Story checker and media list generator for Last Seen 2:07.",
+  "description": "Turns the scripts of Last Seen 2:07 into the files the app plays, and checks them.",
   "scripts": {
     "build": "node story.mjs build",
-    "check": "node validate_story.mjs && node story.mjs check",
+    "check": "node story.mjs check",
     "test": "node --test",
     "media": "node list_media.mjs"
-  },
-  "devDependencies": {
-    "ajv": "^8.17.1"
   }
 }

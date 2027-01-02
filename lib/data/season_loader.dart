@@ -2,9 +2,9 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 import 'package:last_seen_207/engine/json_reader.dart';
-import 'package:last_seen_207/play/people.dart';
-import 'package:last_seen_207/play/story.dart';
-import 'package:last_seen_207/play/words.dart';
+import 'package:last_seen_207/engine/people.dart';
+import 'package:last_seen_207/engine/story.dart';
+import 'package:last_seen_207/engine/words.dart';
 
 /// Reads the story from the files that the scripts are compiled to.
 final class SeasonLoader {

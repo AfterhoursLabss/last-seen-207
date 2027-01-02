@@ -1,247 +1,330 @@
+import 'dart:convert';
+
 import 'package:last_seen_207/engine/json_reader.dart';
 
-/// What kind of thing happened in a chat.
-enum EventKind {
-  /// A system line, message, voice note, image or call was delivered.
-  line,
-
-  /// The player sent a reply.
-  reply,
-
-  /// A clue was added to the Evidence Board.
-  evidence,
-
-  /// The player solved a puzzle.
-  solved,
-
-  /// The player skipped a puzzle.
-  skipped,
-}
-
-/// Something that already happened, in the order it happened.
-///
-/// It points at a node instead of copying the words, so a fixed typo also shows
-/// in old saves.
-final class StoryEvent {
-  /// Creates the event.
-  const StoryEvent({
-    required this.nodeId,
-    required this.kind,
-    required this.threadId,
-    required this.at,
-    this.option,
-    this.evidenceId,
+/// What the player owns. It stays when a day is played again.
+final class Wallet {
+  /// Creates a wallet.
+  const Wallet({
+    this.gems = startingGems,
+    this.hasPass = false,
+    this.paid = const {},
+    this.rewarded = const {},
   });
 
-  /// Reads an event from a save.
-  factory StoryEvent.fromJson(JsonReader json) {
-    final kind = json.required<String>('kind');
-    return StoryEvent(
-      nodeId: json.required<String>('node'),
-      kind: EventKind.values.firstWhere(
-        (value) => value.name == kind,
-        orElse: () =>
-            throw DataFormatException('${json.where}: unknown kind "$kind"'),
-      ),
-      threadId: json.required<String>('thread'),
-      at: DateTime.fromMillisecondsSinceEpoch(json.required<int>('at')),
-      option: json.optional<int>('option'),
-      evidenceId: json.optional<String>('evidence'),
-    );
-  }
-
-  /// The node it came from.
-  final String nodeId;
-
-  /// What happened.
-  final EventKind kind;
-
-  /// The thread it shows in.
-  final String threadId;
-
-  /// When it happened, by the phone's clock.
-  final DateTime at;
-
-  /// The index of the chosen reply, for [EventKind.reply].
-  final int? option;
-
-  /// The clue, for [EventKind.evidence].
-  final String? evidenceId;
-
-  /// The event as JSON.
-  Map<String, Object?> toJson() => {
-    'node': nodeId,
-    'kind': kind.name,
-    'thread': threadId,
-    'at': at.millisecondsSinceEpoch,
-    if (option != null) 'option': option,
-    if (evidenceId != null) 'evidence': evidenceId,
-  };
-}
-
-/// How far the player is in one episode.
-final class EpisodeProgress {
-  /// Creates the progress.
-  const EpisodeProgress({
-    required this.episodeId,
-    required this.nodeId,
-    this.events = const [],
-    this.resumeAt,
-    this.attempts = 0,
-    this.hintsShown = 0,
-  });
-
-  /// Reads the progress from a save.
-  factory EpisodeProgress.fromJson(JsonReader json) {
-    final resumeAt = json.optional<int>('resumeAt');
-    return EpisodeProgress(
-      episodeId: json.required<String>('episode'),
-      nodeId: json.required<String>('node'),
-      events: json.objects('events', StoryEvent.fromJson),
-      resumeAt: resumeAt == null
-          ? null
-          : DateTime.fromMillisecondsSinceEpoch(resumeAt),
-      attempts: json.optional<int>('attempts') ?? 0,
-      hintsShown: json.optional<int>('hintsShown') ?? 0,
-    );
-  }
-
-  /// The episode.
-  final String episodeId;
-
-  /// The node that runs next, or that is waiting for the player.
-  final String nodeId;
-
-  /// Everything delivered so far.
-  final List<StoryEvent> events;
-
-  /// When the current wait ends. Null when the story is not waiting.
-  final DateTime? resumeAt;
-
-  /// Wrong answers to the current puzzle.
-  final int attempts;
-
-  /// Hints shown for the current puzzle.
-  final int hintsShown;
-
-  /// The same progress at another node. Puzzle counts start again.
-  EpisodeProgress movedTo(String nodeId, {DateTime? resumeAt}) =>
-      EpisodeProgress(
-        episodeId: episodeId,
-        nodeId: nodeId,
-        events: events,
-        resumeAt: resumeAt,
-      );
-
-  /// A copy with some values replaced.
-  EpisodeProgress copyWith({
-    List<StoryEvent>? events,
-    DateTime? resumeAt,
-    int? attempts,
-    int? hintsShown,
-  }) => EpisodeProgress(
-    episodeId: episodeId,
-    nodeId: nodeId,
-    events: events ?? this.events,
-    resumeAt: resumeAt ?? this.resumeAt,
-    attempts: attempts ?? this.attempts,
-    hintsShown: hintsShown ?? this.hintsShown,
+  /// Reads a saved wallet.
+  factory Wallet.fromJson(JsonReader json) => Wallet(
+    gems: json.required<int>('gems'),
+    hasPass: json.optional<bool>('pass') ?? false,
+    paid: json.list<String>('paid').toSet(),
+    rewarded: json.list<String>('rewarded').toSet(),
   );
 
-  /// The progress as JSON.
-  Map<String, Object?> toJson() => {
-    'episode': episodeId,
-    'node': nodeId,
-    'events': [for (final event in events) event.toJson()],
-    if (resumeAt != null) 'resumeAt': resumeAt!.millisecondsSinceEpoch,
-    if (attempts > 0) 'attempts': attempts,
-    if (hintsShown > 0) 'hintsShown': hintsShown,
-  };
-}
+  /// The gems of a new player.
+  static const int startingGems = 10;
 
-/// Everything the story remembers about one player. Immutable.
-final class GameState {
-  /// Creates a state. Gems can never be negative.
-  const GameState({
-    this.flags = const {},
-    this.trust = const {},
-    this.evidence = const [],
-    required this.gems,
-    this.episodes = const [],
-  }) : assert(gems >= 0, 'gems can never be negative');
-
-  /// Reads a state from a save.
-  factory GameState.fromJson(JsonReader json) {
-    final flags = json.object('flags');
-    final trust = json.object('trust');
-    final gems = json.required<int>('gems');
-    return GameState(
-      flags: Map.unmodifiable({
-        for (final key in flags.keys) key: flags.required<Object>(key),
-      }),
-      trust: Map.unmodifiable({
-        for (final key in trust.keys) key: trust.required<int>(key),
-      }),
-      evidence: json.list<String>('evidence'),
-      gems: gems < 0 ? 0 : gems,
-      episodes: json.objects('episodes', EpisodeProgress.fromJson),
-    );
-  }
-
-  /// What the story noted down, by name. An unset flag counts as false.
-  final Map<String, Object> flags;
-
-  /// How much each character trusts the player. Hidden from the player.
-  final Map<String, int> trust;
-
-  /// Collected clues, oldest first.
-  final List<String> evidence;
-
-  /// The gem balance.
+  /// How many gems there are.
   final int gems;
 
-  /// Every episode that was started, in order. The last one is the current one.
-  final List<EpisodeProgress> episodes;
+  /// Whether the premium pass is active.
+  final bool hasPass;
 
-  /// The current episode, or null before the first one starts.
-  EpisodeProgress? get current => episodes.isEmpty ? null : episodes.last;
+  /// Replies that were paid for, as `day/node:option`. They are free the next
+  /// time.
+  final Set<String> paid;
 
-  /// The trust of a character. Starts at 0.
-  int trustOf(String characterId) => trust[characterId] ?? 0;
+  /// Puzzles that have given their gems, as `day/node`. They give them once.
+  final Set<String> rewarded;
 
-  /// The progress in an episode, or null when it was never started.
-  EpisodeProgress? progressIn(String episodeId) {
-    for (final progress in episodes) {
-      if (progress.episodeId == episodeId) return progress;
-    }
-    return null;
-  }
-
-  /// A copy with some values replaced.
-  GameState copyWith({
-    Map<String, Object>? flags,
-    Map<String, int>? trust,
-    List<String>? evidence,
+  /// A wallet with some changes.
+  Wallet copyWith({
     int? gems,
-    List<EpisodeProgress>? episodes,
-  }) => GameState(
-    flags: flags == null ? this.flags : Map.unmodifiable(flags),
-    trust: trust == null ? this.trust : Map.unmodifiable(trust),
-    evidence: evidence == null ? this.evidence : List.unmodifiable(evidence),
+    bool? hasPass,
+    Set<String>? paid,
+    Set<String>? rewarded,
+  }) => Wallet(
     gems: gems ?? this.gems,
-    episodes: episodes == null ? this.episodes : List.unmodifiable(episodes),
+    hasPass: hasPass ?? this.hasPass,
+    paid: paid ?? this.paid,
+    rewarded: rewarded ?? this.rewarded,
   );
 
-  /// A copy with the current episode's progress replaced.
-  GameState withCurrent(EpisodeProgress progress) =>
-      copyWith(episodes: [...episodes.take(episodes.length - 1), progress]);
-
-  /// The state as JSON.
+  /// What is saved.
   Map<String, Object?> toJson() => {
-    'flags': flags,
-    'trust': trust,
-    'evidence': evidence,
     'gems': gems,
-    'episodes': [for (final episode in episodes) episode.toJson()],
+    'pass': hasPass,
+    'paid': paid.toList(),
+    'rewarded': rewarded.toList(),
   };
+}
+
+/// Everything the story remembers about the player's choices.
+final class Memory {
+  /// Creates a memory.
+  const Memory({
+    this.values = const {},
+    this.flags = const {},
+    this.trust = const {},
+    this.clues = const {},
+  });
+
+  /// Reads a saved memory.
+  factory Memory.fromJson(JsonReader json) => Memory(
+    values: {
+      for (final name in json.object('values').keys)
+        name: json.object('values').required<String>(name),
+    },
+    flags: json.list<String>('flags').toSet(),
+    trust: {
+      for (final name in json.object('trust').keys)
+        name: json.object('trust').required<int>(name),
+    },
+    clues: json.list<String>('clues').toSet(),
+  );
+
+  /// The name, the city and so on.
+  final Map<String, String> values;
+
+  /// Things that happened.
+  final Set<String> flags;
+
+  /// How close somebody is.
+  final Map<String, int> trust;
+
+  /// What hangs on the board.
+  final Set<String> clues;
+
+  /// A memory with some changes.
+  Memory copyWith({
+    Map<String, String>? values,
+    Set<String>? flags,
+    Map<String, int>? trust,
+    Set<String>? clues,
+  }) => Memory(
+    values: values ?? this.values,
+    flags: flags ?? this.flags,
+    trust: trust ?? this.trust,
+    clues: clues ?? this.clues,
+  );
+
+  /// What is saved.
+  Map<String, Object?> toJson() => {
+    'values': values,
+    'flags': flags.toList(),
+    'trust': trust,
+    'clues': clues.toList(),
+  };
+}
+
+/// One thing that happened: a node that was played, and what the player did.
+final class Event {
+  /// Creates an event.
+  const Event(this.node, [this.value]);
+
+  /// Reads `node` or `node=value`.
+  factory Event.decode(String text) {
+    final cut = text.indexOf('=');
+    return cut < 0
+        ? Event(text)
+        : Event(text.substring(0, cut), text.substring(cut + 1));
+  }
+
+  /// The node's id.
+  final String node;
+
+  /// The number of the reply, the text that was typed, or how a puzzle ended.
+  final String? value;
+
+  /// `node` or `node=value`.
+  String encode() => value == null ? node : '$node=$value';
+}
+
+/// How far a day has been played.
+final class DayLog {
+  /// Creates a log.
+  const DayLog({
+    required this.day,
+    required this.start,
+    this.at,
+    this.events = const [],
+    this.attempts = 0,
+    this.hints = 0,
+  });
+
+  /// Reads a saved log.
+  factory DayLog.fromJson(JsonReader json) => DayLog(
+    day: json.required<String>('day'),
+    start: Memory.fromJson(json.object('start')),
+    at: json.optional<String>('at'),
+    events: [
+      for (final event in json.list<String>('events')) Event.decode(event),
+    ],
+    attempts: json.optional<int>('attempts') ?? 0,
+    hints: json.optional<int>('hints') ?? 0,
+  );
+
+  /// The day's id.
+  final String day;
+
+  /// What the story remembered in the morning, for playing the day again.
+  final Memory start;
+
+  /// The next node. Null when the day is over.
+  final String? at;
+
+  /// Everything that happened, in order.
+  final List<Event> events;
+
+  /// Wrong attempts at the puzzle that is open.
+  final int attempts;
+
+  /// Hints that were read for the puzzle that is open.
+  final int hints;
+
+  /// Whether the day is over.
+  bool get isFinished => at == null;
+
+  /// The log after [event]. The story goes on at [at].
+  DayLog after(Event event, String? at) => DayLog(
+    day: day,
+    start: start,
+    at: at,
+    events: List.unmodifiable([...events, event]),
+  );
+
+  /// The log with other numbers for the open puzzle.
+  DayLog withHelp({int? attempts, int? hints}) => DayLog(
+    day: day,
+    start: start,
+    at: at,
+    events: events,
+    attempts: attempts ?? this.attempts,
+    hints: hints ?? this.hints,
+  );
+
+  /// What is saved.
+  Map<String, Object?> toJson() => {
+    'day': day,
+    'start': start.toJson(),
+    'at': ?at,
+    'events': [for (final event in events) event.encode()],
+    if (attempts > 0) 'attempts': attempts,
+    if (hints > 0) 'hints': hints,
+  };
+}
+
+/// A game, from the first message to this moment.
+final class GameState {
+  /// Creates a state.
+  const GameState({
+    this.memory = const Memory(),
+    this.wallet = const Wallet(),
+    this.logs = const {},
+    this.current,
+    this.seen = const {},
+  });
+
+  /// What the story remembers.
+  final Memory memory;
+
+  /// What the player owns.
+  final Wallet wallet;
+
+  /// The days that were begun, by id.
+  final Map<String, DayLog> logs;
+
+  /// The day that is being played. Null before the first one.
+  final String? current;
+
+  /// How many entries of each chat the player has seen.
+  final Map<String, int> seen;
+
+  /// The name, the city and so on.
+  Map<String, String> get values => memory.values;
+
+  /// Things that happened.
+  Set<String> get flags => memory.flags;
+
+  /// How close somebody is.
+  Map<String, int> get trust => memory.trust;
+
+  /// What hangs on the board.
+  Set<String> get clues => memory.clues;
+
+  /// The log of the day that is being played.
+  DayLog? get log => logs[current];
+
+  /// A state with some changes.
+  GameState copyWith({
+    Memory? memory,
+    Wallet? wallet,
+    Map<String, DayLog>? logs,
+    String? current,
+    Map<String, int>? seen,
+  }) => GameState(
+    memory: memory ?? this.memory,
+    wallet: wallet ?? this.wallet,
+    logs: logs ?? this.logs,
+    current: current ?? this.current,
+    seen: seen ?? this.seen,
+  );
+
+  /// This state with another log for the day that is being played.
+  GameState withLog(DayLog log) =>
+      copyWith(logs: Map.unmodifiable({...logs, log.day: log}));
+}
+
+/// The saved form of a game: one text for the whole, and one for every day, so
+/// that a message only has to write the day it belongs to.
+final class SavedGame {
+  const SavedGame._();
+
+  /// The version of the format. A save with another number starts again.
+  static const int version = 2;
+
+  /// The part that is not about one day.
+  static String encodeFrame(GameState state) => jsonEncode({
+    'version': version,
+    'memory': state.memory.toJson(),
+    'wallet': state.wallet.toJson(),
+    'days': state.logs.keys.toList(),
+    'current': state.current,
+    'seen': state.seen,
+  });
+
+  /// One day.
+  static String encodeDay(DayLog log) => jsonEncode(log.toJson());
+
+  /// The days that [frame] speaks about.
+  static List<String> daysIn(String frame) =>
+      JsonReader(_parse(frame, 'save'), 'save').list<String>('days');
+
+  /// Puts a game together. [readDay] gives the text of a day. Returns null when
+  /// the save comes from a version that cannot be read any more.
+  static GameState? decode(String frame, String? Function(String) readDay) {
+    final json = JsonReader(_parse(frame, 'save'), 'save');
+    if (json.raw('version') != version) return null;
+    final logs = <String, DayLog>{};
+    for (final day in json.list<String>('days')) {
+      final text = readDay(day);
+      if (text == null) throw DataFormatException('the day $day is missing');
+      logs[day] = DayLog.fromJson(JsonReader(_parse(text, day), day));
+    }
+    final seen = json.object('seen');
+    return GameState(
+      memory: Memory.fromJson(json.object('memory')),
+      wallet: Wallet.fromJson(json.object('wallet')),
+      logs: Map.unmodifiable(logs),
+      current: json.optional<String>('current'),
+      seen: {for (final chat in seen.keys) chat: seen.required<int>(chat)},
+    );
+  }
+
+  static Object? _parse(String text, String where) {
+    try {
+      return jsonDecode(text);
+    } on FormatException catch (error) {
+      throw DataFormatException('$where is not JSON: ${error.message}');
+    }
+  }
 }

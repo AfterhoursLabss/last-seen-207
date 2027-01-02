@@ -1,11 +1,11 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:last_seen_207/app/director.dart';
-import 'package:last_seen_207/play/game_state.dart';
-import 'package:last_seen_207/play/node.dart';
-import 'package:last_seen_207/play/story_engine.dart';
-import 'package:last_seen_207/play/tempo.dart';
-import 'package:last_seen_207/play/transcript.dart';
+import 'package:last_seen_207/engine/game_state.dart';
+import 'package:last_seen_207/engine/node.dart';
+import 'package:last_seen_207/engine/story_engine.dart';
+import 'package:last_seen_207/engine/tempo.dart';
+import 'package:last_seen_207/engine/transcript.dart';
 
 import '../support/season_files.dart';
 
