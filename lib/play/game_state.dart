@@ -295,6 +295,10 @@ final class SavedGame {
   /// One day.
   static String encodeDay(DayLog log) => jsonEncode(log.toJson());
 
+  /// The days that [frame] speaks about.
+  static List<String> daysIn(String frame) =>
+      JsonReader(_parse(frame, 'save'), 'save').list<String>('days');
+
   /// Puts a game together. [readDay] gives the text of a day. Returns null when
   /// the save comes from a version that cannot be read any more.
   static GameState? decode(String frame, String? Function(String) readDay) {

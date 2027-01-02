@@ -8,6 +8,9 @@ class MemoryStore implements KeyValueStore {
   /// Every value written, in order.
   final List<String> writes = [];
 
+  /// The key of every write, in order.
+  final List<String> writtenKeys = [];
+
   /// How long a write takes.
   Duration writeDelay = Duration.zero;
 
@@ -19,6 +22,7 @@ class MemoryStore implements KeyValueStore {
     if (writeDelay > Duration.zero) await Future<void>.delayed(writeDelay);
     values[key] = value;
     writes.add(value);
+    writtenKeys.add(key);
   }
 
   @override
