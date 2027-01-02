@@ -144,6 +144,7 @@ final class Director extends ChangeNotifier {
   String? _lastChat;
   Node? _node;
   String? _announced;
+  String? _declined;
   Waiting _waiting = Waiting.nothing;
   Activity? _activity;
   CallNode? _call;
@@ -162,6 +163,16 @@ final class Director extends ChangeNotifier {
   /// Things that happen, one by one.
   Stream<Moment> get moments => _moments.stream;
 
+  /// [text] with the name of the player and everybody else put in.
+  String fill(String text) => story.words.fill(text, _state);
+
+  /// The short name of [person].
+  String nameOf(String person) => fill(story.people[person]!.name);
+
+  /// The name of [chat], also before anybody has written there.
+  String titleOf(String chat) =>
+      _transcript.chats[chat]?.title ?? fill(story.chats[chat]!.title);
+
   /// What the story waits for.
   Waiting get waiting => _waiting;
 
@@ -176,6 +187,9 @@ final class Director extends ChangeNotifier {
 
   /// The chat in which the story goes on, when that is another one.
   String? get waitingChat => _waiting == Waiting.chat ? _node?.chat : null;
+
+  /// The chat in which the story goes on, wherever the player is.
+  String? get storyChat => _node?.chat ?? _lastChat;
 
   /// The call that is going on.
   CallNode? get call => _call;
@@ -193,6 +207,15 @@ final class Director extends ChangeNotifier {
     return _state.log!.events
         .where((event) => day.node(event.node) is PuzzleNode)
         .length;
+  }
+
+  /// Whether it was 2:07 already on this day.
+  bool get hadWindow {
+    final day = this.day;
+    if (day == null) return false;
+    return _state.log!.events.any(
+      (event) => day.node(event.node) is WindowNode,
+    );
   }
 
   /// The story's own clock: when the last thing happened.
@@ -293,6 +316,22 @@ final class Director extends ChangeNotifier {
     _run();
   }
 
+  /// Whether the player has to call: somebody else, or back.
+  bool get hasToCall => switch (_node) {
+    CallNode(:final id, :final isOutgoing) when _waiting == Waiting.call =>
+      _call == null && (isOutgoing || _declined == id),
+    _ => false,
+  };
+
+  /// Whether the phone is ringing.
+  bool get isRinging => _waiting == Waiting.call && _call == null && !hasToCall;
+
+  /// The player does not pick up. The story waits until they call back.
+  void decline() {
+    _declined = _node?.id;
+    notifyListeners();
+  }
+
   /// The player picks up, or dials.
   void pickUp() {
     final node = _node! as CallNode;
@@ -340,6 +379,15 @@ final class Director extends ChangeNotifier {
     return null;
   }
 
+  /// The main day that was begun last. After a side story the chats go back to
+  /// it.
+  String? get lastMainDay {
+    for (final id in story.mainDays.reversed) {
+      if (_state.logs.containsKey(id)) return id;
+    }
+    return null;
+  }
+
   /// Puts [emoji] on an entry of a chat, or takes it away.
   void react(String entry, String emoji) =>
       _update(engine.react(_state, entry, emoji));
@@ -367,6 +415,7 @@ final class Director extends ChangeNotifier {
     _lastChat = _lastChatOf(state);
     _lastText = '';
     _announced = null;
+    _declined = null;
     onSave(_state);
     _run();
   }

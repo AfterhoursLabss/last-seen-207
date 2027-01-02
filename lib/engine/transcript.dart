@@ -275,6 +275,17 @@ final class Transcript {
     _show(day, node, event, state);
   }
 
+  /// What [chat] looks like before anybody has written in it.
+  ChatLog emptyChat(String chat, GameState state) {
+    final known = _names[chat];
+    final info = story.chats[chat]!;
+    final face = known?.face ?? (info.isUnknown ? null : info.main);
+    return ChatLog._(
+      story.words.fill(known?.title ?? info.title, state),
+      face == null ? null : story.words.personOf(face, state),
+    );
+  }
+
   void _learn(Day day, Node node, Event event, GameState state) {
     switch (node) {
       case FactNode(:final about, :final text):
@@ -306,15 +317,7 @@ final class Transcript {
   void _show(Day day, Node node, Event event, GameState state) {
     final chat = node.chat;
     if (chat == null) return;
-    final log = chats.putIfAbsent(chat, () {
-      final known = _names[chat];
-      final info = story.chats[chat]!;
-      final face = known?.face ?? (info.isUnknown ? null : info.main);
-      return ChatLog._(
-        story.words.fill(known?.title ?? info.title, state),
-        face == null ? null : story.words.personOf(face, state),
-      );
-    });
+    final log = chats.putIfAbsent(chat, () => emptyChat(chat, state));
     final id = '${day.id}/${node.id}';
     final time = day.timeOf(node.frame.at ?? 0);
     String fill(String text) => story.words.fill(text, state);
