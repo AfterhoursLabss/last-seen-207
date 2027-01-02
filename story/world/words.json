@@ -5,7 +5,8 @@
     "li": ["ira", "joel"],
     "city": ["chennai", "bengaluru", "hyderabad"],
     "work": ["nurse", "tester", "subtitles"],
-    "saved_as": null
+    "saved_as": null,
+    "sign": ["bucket", "murukku", "sparrow"]
   },
   "roles": {
     "li": { "by": "li", "ira": "ira", "joel": "joel" },
@@ -25,6 +26,7 @@
     "anna": { "by": "pron", "he": "anna", "she": "akka", "they": "boss" },
     "city": { "by": "city", "chennai": "Chennai", "bengaluru": "Bengaluru", "hyderabad": "Hyderabad" },
     "work": { "by": "work", "nurse": "nurse", "tester": "software tester", "subtitles": "subtitle writer" },
+    "sign": { "by": "sign", "bucket": "green bucket", "murukku": "broken murukku", "sparrow": "sparrow" },
     "persona": { "by": "li", "ira": "Sofia", "joel": "Daniel" },
     "li": { "by": "li", "ira": "Ira", "joel": "Joel" },
     "fr": { "by": "li", "ira": "Joel", "joel": "Ira" },

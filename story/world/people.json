@@ -9,6 +9,7 @@
   "seban": { "name": "Seban", "full": "Seban Kuruvila", "about": "ON THE WATER", "speed": 70, "tone": 6, "picture": "face_seban" },
   "marisa": { "name": "Marisa", "full": "Marisa Pinto", "about": "Available for legal emergencies only.", "speed": 50, "tone": 7, "picture": "face_marisa" },
   "selvi": { "name": "Selvi", "full": "Selvi, Bala's mother", "about": "Flower market, Madurai", "speed": 150, "tone": 2, "picture": "face_selvi" },
+  "iqbal": { "name": "Iqbal uncle", "full": "Iqbal, Imran's father", "about": "School bus driver, retired. 26 years, no accident.", "speed": 105, "tone": 6, "picture": "face_iqbal" },
   "captain": { "name": "Captain Anand", "full": "Captain Anand", "about": "Fair winds and following seas.", "speed": 88, "tone": 1, "picture": "face_captain" },
   "kavitha": { "name": "Inspector Kavitha", "full": "Inspector Kavitha", "about": "Cyber crime. Office hours do not exist.", "speed": 58, "tone": 0, "picture": "face_kavitha" },
   "coach": { "name": "Coach", "full": "Coach", "about": "Growth begins where comfort ends.", "speed": 52, "tone": 3, "picture": "face_coach" },
