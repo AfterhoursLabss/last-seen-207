@@ -17,5 +17,8 @@
   "pillai": { "name": "Mr. Pillai", "full": "Mr. Pillai, B-1", "about": "Secretary, B Block Residents", "speed": 70, "tone": 5 },
   "latha": { "name": "Latha aunty", "full": "Latha aunty, B-3", "about": "Be happy, be healthy", "speed": 90, "tone": 6 },
   "raju": { "name": "Raju (gate)", "full": "Raju, watchman", "about": "Hey there! I am using chat.", "speed": 90, "tone": 2 },
-  "sms": { "name": "JX-PARCEL", "full": "JX-PARCEL", "about": "Messages from businesses", "speed": 5, "tone": 7 }
+  "sms": { "name": "JX-PARCEL", "full": "JX-PARCEL", "about": "Messages from businesses", "speed": 5, "tone": 7 },
+  "grace": {"name": "Grace", "full": "Grace Wanjiru", "about": "Nakuru", "speed": 60, "tone": 2},
+  "dipendra": {"name": "Dipendra", "full": "Dipendra Rai", "about": "Ilam, Nepal", "speed": 60, "tone": 5},
+  "maricel": {"name": "Maricel", "full": "Maricel Santos", "about": "Iloilo", "speed": 60, "tone": 3}
 }
