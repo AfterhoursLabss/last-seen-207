@@ -38,3 +38,41 @@ class SlidePageTransitionsBuilder extends PageTransitionsBuilder {
     );
   }
 }
+
+/// A screen that lies on top of everything, like a call. It fades in.
+class StageRoute extends PageRoute<void> {
+  /// Creates the route.
+  StageRoute(this.builder);
+
+  /// Builds the screen.
+  final WidgetBuilder builder;
+
+  @override
+  Color? get barrierColor => null;
+
+  @override
+  String? get barrierLabel => null;
+
+  @override
+  bool get maintainState => true;
+
+  @override
+  Duration get transitionDuration => Motion.medium;
+
+  @override
+  Widget buildPage(
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+  ) => builder(context);
+
+  @override
+  Widget buildTransitions(
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
+  ) => Motion.isReduced(context)
+      ? child
+      : FadeTransition(opacity: animation, child: child);
+}
