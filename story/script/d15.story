@@ -165,10 +165,10 @@ I| li call video ira_daylight
     * You have freckles.
         ira: I know! I'd forgotten them! I saw them in the toilet on the plane and said hello to them.
     ira: Wait. I have to show you something. But be quiet.
-    note: She turns the phone. A very big man is asleep with his mouth open. In his arms he's holding a small clay jar with a yellow paper crown on it. Somebody has put the seat belt around both of them.
+    note: She turns the phone. A very big man is asleep with his mouth open. In his arms he's holding a small clay jar with a yellow paper crown on it. Somebody has put the seat belt around both of them. {pic:seban_asleep}
     ira: Bala had the window seat. Seban explained everything to him. The wing. The clouds. Why they give you such a small spoon.
     beat 3
-    ira: {hes} I'm scared. Is that stupid? I wasn't scared in the river.
+    ira: {hes} I'm scared. Is that stupid? I wasn't scared in the river. {pic:ira_daylight}
     * Me too.
     * Scared of what?
     ira: That you look at me and I'm longer than three minutes.
@@ -183,10 +183,10 @@ J| li call video joel_daylight
     * You have a little grey hair.
         joel: I have seen it. In the toilet on the plane. We have introduced ourselves.
     joel: One moment. I want to show you something. But please be quiet.
-    note: He turns the phone. A very big man is asleep with his mouth open. In his arms he's holding a small clay jar with a yellow paper crown on it. Somebody has put the seat belt around both of them.
+    note: He turns the phone. A very big man is asleep with his mouth open. In his arms he's holding a small clay jar with a yellow paper crown on it. Somebody has put the seat belt around both of them. {pic:seban_asleep}
     joel: Bala had the window seat. Seban explained everything to him. The wing. The clouds. Why one gets such a small spoon.
     beat 3
-    joel: I am afraid. Is that foolish? In the river I was not afraid.
+    joel: I am afraid. Is that foolish? In the river I was not afraid. {pic:joel_daylight}
     * Me too.
     * Afraid of what?
     joel: That you look at me, and I am longer than three minutes.

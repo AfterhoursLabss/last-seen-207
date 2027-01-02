@@ -376,12 +376,12 @@ I| li call video ira_sheet
         note: She waves back. Then she notices that she's waving, and looks at her hand.
     sheet: everybody sleeps. shhh
     sheet: this is JOEL. he watches the door
-    note: She turns the phone. In the door at the end of the corridor stands a tall, thin man. He lifts one hand, very politely.
+    note: She turns the phone. In the door at the end of the corridor stands a tall, thin man. He lifts one hand, very politely. {pic:door_joel}
     * [Hold up: YOU ALMOST KILLED ME YESTERDAY]
         note: The tall man reads it. He puts a hand on his heart and bows.
     * [Hold up: HELLO JOEL]
         note: He takes a folded paper out of his pocket. He had prepared it: "Good evening. Are you eating properly?"
-    note: Then somebody pushes into the picture from below. A boy with a paper crown.
+    note: Then somebody pushes into the picture from below. A boy with a paper crown. {pic:bala_crown}
     sheet: I AM 20 BRO
     * [Hold up: HAPPY BIRTHDAY, BOSS'S SON] {bala+1}
     * [Show him the picture of the payasam] {bala+1}
@@ -395,7 +395,7 @@ I| li call video ira_sheet
         note: He salutes. The crown falls off. All three of them laugh without a sound. You have never seen anything like it.
     * [Put your hand on your heart] {bala+1 +promised_bala}
         note: He does the same. The crown falls off. All three of them laugh without a sound.
-    note: Then she is alone in the picture again.
+    note: Then she is alone in the picture again. {pic:ira_sheet}
     sheet: tomorrow
     sheet: are you scared
     * [Hold up: YES]
@@ -407,7 +407,7 @@ I| li call video ira_sheet
         sheet: tomorrow
     * [Hold up: KEEP IT FOR TOMORROW] {li+1}
         note: She nods for longer than one needs to.
-    note: She puts her palm against the camera. Everything goes dark, except for a little red between her fingers.
+    note: She puts her palm against the camera. Everything goes dark, except for a little red between her fingers. {pic:palm}
     * [Put your hand on the glass] {li+2 +hand_on_glass}
         note: It is warm. You know that this is only the battery.
     * [Don't move]
@@ -421,12 +421,12 @@ J| li call video joel_sheet
         note: He waves back. Then he notices that he's waving, and looks at his hand.
     sheet: Everybody sleeps. No noise please.
     sheet: This is IRA. She watches the door.
-    note: He turns the phone. In the door at the end of the corridor stands a thin woman with wild, short hair. She waves with both arms.
+    note: He turns the phone. In the door at the end of the corridor stands a thin woman with wild, short hair. She waves with both arms. {pic:door_ira}
     * [Hold up: YOU ALMOST KILLED ME YESTERDAY]
         note: She reads it, puts both hands over her mouth and slides down the wall, laughing without a sound.
     * [Hold up: HELLO IRA]
         note: She takes a folded paper out of her sleeve. She had prepared it: "HI!!! he talks about you ALL DAY". He takes it away from her.
-    note: Then somebody pushes into the picture from below. A boy with a paper crown.
+    note: Then somebody pushes into the picture from below. A boy with a paper crown. {pic:bala_crown}
     sheet: I AM 20 BRO
     * [Hold up: HAPPY BIRTHDAY, BOSS'S SON] {bala+1}
     * [Show him the picture of the payasam] {bala+1}
@@ -440,7 +440,7 @@ J| li call video joel_sheet
         note: He salutes. The crown falls off. All three of them laugh without a sound. You have never seen anything like it.
     * [Put your hand on your heart] {bala+1 +promised_bala}
         note: He does the same. The crown falls off. All three of them laugh without a sound.
-    note: Then he is alone in the picture again.
+    note: Then he is alone in the picture again. {pic:joel_sheet}
     sheet: Tomorrow.
     sheet: Are you afraid?
     * [Hold up: YES]
@@ -452,7 +452,7 @@ J| li call video joel_sheet
         sheet: Tomorrow.
     * [Hold up: KEEP IT FOR TOMORROW] {li+1}
         note: He nods for longer than one needs to.
-    note: He puts his palm against the camera. Everything goes dark, except for a little red between his fingers.
+    note: He puts his palm against the camera. Everything goes dark, except for a little red between his fingers. {pic:palm}
     * [Put your hand on the glass] {li+2 +hand_on_glass}
         note: It is warm. You know that this is only the battery.
     * [Don't move]

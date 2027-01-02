@@ -133,6 +133,15 @@ test('a call holds its own lines and replies', () => {
   assert.throws(() => nodes('li call video\n    li: Hello.'), /a video call needs a picture/);
 });
 
+test('a line of a call can change the picture, of one person too', () => {
+  const [, turned, spoken] = nodes('li call video sea\n    note: A fan. {pic:sea@bala}\n    li: Hello. {pic:sea}');
+  assert.equal(turned.picture, 'sea');
+  assert.equal(turned.tile, 'bala');
+  assert.equal(spoken.tile, 'li');
+  assert.throws(() => nodes('li: Hello. {pic:sea}'), /only the lines of a call/);
+  assert.throws(() => nodes('li call video sea\n    note: A fan. {pic:moon}'), /no picture "moon"/);
+});
+
 test('a silent call shows sheets of paper, and only a call can', () => {
   const [call, sheet, sound] = nodes('li call video sea\n    sheet: hi {name}\n    note: No sound.');
   assert.equal(call.type, 'call');

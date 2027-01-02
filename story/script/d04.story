@@ -293,14 +293,14 @@ captain: Then, God willing, I will show him one.
 == families @ 18:30
 marisa: Video call. Five minutes. Everyone finds the button with the small camera. Uncle, the OTHER button.
 marisa call video call_families
-    note: One window after the other goes on. A ceiling fan. A very large nose. A basket of jasmine.
+    note: One window after the other goes on. A ceiling fan. A very large nose. A basket of jasmine. {pic:cam_fan@iqbal}
     marisa: Good evening. Seban, I can see your nose. Only your nose.
     seban: This is how I hold a phone.
     nandu: Hi. I'm the friend. I have no video, I have very good audio.
     marisa: Iqbal uncle, that is your ceiling.
-    iqbal: Yes yes. It is a good fan. Wait. Ah. Now I see all of you. So many faces. Salma, come, look, they are all here.
-    selvi: Brother, turn the phone. Now you are a fan again.
-    note: For a moment everybody laughs. Then everybody notices it, and stops at the same time.
+    iqbal: Yes yes. It is a good fan. Wait. Ah. Now I see all of you. So many faces. Salma, come, look, they are all here. {pic:cam_iqbal}
+    selvi: Brother, turn the phone. Now you are a fan again. {pic:cam_fan@iqbal}
+    note: For a moment everybody laughs. Then everybody notices it, and stops at the same time. {pic:cam_iqbal@iqbal}
     * You should see yourselves.
         seban: I don't want to.
     * It's good to see your faces.
@@ -324,7 +324,7 @@ marisa call video call_families
     * I don't know. I think I'd waste them.
         marisa: That may be the best use.
     iqbal: Salma says the rice is burning. We will have to go. But it was nice. We should do it every week. When the children are back, they must also come.
-    note: His window goes dark. The fan is the last thing you see.
+    note: His window goes dark. The fan is the last thing you see. {pic:cam_fan@iqbal}
 fact seban: Would say nothing for three minutes, and let her talk.
 fact iqbal: His son used to draw a motorcycle at the end of every letter.
 fact marisa: Has been cooking "some" for eleven months.

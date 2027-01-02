@@ -171,23 +171,23 @@ mai call video river_night
     mai: Slowly. Slowly. One after the other. Nobody is behind you any more.
     mai: Names. No numbers now. Say it to the lady with the pen.
     beat 2
-    grace: Grace Wanjiru. From Nakuru.
+    grace: Grace Wanjiru. From Nakuru. {pic:river_grace}
     marisa: Welcome, Grace. Do you want to sit down?
     grace: No, thank you. I have been sitting for fourteen months.
-    dipendra: Dipendra Rai. Ilam, Nepal.
+    dipendra: Dipendra Rai. Ilam, Nepal. {pic:river_dipendra}
     beat 2
     dipendra: Can I say it once more?
     marisa: As often as you want.
     dipendra: Dipendra Rai.
     note: Somebody puts a blanket around him. He holds the edge of it like a railing.
-    maricel: Maricel. Maricel Santos. Sorry. For a moment I had forgotten the Santos.
+    maricel: Maricel. Maricel Santos. Sorry. For a moment I had forgotten the Santos. {pic:river_maricel}
     note: She laughs, and then somebody has to hold her. You see Seban's arm, and a pair of very wet shoulders.
     * [Say their names softly with them]
         note: You move your lips with every name. Nandu does it too. Neither of you notices it in the other.
     * [Look for one face]
         note: You look for one face among the nine. It isn't there. You are ashamed that you were looking.
-    mai: Nine. Htoo turns around. Thirty are left.
-    note: The picture shakes. The last thing you see is a table under a tarpaulin, and a hand that writes very neatly in the rain.
+    mai: Nine. Htoo turns around. Thirty are left. {pic:river_night}
+    note: The picture shakes. The last thing you see is a table under a tarpaulin, and a hand that writes very neatly in the rain. {pic:river_table}
 
 == team @ 01:06
 marisa: Eighteen.

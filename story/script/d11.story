@@ -264,7 +264,7 @@ me call video out amma_call
     amma: He wrote it on the gas bill.
     beat 2
     amma: On the gas bill! I shouted at him. I said, what is this, eighty eight rupees, who do we owe eighty eight rupees!
-    note: She laughs. She holds her hand in front of her mouth, the one with the glass bangles. Then it isn't laughing any more, and she turns the phone around, so that you only see the table.
+    note: She laughs. She holds her hand in front of her mouth, the one with the glass bangles. Then it isn't laughing any more, and she turns the phone around, so that you only see the table. {pic:amma_table}
     amma: Thirty four years he is shouting it at me. And I correct the bill.
     beat 4
     * And to Sofia he wrote 73. Best regards. Not once anything else. {amma+2}
@@ -276,7 +276,7 @@ me call video out amma_call
         amma: I know what he said. I was there. I only didn't listen.
     me: It really was a wrong number, Amma. Somebody was locked in, and wrote to him. He tried to get that person out. That is where the money went.
     beat 5
-    note: The picture shakes. She has sat down on the floor of the shop, between the boxes.
+    note: The picture shakes. She has sat down on the floor of the shop, between the boxes. {pic:amma_floor}
     amma: So he was not stupid.
     me: No.
     amma: And he was not in love.

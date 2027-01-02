@@ -404,11 +404,16 @@ class Writer {
     if (this.call) {
       if (form) throw new ScriptError('a call has only spoken lines and notes');
       this.pass(text.length / 14);
-      if (from === 'note') this.add('sound', seed, { ...this.place(), text, if: condition });
-      else if (from === 'sheet') this.add('sheet', seed, { ...this.place(), text, if: condition });
-      else common('line', { text, ...this.sound(from, text, condition, extra.as) });
+      if (extra.tile) this.checkMember(extra.tile);
+      const shown = extra.picture
+        ? { picture: this.picture(extra.picture), tile: extra.tile ?? (this.isPerson(from) ? from : undefined) }
+        : {};
+      if (from === 'note') this.add('sound', seed, { ...this.place(), text, if: condition, ...shown });
+      else if (from === 'sheet') this.add('sheet', seed, { ...this.place(), text, if: condition, ...shown });
+      else common('line', { text, ...this.sound(from, text, condition, extra.as), ...shown });
       return;
     }
+    if (extra.picture) throw new ScriptError('only the lines of a call can change its picture');
     switch (form) {
       case '':
         if (from === 'note') {

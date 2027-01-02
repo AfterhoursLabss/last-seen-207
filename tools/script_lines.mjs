@@ -125,6 +125,8 @@ const empty = () => ({
   quote: null,
   id: null,
   as: null,
+  picture: null,
+  tile: null,
 });
 
 /** Reads the {…} groups of one line into effects and options. */
@@ -160,6 +162,9 @@ export function parseGroups(groups) {
         effects.vars = { ...effects.vars, [match[1]]: match[2] ?? match[3] };
       } else if ((match = /^clue:([a-z][a-z0-9_]*)$/.exec(token))) {
         effects.clues = [...(effects.clues ?? []), match[1]];
+      } else if ((match = /^pic:([a-z][a-z0-9_]*)(?:@([a-z]+))?$/.exec(token))) {
+        out.picture = match[1];
+        out.tile = match[2] ?? null;
       } else if ((match = /^(\d+)g$/.exec(token))) {
         out.cost = Number(match[1]);
       } else if ((match = /^#([a-z][a-z0-9_]*)$/.exec(token))) {
