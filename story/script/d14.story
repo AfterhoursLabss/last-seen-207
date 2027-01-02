@@ -119,6 +119,12 @@ amma photo shop_lights: In the dark it looks like a town. Amma
 They are all standing at his place. 500. They all say shhh. Amma
 * What do you hear, Amma?
     Nothing. But 41 times. Amma
+* Do they all sound the same? {3g amma+1}
+    beat 2
+    No. Amma
+    amma voice: The brown one is from the temple priest. It says shhh like somebody who wants to sleep. The red one belonged to a bride. He repaired it for the wedding and took no money, because she cried. The small one on top is from the tea man. He has been dead for ten years, and it still sounds as if water was boiling.
+    beat 2
+    He told me all of that, every evening. And I said, yes, yes, the food is getting cold. I have heard all of it after all. Amma
 * He would love that. {amma+1}
     He would say, Saraswathi, the electricity bill. Amma
     I have already written 88 on it. Amma

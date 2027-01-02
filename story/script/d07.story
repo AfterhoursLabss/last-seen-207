@@ -222,6 +222,20 @@ water is low now. good. when rain comes, no boat
 * How many have you brought over?
     312
     I don't count the others
+* Who was the first one? {3g mai+1 +first_shoe}
+    beat 2
+    a boy. he came out of the river in the night. he had one shoe
+    he stood in my kitchen and asked, where is the station please. very polite. there was water coming out of his sleeve
+    I had a small restaurant then. four tables. I said, station is closed. sit
+    he ate four bowls. then he slept on two chairs
+    in the morning there came his friend. then the friend of the friend
+    beat 2
+    after one week I had no restaurant any more. I had six beds {hes}
+    * Did he find the station?
+        yes. he is a teacher now. he sends me a card every year. always with a train on it
+    * And the shoe?
+        mai photo one_shoe: it stands above the stove. so that I don't forget how many shoes people have when they come {pass}
+        he didn't want it back. he said, one shoe is no use to anybody. I said, you don't know that
 you find out how the day goes there. every hour. when they sleep, when the gate opens. then we talk
 fact mai: Six beds, one boatman, no patience. 312 people.
 

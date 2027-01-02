@@ -226,6 +226,20 @@ fact captain: Calls himself a coward with telephones.
 * You carried him. That was enough.
     beat 3
     No, my child. It was the least. {hes}
+* Tell me something about him that I don't know. {3g captain+1 +captain_story}
+    beat 2
+    That I can do. That I can do for hours. One moment, I will put my glasses down.
+    captain voice: Christmas, 1987. We were in the Bay of Biscay and everybody on board was sick and homesick. Your father came to dinner and said, tonight the line is open. One sentence for each man. Twenty-two men. He sent them one after another, by hand. I have a son, is it true? Mother, I am wearing the socks. Such things.
+    captain voice: It took him five hours. And when it was his turn, the line was gone. The weather up there had changed. I asked him, what did you want to send? He said, only two numbers. It can wait until tomorrow. He was not sad about it. He said, twenty-two out of twenty-three, that is a very good night.
+    * Which two numbers?
+        beat 3
+        I have forgotten that, my child. It is so long ago. {hes}
+        note: It takes him a long time to write that.
+    * That sounds exactly like him.
+        beat 2
+        Yes. He always came last. We let him. That is the thing about such people, one gets used to it. {hes}
+    captain photo old_crew: Here. He is the one with the headphones. I am the handsome one. {pass}
+    fact appa: Sent one sentence home for twenty-two men at Christmas 1987. When it was his turn, the line was gone.
 * Do you know what he was worried about, in the last weeks?
     beat 3
     Worried? {hes}

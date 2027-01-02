@@ -227,6 +227,12 @@ They crossed it in the dark. Nobody crosses a border in the dark for a hotel or 
 * Who was the recruiter?
     Three people, a rented office, a plant made of plastic. I took the plant. It is evidence.
     fact marisa: Took the plastic plant from the recruiter's office. It is evidence.
+marisa photo plastic_plant: Exhibit A. It stands in my room. I water it sometimes. I know that it is made of plastic. {pass}
+if pass
+    * Why do you water it?
+        Because for a whole month it was the only one who knew where my brother is. {hes}
+    * It looks healthy.
+        It is the only thing in that office that hasn't run away.
 * What does the police say?
     Point 1. That adults may travel. Point 2. That they write every Sunday, so they are fine.
     There was a Point 3, but I was asked to leave.

@@ -44,6 +44,18 @@ seban: I HAVE IT. I SEE IT WITH CLOSED EYES
 marisa: So do I. Unfortunately.
 clue park_river "900 metres" picture=park_river: The window at the end of the second floor. Gate Three beside the kitchen. The broken pump on the bank.
 fact seban: Could swim 900 metres. He has done it for a bet.
+* What was the bet about, Seban? {3g seban+1}
+    beat 2
+    seban: A BISCUIT
+    nandu: you swam nine hundred metres for a BISCUIT
+    seban: THE LAST ONE. MY SISTER SAID, WHO IS FIRST AT THE BUOY. I WAS FIRST AT THE BUOY
+    seban: SHE HAD STAYED IN THE BOAT. SHE HAD THE BISCUIT
+    beat 2
+    marisa: And did she eat it?
+    seban: SHE GAVE ME HALF. SHE SAID, FOR THE EFFORT {hes}
+    seban photo swim_bet: SHE TOOK THIS. ONE CAN SEE THE BISCUIT. ONE CAN ALSO SEE ME. I AM THE DOT {pass}
+* Can we keep that as the last plan, please?
+    seban: I KEEP IT AS THE LAST PLAN
 fact marisa: Measured the distance to her brother twice. 900 metres.
 
 // The last day at work.

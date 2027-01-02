@@ -326,6 +326,21 @@ Six days. Sleep now. Tomorrow I need your head.
 i can hear that you're not asleep. i'm two metres away
 * He brought fish, Nandu.
     i know {hes}
+* Tell me something that has nothing to do with any of this. {3g nandu+1 +fire_alarm}
+    ok {hes}
+    the fire alarm in the hostel. second year. half past three in the night, everybody runs out. everybody is screaming
+    and i'm standing in the yard, and i'm NOT screaming, i'm holding my recorder up, because it was such a good alarm. it had two tones and they were a tiny bit wrong with each other
+    and everybody looks at me as if i was ill
+    beat 2
+    and then there's this one person in a bedsheet who comes over and whispers: "did you get the part with the dog?" {hes}
+    beat 2
+    that was you
+    * The dog was the best part. {nandu+1}
+        it's in two films now
+    * I was so cold that night.
+        you were. and you still waited until i had pressed stop
+    since then i've known that you'll stand next to me when it burns. so. i'm standing {hes}
+    nandu photo college_roof: a week later. the roof. we were recording the end of the rain {pass}
 * I liked him so much.
     me too. he once asked me what silence sounds like at sea. nobody ever asks me the good questions {hes}
 i'm not going to say anything wise. i only have onions

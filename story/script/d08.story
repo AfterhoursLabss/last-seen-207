@@ -240,6 +240,24 @@ script: See, even Coach is happy for us 😊
         script: You never know how far you have to walk 😄 {hes}
     * You're right. I'll wear mine as well.
         script: Then we match! 🙈 {hes}
+* Where would you take me, if you could choose? {3g li+2 +real_date}
+    beat 2
+    I| script: Oh! I know a place 😊 It has plastic chairs, and one of them is always broken {hes}
+    I| script: You sit with your feet in the water there. A man sells mussels. He puts too much coconut in, and if you say so, he puts in more 😄
+    I| script: And at six o'clock all the fishing nets go up at once. Like somebody is opening his hands {hes}
+    J| script: Oh! I know a place 😊 It has eight tables, and no menu {hes}
+    J| script: You sit down, and somebody looks at your face, and then he brings you what you need 😄 The fish comes from the neighbour. The neighbour comes too
+    J| script: And when everybody has eaten, the cook sits down with you. That is the best part. He never gets to sit, you know? {hes}
+    note: There is no such place in the folder. In the middle of the room, in front of Coach, {she} is telling you about home.
+    coach: Very good. Details sell, champ.
+    beat 2
+    script: Yes 😊 {hes}
+    script: They do
+    * Book us a table there. The broken chair is mine. {li+1}
+        script: It is booked 🙈 {hes}
+    * Window side?
+        beat 1
+        script: There is no window 😄 There is nothing around it at all {hes}
 * Should I bring something?
     script: Only soup, maybe? 😄 I will be so hungry after work
     * There will be soup. I know a very good cook.
@@ -435,6 +453,14 @@ J| li call video joel_sheet
         note: It is warm. You know that this is only the battery.
     * [Don't move]
         note: You only look. You have the feeling that he knows it.
+bala: bro quick before she's sofia again {?ira}
+bala: bro quick before he's daniel again {?joel}
+bala photo three_friends: for your wall. when we're out you hang it up. in the MIDDLE {pass}
+if pass
+    * In the middle. I promise. {bala+1}
+        bala: 🔥
+    * You can't see your face, Bala.
+        bala: that's why it's so good bro
 window close
 script: Good night {name}! 🌸😴
 seen "last seen today at 2:07 AM"

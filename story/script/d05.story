@@ -155,6 +155,22 @@ beat 2
 MY FATHER ALSO ANSWERS EVERYBODY
 YOU CAN STAY
 * Thank you, Seban. {seban+1}
+* What was she like, when she was small? {3g seban+1 +dog_story}
+    beat 2
+    SHE BIT A DOG
+    me: The dog bit her?
+    NO. THE DOG BIT ME. I WAS TEN. SHE WAS FIVE. SHE LOOKED AT MY LEG. THEN SHE WENT TO THE DOG AND BIT HIM
+    IN THE EAR. HE WAS A BIG DOG. HE WAS SO SURPRISED THAT HE SAT DOWN
+    beat 2
+    AND THEN SHE ASKED HIM IF IT HURTS {hes}
+    SHE SAT WITH HIM UNTIL THE EVENING. SHE PUT TOOTHPASTE ON HIS EAR
+    * And you? Did somebody ask you?
+        beat 2
+        NO. BUT THE DOG ALWAYS WENT HOME WITH ME AFTER THAT
+    * That's the whole Ira in one story.
+        YES. FIRST THE TEETH. THEN THE TOOTHPASTE
+    seban photo ira_jump: THIS IS LATER. HERE SHE ONLY BITES THE SEA {pass}
+    fact ira: Bit a dog when she was five, because it had bitten her brother. Then she put toothpaste on its ear.
 * I'll read that softly.
     GOOD
     THAT IS HOW I SAID IT

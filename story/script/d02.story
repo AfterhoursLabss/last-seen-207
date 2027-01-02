@@ -256,6 +256,17 @@ you have string?
 me: Red thread. From Amma's sewing tin.
 of course you have your mother's sewing tin
 fact me: Keeps Amma's sewing tin. Has never sewn anything.
+nandu photo nandu_rain: me. at work. this is rain number eight {pass}
+if pass
+    * Who took the picture?
+        nandu: a child. it asked me if i'm okay
+        nandu: i said i'm recording the roof. it said "the roof knows that"
+    * That's a very wet microphone.
+        nandu: it has a raincoat. i don't. one of us cost more
+        nandu: my mother says she paid four years of college so that i can stand under a tin roof. i said, amma, listen. and she put on the headphones
+        beat 2
+        nandu: she didn't say anything for ten minutes {hes}
+        nandu: then she said, "it's the kitchen of my grandmother". so. that's why i do it
 
 == block @ 19:02
 pillai: Dear residents. Who has left one bucket in the lift.

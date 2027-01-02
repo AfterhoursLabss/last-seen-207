@@ -226,6 +226,9 @@ note: For a month you have wondered what it is like when the three minutes are o
 beat 3
 note: You put the phone into your pocket. It stays there for eleven hours.
 beat 4
+== nandu quiet
+@ 07:09
+nandu photo the_hug: i took it from behind a pillar. mr pillai was crying so loudly that i had to hold his sleeve {pass}
 
 // One table.
 == families @ 18:40
@@ -362,6 +365,14 @@ J| Good knight, {name}.
 beat 3
 note: It is twenty past two. Neither of you has looked at the time.
 window close
+== team quiet
+date 2026-10-12
+@ 06:10
+if city=chennai
+    marisa photo sea_behind: Before the trains leave. All of us, once. {pass}
+else
+    marisa photo sea_behind: We drove the whole night, so that everybody could stand in it once. {pass}
+seban: I AM THE ONE WHO IS HOLDING THE SHOES
 
 // What came after.
 == li quiet
