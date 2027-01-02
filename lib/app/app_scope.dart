@@ -1,46 +1,42 @@
 import 'package:flutter/widgets.dart';
 import 'package:last_seen_207/app/app_navigator.dart';
-import 'package:last_seen_207/app/notification_center.dart';
-import 'package:last_seen_207/app/story_player.dart';
+import 'package:last_seen_207/app/director.dart';
 import 'package:last_seen_207/data/app_settings.dart';
 import 'package:last_seen_207/data/clip_player.dart';
-import 'package:last_seen_207/data/media_resolver.dart';
+import 'package:last_seen_207/data/media_library.dart';
+import 'package:last_seen_207/data/sound_effects.dart';
 
 /// The objects the whole app shares, from when it has loaded until it closes.
 final class AppServices {
   /// Collects the services.
   AppServices({
-    required this.player,
+    required this.director,
     required this.settings,
-    required this.notifications,
     required this.navigator,
     required this.media,
     required this.clips,
+    required this.sounds,
   });
 
-  /// The story player.
-  final StoryPlayer player;
+  /// Plays the story.
+  final Director director;
 
   /// The settings.
   final SettingsController settings;
 
-  /// Plans notifications.
-  final NotificationCenter notifications;
-
   /// Moves between screens.
   final AppNavigator navigator;
 
-  /// Knows which media files exist.
-  final MediaResolver media;
+  /// Knows the pictures and recordings.
+  final MediaLibrary media;
 
-  /// Plays them.
+  /// Plays recordings.
   final ClipDeck clips;
 
-  late final Listenable _changes = Listenable.merge([
-    player,
-    settings,
-    notifications,
-  ]);
+  /// Plays the sounds of the app.
+  final SoundEffects sounds;
+
+  late final Listenable _changes = Listenable.merge([director, settings]);
 }
 
 /// Hands the app's shared objects to every screen.

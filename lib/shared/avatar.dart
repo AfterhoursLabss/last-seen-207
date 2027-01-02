@@ -1,67 +1,111 @@
 import 'package:flutter/material.dart';
+import 'package:last_seen_207/app/app_scope.dart';
 import 'package:last_seen_207/app/theme/app_theme.dart';
+import 'package:last_seen_207/app/theme/palette.dart';
 import 'package:last_seen_207/app/theme/tokens.dart';
-import 'package:last_seen_207/engine/story.dart';
+import 'package:last_seen_207/engine/transcript.dart';
 
-/// A character's colour as readable text on [background].
-Color characterColor(Character character, Color background) =>
-    readableOn(Color(character.colorValue), background);
-
-/// The round mark in front of a name: an initial, or a group icon.
-///
-/// It is decoration. The name is always next to it, so screen readers skip it.
+/// A round picture of somebody, or the first letter of the name.
 class Avatar extends StatelessWidget {
-  /// Creates an avatar for one character.
-  const Avatar.character(
-    Character this.character, {
+  /// Creates an avatar that shows the picture [picture].
+  const Avatar({
     super.key,
+    required this.name,
+    required this.picture,
+    this.tone = 0,
     this.size = Sizes.avatar,
   });
 
-  /// Creates an avatar for a group.
-  const Avatar.group({super.key, this.size = Sizes.avatar}) : character = null;
+  /// The avatar of [person].
+  factory Avatar.person(
+    BuildContext context,
+    String person, {
+    Key? key,
+    double size = Sizes.avatar,
+  }) {
+    final director = AppScope.read(context).director;
+    final story = director.story;
+    final info = story.people[person]!;
+    String fill(String text) => story.words.fill(text, director.state);
+    final picture = info.picture;
+    return Avatar(
+      key: key,
+      name: fill(info.name),
+      picture: picture == null ? null : fill(picture).toLowerCase(),
+      tone: info.tone,
+      size: size,
+    );
+  }
 
-  /// Creates the right avatar for a thread.
-  factory Avatar.thread(ChatThread thread, Story story) => thread.isGroup
-      ? const Avatar.group()
-      : Avatar.character(story.characters[thread.members.first]!);
+  /// The avatar of a chat: the person in it, the picture of a group, or a shape
+  /// for a number that nobody knows.
+  factory Avatar.chat(
+    BuildContext context,
+    String chat,
+    ChatLog log, {
+    Key? key,
+    double size = Sizes.avatar,
+  }) {
+    final face = log.face;
+    if (face != null) {
+      return Avatar.person(context, face, key: key, size: size);
+    }
+    final info = AppScope.read(context).director.story.chats[chat]!;
+    return Avatar(
+      key: key,
+      name: info.isGroup ? log.title : '',
+      picture: info.picture,
+      size: size,
+    );
+  }
 
-  /// The character, or null for a group.
-  final Character? character;
+  /// Whose avatar it is. Empty when nobody knows.
+  final String name;
+
+  /// The id of the picture.
+  final String? picture;
+
+  /// The colour behind the letter.
+  final int tone;
 
   /// Width and height.
   final double size;
 
   @override
   Widget build(BuildContext context) {
-    final character = this.character;
-    final base = character == null
-        ? AppColors.glow
-        : Color(character.colorValue);
-    // A muted disc. At full strength several of them would outshine the one
-    // thing on the screen that matters.
-    final disc = Color.lerp(AppColors.ink, base, 0.28)!;
-    return ExcludeSemantics(
-      child: Container(
-        width: size,
-        height: size,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(color: disc, shape: BoxShape.circle),
-        child: character == null
-            ? Icon(
-                Icons.people_alt_rounded,
-                size: size / 2,
-                color: readableOn(base, disc),
-              )
-            : Text(
-                character.shortName.characters.first,
-                textScaler: TextScaler.noScaling,
-                style: AppText.heading.copyWith(
-                  fontSize: size / 2,
-                  height: 1,
-                  color: readableOn(base, disc),
-                ),
+    final asset = AppScope.read(context).media.picture(picture)?.asset;
+    final colors = context.colors;
+    final color = colors.person(tone);
+    final letter = Container(
+      color: Color.alphaBlend(color.withValues(alpha: 0.22), colors.surface),
+      alignment: Alignment.center,
+      child: name.isEmpty
+          ? Icon(Icons.person_rounded, size: size * 0.6, color: color)
+          : Text(
+              name.characters.first.toUpperCase(),
+              textScaler: TextScaler.noScaling,
+              style: AppText.heading.copyWith(
+                color: color,
+                fontSize: size * 0.44,
+                height: 1,
               ),
+            ),
+    );
+    return ExcludeSemantics(
+      child: ClipOval(
+        child: SizedBox.square(
+          dimension: size,
+          child: asset == null
+              ? letter
+              : Image.asset(
+                  asset,
+                  bundle: DefaultAssetBundle.of(context),
+                  fit: BoxFit.cover,
+                  cacheWidth: (size * MediaQuery.devicePixelRatioOf(context))
+                      .ceil(),
+                  errorBuilder: (_, _, _) => letter,
+                ),
+        ),
       ),
     );
   }

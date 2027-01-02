@@ -1,42 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Every colour in the app. Screens never use raw colours.
-///
-/// The first six are the AfterHours brand colours. The rest are blends of them,
-/// made so that text reaches a contrast of at least 4.5:1 on every surface.
-abstract final class AppColors {
-  /// Background.
-  static const Color ink = Color(0xFF15142B);
-
-  /// Cards and received bubbles.
-  static const Color dusk = Color(0xFF22204A);
-
-  /// Player bubbles and quiet buttons.
-  static const Color liquid = Color(0xFF3B3585);
-
-  /// Accents that are not text: icons, lines and progress.
-  static const Color glow = Color(0xFF7D74D8);
-
-  /// The one thing to look at on a screen.
-  static const Color moon = Color(0xFFFFD27A);
-
-  /// Text on dark.
-  static const Color paper = Color(0xFFF6F1E7);
-
-  /// Accent text. [glow] mixed 40% towards [paper], because plain [glow] is
-  /// only 3.9:1 on [dusk].
-  static const Color glowText = Color(0xFFADA6DE);
-
-  /// Secondary text. [paper] at 70% over [ink].
-  static const Color mist = Color(0xFFB2AFAF);
-
-  /// Borders and dividers. [glow] at half strength over [ink].
-  static const Color line = Color(0xFF494482);
-
-  /// Behind dialogs and sheets.
-  static const Color scrim = Color(0xCC15142B);
-}
-
 /// Spacing on an 8-point grid. [half] is the only half step.
 abstract final class Space {
   /// 4, for things that belong together.
@@ -66,8 +29,11 @@ abstract final class Radii {
   /// The pointed corner of a bubble.
   static const double tail = 4;
 
-  /// Small marks, such as digit boxes.
+  /// Small marks, such as digit boxes, and paper cards.
   static const double small = 8;
+
+  /// Pictures inside a bubble.
+  static const double picture = 12;
 
   /// Bubbles and cards.
   static const double card = 16;
@@ -82,26 +48,28 @@ abstract final class Sizes {
   static const double tapTarget = 48;
 
   /// Height of the main buttons.
-  static const double button = 56;
+  static const double button = 52;
 
-  /// Height of the chat header, which has two lines of text.
-  static const double chatHeader = 64;
+  /// The round buttons of a call.
+  static const double callButton = 64;
 
-  /// Small icons that sit inside a line of text.
-  static const double iconSmall = 16;
-
-  /// Standard icons.
+  /// Icons.
   static const double icon = 24;
 
-  /// Avatars in lists and the chat header.
+  /// Icons next to small text.
+  static const double iconSmall = 16;
+
+  /// Avatars next to messages in a group.
+  static const double avatarSmall = 28;
+
+  /// The avatar at the top of a chat.
   static const double avatar = 40;
 
-  /// From this height on, a call has room for a large avatar. It grows with the
-  /// text.
-  static const double roomyHeight = 600;
+  /// Avatars in the list of chats.
+  static const double avatarList = 52;
 
-  /// The avatar on a call screen.
-  static const double avatarLarge = 96;
+  /// The avatar on a call and on a profile.
+  static const double avatarLarge = 112;
 
   /// Widest box for one character of a code.
   static const double digitBox = 56;
@@ -109,11 +77,14 @@ abstract final class Sizes {
   /// Two buttons fit side by side from this width on. It grows with the text.
   static const double buttonPair = 184;
 
-  /// The unread dot.
+  /// A small dot, such as a pin or a step.
   static const double dot = 8;
 
   /// Thickness of borders and dividers.
   static const double hairline = 1;
+
+  /// Thickness of a line that has to be seen: a chosen card, a red thread.
+  static const double stroke = 2;
 
   /// Text and controls never grow wider than this on a big screen.
   static const double maxContentWidth = 560;
@@ -125,7 +96,7 @@ abstract final class Sizes {
   static const double sheetShare = 0.7;
 
   /// The reply area takes at most this share of the screen height.
-  static const double replyShare = 0.6;
+  static const double replyShare = 0.55;
 }
 
 /// Short, subtle movement.
@@ -133,8 +104,11 @@ abstract final class Motion {
   /// Presses and fades.
   static const Duration short = Duration(milliseconds: 160);
 
-  /// A bubble sliding in, a panel changing.
+  /// A bubble sliding in, a panel changing, a new screen.
   static const Duration medium = Duration(milliseconds: 240);
+
+  /// Something that deserves to be watched: a thread between two cards.
+  static const Duration long = Duration(milliseconds: 700);
 
   /// One beat of the typing dots.
   static const Duration beat = Duration(milliseconds: 1200);

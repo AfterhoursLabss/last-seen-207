@@ -26,18 +26,17 @@ flutter:
   # The story and its media are read from where they live, so there is one copy.
   # Asset folders are not recursive, and each one must exist.
   assets:
-    - story/characters.json
-    - story/threads.json
-    - story/evidence.json
-    - story/episodes/
+    - story/world/
+    - story/days/
     - assets/audio/
     - assets/video/
     - assets/images/
     - assets/fonts/OFL-Figtree.txt
+    - assets/fonts/OFL-Kalam.txt
     - assets/fonts/OFL-TenorSans.txt
 
-  # Both are OFL. Figtree has a variable weight and is used for text.
-  # Tenor Sans has one weight and is used for headings.
+  # All are OFL. Figtree has a variable weight and is used for text. Tenor Sans
+  # has one weight and is used for headings. Kalam is the player's handwriting.
   fonts:
     - family: Figtree
       fonts:
@@ -45,3 +44,6 @@ flutter:
     - family: Tenor Sans
       fonts:
         - asset: assets/fonts/TenorSans-Regular.ttf
+    - family: Kalam
+      fonts:
+        - asset: assets/fonts/Kalam-Regular.ttf

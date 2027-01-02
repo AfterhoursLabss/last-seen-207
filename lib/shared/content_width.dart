@@ -1,17 +1,17 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:last_seen_207/app/theme/tokens.dart';
 
-/// Keeps content readable on wide screens.
+/// Keeps its child from growing too wide on a big screen.
 class ContentWidth extends StatelessWidget {
-  /// Creates the limit around [child].
+  /// Creates the box.
   const ContentWidth({super.key, required this.child});
 
-  /// The content.
+  /// What is inside.
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => Align(
-    alignment: Alignment.topCenter,
+  Widget build(BuildContext context) => Center(
+    heightFactor: 1,
     child: ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: Sizes.maxContentWidth),
       child: child,

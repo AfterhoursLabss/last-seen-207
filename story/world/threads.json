@@ -1,0 +1,20 @@
+{
+  "li": {"title": "+44 7700 900207", "kind": "direct", "with": "li", "unknown": true, "members": ["li", "script", "coach", "bala", "fr", "mai"]},
+  "nandu": {"title": "Nandu", "kind": "direct", "with": "nandu"},
+  "amma": {"title": "Amma", "kind": "direct", "with": "amma"},
+  "appa": {"title": "Appa", "kind": "direct", "with": "appa"},
+  "block": {"title": "B Block Residents", "kind": "group", "picture": "face_block", "members": ["pillai", "latha", "raju"]},
+  "sms": {"title": "JX-PARCEL", "kind": "direct", "with": "sms"},
+  "families": {"title": "Bring Them Home", "kind": "group", "picture": "jasmine", "members": ["seban", "marisa", "selvi", "iqbal", "captain", "kavitha", "nandu", "amma", "mai", "li", "fr"]},
+  "team": {"title": "Not The Families Group", "kind": "group", "picture": "case_door", "members": ["nandu", "seban", "marisa", "kavitha", "amma", "mai"]},
+  "seban": {"title": "Seban", "kind": "direct", "with": "seban"},
+  "marisa": {"title": "Marisa", "kind": "direct", "with": "marisa"},
+  "fr": {"title": "{fr}", "kind": "direct", "with": "fr"},
+  "bala": {"title": "Bala", "kind": "direct", "with": "bala"},
+  "iqbal": {"title": "Iqbal uncle", "kind": "direct", "with": "iqbal"},
+  "selvi": {"title": "Selvi amma", "kind": "direct", "with": "selvi"},
+  "captain": {"title": "Captain Anand", "kind": "direct", "with": "captain"},
+  "kavitha": {"title": "Inspector Kavitha", "kind": "direct", "with": "kavitha"},
+  "coach": {"title": "+44 7700 900614", "kind": "direct", "with": "coach", "unknown": true},
+  "mai": {"title": "Mai (Mae Sot)", "kind": "direct", "with": "mai"}
+}

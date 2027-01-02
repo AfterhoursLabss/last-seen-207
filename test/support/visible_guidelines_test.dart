@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'harness.dart';
+import 'phone.dart';
 import 'visible_guidelines.dart';
 
 /// Checks the checkers: they must still find what is wrong.

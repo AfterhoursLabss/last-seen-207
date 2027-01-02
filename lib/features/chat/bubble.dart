@@ -1,195 +1,284 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:last_seen_207/app/theme/app_theme.dart';
+import 'package:last_seen_207/app/theme/palette.dart';
 import 'package:last_seen_207/app/theme/tokens.dart';
+import 'package:last_seen_207/engine/node.dart';
+import 'package:last_seen_207/shared/dates.dart';
 
-/// A speech bubble. Received ones are on the left, the player's on the right.
+/// The shape of a message, on the left or on the right.
 class Bubble extends StatelessWidget {
-  /// Creates a bubble around [child].
+  /// Creates a bubble.
   const Bubble({
     super.key,
-    required this.isPlayer,
+    required this.isMine,
+    required this.startsRun,
+    required this.endsRun,
     required this.child,
-    this.startsRun = true,
     this.sender,
-    this.senderColor = AppColors.glowText,
+    this.senderColor,
     this.padding = textPadding,
+    this.onLongPress,
+    this.reactions = const [],
   });
 
-  /// Space around text.
-  static const EdgeInsets textPadding = EdgeInsets.symmetric(
-    horizontal: Space.x2,
-    vertical: Space.x1,
+  /// The space around text.
+  static const EdgeInsets textPadding = EdgeInsets.fromLTRB(
+    Space.x1 + Space.half,
+    Space.x1,
+    Space.x1 + Space.half,
+    Space.x1,
   );
 
-  /// Whether the player wrote it.
-  final bool isPlayer;
+  /// The space around a picture.
+  static const EdgeInsets picturePadding = EdgeInsets.all(Space.half);
 
-  /// Whether it is the first of several from the same person.
+  /// Whether the player wrote it.
+  final bool isMine;
+
+  /// Whether it is the first of several messages of one person.
   final bool startsRun;
 
-  /// The name above it, in group chats.
+  /// Whether it is the last of them.
+  final bool endsRun;
+
+  /// The name above the message, in a group.
   final String? sender;
 
-  /// The colour of [sender].
-  final Color senderColor;
+  /// The colour of the name.
+  final Color? senderColor;
 
-  /// Space around the content.
+  /// The space around [child].
   final EdgeInsets padding;
 
-  /// The content.
+  /// What a long press does.
+  final VoidCallback? onLongPress;
+
+  /// Emojis on the message.
+  final List<String> reactions;
+
+  /// The message.
   final Widget child;
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
     const round = Radius.circular(Radii.card);
-    const tail = Radius.circular(Radii.tail);
-    final bubble = DecoratedBox(
-      decoration: BoxDecoration(
-        color: isPlayer ? AppColors.liquid : AppColors.dusk,
-        borderRadius: BorderRadius.only(
-          topLeft: !isPlayer && startsRun ? tail : round,
-          topRight: isPlayer && startsRun ? tail : round,
-          bottomLeft: round,
-          bottomRight: round,
-        ),
-      ),
-      child: Padding(padding: padding, child: child),
+    const tight = Radius.circular(Radii.tail);
+    final shape = BorderRadius.only(
+      topLeft: isMine || startsRun ? round : tight,
+      bottomLeft: isMine || endsRun ? round : tight,
+      topRight: !isMine || startsRun ? round : tight,
+      bottomRight: !isMine || endsRun ? round : tight,
     );
-    return Padding(
-      padding: EdgeInsets.only(top: startsRun ? Space.x2 : Space.half),
-      child: LayoutBuilder(
-        builder: (context, constraints) => Align(
-          alignment: isPlayer ? Alignment.centerRight : Alignment.centerLeft,
-          child: ConstrainedBox(
-            constraints: BoxConstraints(
-              maxWidth: constraints.maxWidth * Sizes.bubbleShare,
-            ),
-            child: sender == null || !startsRun
-                ? bubble
+    final name = sender;
+    final bubble = Material(
+      color: isMine ? colors.mine : colors.theirs,
+      borderRadius: shape,
+      clipBehavior: Clip.antiAlias,
+      // The long press is offered to screen readers as an action of the whole
+      // message.
+      child: GestureDetector(
+        onLongPress: onLongPress,
+        excludeFromSemantics: true,
+        child: DefaultTextStyle.merge(
+          style: TextStyle(color: isMine ? colors.onMine : colors.text),
+          child: Padding(
+            padding: padding,
+            child: name == null
+                ? child
                 : Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
                     children: [
                       Padding(
-                        padding: const EdgeInsets.only(
-                          left: Space.half,
-                          bottom: Space.half,
+                        padding: EdgeInsets.fromLTRB(
+                          padding == textPadding ? 0 : Space.x1,
+                          padding == textPadding ? 0 : Space.half,
+                          0,
+                          Space.half / 2,
                         ),
                         child: Text(
-                          sender!,
-                          style: AppText.smallStrong.copyWith(
-                            color: senderColor,
+                          name,
+                          style: AppText.smallStrong.tint(
+                            senderColor ?? colors.accent,
                           ),
                         ),
                       ),
-                      bubble,
+                      child,
                     ],
                   ),
           ),
         ),
       ),
     );
+    return Align(
+      alignment: isMine ? Alignment.centerRight : Alignment.centerLeft,
+      child: LayoutBuilder(
+        builder: (context, constraints) => ConstrainedBox(
+          constraints: BoxConstraints(
+            // Large letters need the whole width.
+            maxWidth:
+                constraints.maxWidth *
+                math.min(
+                  1,
+                  Sizes.bubbleShare *
+                      math.max(1, MediaQuery.textScalerOf(context).scale(1)),
+                ),
+          ),
+          child: reactions.isEmpty
+              ? bubble
+              : Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: Space.x2),
+                      child: bubble,
+                    ),
+                    Positioned(
+                      bottom: 0,
+                      left: isMine ? null : Space.x1,
+                      right: isMine ? Space.x1 : null,
+                      child: _Reactions(reactions),
+                    ),
+                  ],
+                ),
+        ),
+      ),
+    );
   }
 }
 
-/// A centred line that nobody said, such as a time.
-class SystemLine extends StatelessWidget {
-  /// Creates the line.
-  const SystemLine(this.text, {super.key});
+class _Reactions extends StatelessWidget {
+  const _Reactions(this.emojis);
 
-  /// What it says.
-  final String text;
+  final List<String> emojis;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(
-      top: Space.x2,
-      left: Space.x2,
-      right: Space.x2,
+  Widget build(BuildContext context) => Semantics(
+    label: 'Reactions: ${emojis.join(' ')}',
+    excludeSemantics: true,
+    child: Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: Space.x1,
+        vertical: Space.half / 2,
+      ),
+      decoration: BoxDecoration(
+        color: context.colors.surface,
+        borderRadius: BorderRadius.circular(Radii.large),
+        border: Border.all(color: context.colors.wall, width: Sizes.stroke),
+      ),
+      child: Text(
+        emojis.toSet().join(),
+        style: AppText.small,
+        textScaler: TextScaler.noScaling,
+      ),
     ),
-    child: Text(text, style: AppText.small, textAlign: TextAlign.center),
   );
 }
 
-/// A centred line with an icon, for something the player did or found.
-class NoteLine extends StatelessWidget {
-  /// Creates the line.
-  const NoteLine({
+/// The time of a message, and how far it got.
+class MessageTime extends StatelessWidget {
+  /// Creates the label.
+  const MessageTime({
     super.key,
-    required this.icon,
-    required this.text,
-    this.onTap,
+    required this.time,
+    this.ticks,
+    this.isEdited = false,
+    this.color,
   });
 
-  /// What kind of thing it is.
-  final IconData icon;
+  /// When it was sent.
+  final DateTime time;
 
-  /// What happened.
-  final String text;
+  /// How far it got. Null for messages of other people.
+  final Ticks? ticks;
 
-  /// Opens the details, if there are any.
-  final VoidCallback? onTap;
+  /// Whether it was changed.
+  final bool isEdited;
+
+  /// Another colour, for a time that lies on a picture.
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
-    final line = Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: Space.x2,
-        vertical: Space.x1,
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: Sizes.iconSmall, color: AppColors.glowText),
-          const SizedBox(width: Space.x1),
-          Flexible(child: Text(text, style: AppText.smallStrong)),
+    final colors = context.colors;
+    final ticks = this.ticks;
+    final color =
+        this.color ?? (ticks == null ? colors.soft : colors.onMineSoft);
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          [if (isEdited) 'edited ', formatTime(context, time)].join(),
+          style: AppText.tiny.tint(color),
+        ),
+        if (ticks != null) ...[
+          const SizedBox(width: Space.half),
+          Icon(
+            ticks == Ticks.sent ? Icons.done_rounded : Icons.done_all_rounded,
+            size: Sizes.iconSmall,
+            color: ticks == Ticks.read ? colors.moon : color,
+            semanticLabel: switch (ticks) {
+              Ticks.sent => 'sent',
+              Ticks.delivered => 'delivered',
+              Ticks.read => 'read',
+            },
+          ),
         ],
-      ),
-    );
-    return Padding(
-      padding: const EdgeInsets.only(top: Space.x1),
-      child: Center(
-        child: onTap == null
-            ? line
-            : Semantics(
-                button: true,
-                child: InkWell(
-                  onTap: onTap,
-                  borderRadius: BorderRadius.circular(Radii.large),
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(
-                      minHeight: Sizes.tapTarget,
-                    ),
-                    child: Center(widthFactor: 1, heightFactor: 1, child: line),
-                  ),
-                ),
-              ),
-      ),
+      ],
     );
   }
 }
 
-/// The heading where an episode starts.
-class EpisodeHeading extends StatelessWidget {
-  /// Creates the heading.
-  const EpisodeHeading({super.key, required this.number, required this.title});
+/// Text with the time in its last line, when there is room for it.
+class TextWithTime extends StatelessWidget {
+  /// Creates the text.
+  const TextWithTime({
+    super.key,
+    required this.text,
+    required this.time,
+    this.style,
+  });
 
-  /// The episode's number.
-  final int number;
+  /// The words.
+  final String text;
 
-  /// The episode's title.
-  final String title;
+  /// The time.
+  final MessageTime time;
+
+  /// How the words look.
+  final TextStyle? style;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(top: Space.x3, bottom: Space.x1),
-    child: Semantics(
-      header: true,
-      child: Column(
-        children: [
-          Text('Episode $number', style: AppText.small),
-          Text(title, style: AppText.heading, textAlign: TextAlign.center),
-        ],
+  Widget build(BuildContext context) => Stack(
+    children: [
+      Text.rich(
+        TextSpan(
+          text: text,
+          style: style ?? AppText.message,
+          children: [
+            // Keeps a place free for the time. It breaks into a new line by
+            // itself when the last one is full.
+            WidgetSpan(
+              child: ExcludeSemantics(
+                child: Visibility(
+                  visible: false,
+                  maintainSize: true,
+                  maintainState: true,
+                  maintainAnimation: true,
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: Space.x1),
+                    child: time,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
-    ),
+      Positioned(right: 0, bottom: 0, child: time),
+    ],
   );
 }

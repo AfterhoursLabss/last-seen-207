@@ -1,81 +1,71 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:last_seen_207/app/theme/app_theme.dart';
-import 'package:last_seen_207/app/theme/tokens.dart';
+import 'package:last_seen_207/app/theme/palette.dart';
 
 void main() {
-  const surfaces = {
-    'ink': AppColors.ink,
-    'dusk': AppColors.dusk,
-    'liquid': AppColors.liquid,
-  };
-  const textColors = {
-    'paper': AppColors.paper,
-    'mist': AppColors.mist,
-    'glowText': AppColors.glowText,
-    'moon': AppColors.moon,
+  const palettes = {
+    'light': Palette.light,
+    'dark': Palette.dark,
+    'midnight': Palette.midnight,
   };
 
-  for (final surface in surfaces.entries) {
-    for (final text in textColors.entries) {
-      test('${text.key} text is readable on ${surface.key}', () {
-        expect(
-          contrastRatio(text.value, surface.value),
-          greaterThanOrEqualTo(4.5),
-        );
-      });
+  for (final MapEntry(key: name, value: colors) in palettes.entries) {
+    void expectReadable(String what, Color text, Color on) {
+      final ratio = contrastRatio(text, on);
+      expect(
+        ratio,
+        greaterThanOrEqualTo(4.5),
+        reason: '$what in $name is only ${ratio.toStringAsFixed(2)}:1',
+      );
     }
+
+    test('everything can be read in the $name theme', () {
+      final surfaces = {
+        'ground': colors.ground,
+        'surface': colors.surface,
+        'sunken': colors.sunken,
+        'wall': colors.wall,
+        'wallMark': colors.wallMark,
+        'theirs': colors.theirs,
+      };
+      for (final MapEntry(key: where, value: surface) in surfaces.entries) {
+        expectReadable('text on $where', colors.text, surface);
+        expectReadable('soft on $where', colors.soft, surface);
+        expectReadable('accent on $where', colors.accent, surface);
+        expectReadable('moonText on $where', colors.moonText, surface);
+        expectReadable('alert on $where', colors.alert, surface);
+      }
+      for (final (tone, person) in colors.people.indexed) {
+        expectReadable('person $tone', person, colors.theirs);
+        expectReadable('person $tone on ground', person, colors.ground);
+      }
+      expectReadable('onMine', colors.onMine, colors.mine);
+      expectReadable('onMineSoft', colors.onMineSoft, colors.mine);
+      expectReadable('onMoon', colors.onMoon, colors.moon);
+      expectReadable('onQuiet', colors.onQuiet, colors.quiet);
+      expectReadable('onBoard', colors.onBoard, colors.board);
+      expectReadable('onBoard on the grain', colors.onBoard, colors.boardGrain);
+      expectReadable('onCard', colors.onCard, colors.card);
+      expectReadable('onCardSoft', colors.onCardSoft, colors.card);
+      expectReadable('thread on a card', colors.onCard, colors.card);
+    });
   }
 
-  test('button text is readable on moon', () {
-    expect(
-      contrastRatio(AppColors.ink, AppColors.moon),
-      greaterThanOrEqualTo(4.5),
-    );
-  });
-
-  test('readableOn lightens a colour only as far as it has to', () {
-    final lightened = readableOn(AppColors.glow, AppColors.dusk);
-    expect(contrastRatio(lightened, AppColors.dusk), greaterThanOrEqualTo(4.5));
-    expect(readableOn(AppColors.moon, AppColors.dusk), AppColors.moon);
-  });
-
-  test('spacing, radii and sizes sit on the 8-point grid', () {
-    const onGrid = [
-      Space.x1,
-      Space.x2,
-      Space.x3,
-      Space.x4,
-      Space.x6,
-      Space.x8,
-      Radii.small,
-      Radii.card,
-      Radii.large,
-      Sizes.tapTarget,
-      Sizes.button,
-      Sizes.icon,
-      Sizes.avatar,
-      Sizes.avatarLarge,
-      Sizes.maxContentWidth,
-    ];
-    for (final value in onGrid) {
-      expect(value % 8, 0, reason: '$value is off the grid');
-    }
-    expect(Space.half, 4);
-  });
-
-  test('line heights sit on the 4-point baseline', () {
-    final styles = <TextStyle>[
-      AppText.display,
-      AppText.statement,
-      AppText.title,
-      AppText.heading,
-      AppText.body,
-      AppText.small,
-    ];
-    for (final style in styles) {
-      final lineHeight = style.fontSize! * style.height!;
-      expect((lineHeight / 4 - (lineHeight / 4).round()).abs(), lessThan(0.01));
+  test('no screen uses a raw colour', () {
+    final raw = RegExp(r'Color\(0x|Colors\.(?!transparent)|Color\.from');
+    for (final file in Directory('lib').listSync(recursive: true)) {
+      if (file is! File || !file.path.endsWith('.dart')) continue;
+      if (file.path.contains('app/theme/')) continue;
+      final lines = file.readAsLinesSync();
+      for (final (index, line) in lines.indexed) {
+        expect(
+          raw.hasMatch(line),
+          isFalse,
+          reason: '${file.path}:${index + 1}: ${line.trim()}',
+        );
+      }
     }
   });
 }
