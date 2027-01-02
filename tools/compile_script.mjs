@@ -468,8 +468,8 @@ class Writer {
 
   /** The sound of a spoken line. `as` is for somebody who imitates somebody else. */
   sound(from, text, condition, as) {
-    if (from === 'me') return {};
     if (as && !this.world.people[as]) throw new ScriptError(`there is no person "${as}"`);
+    if (from === 'me' && !as) return {};
     return { audio: this.audio(as ?? from, text, condition), voice: as ?? undefined };
   }
 

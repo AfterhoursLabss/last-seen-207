@@ -39,6 +39,7 @@ It is murukku. Not cement. Amma
 @ 23:30
 i recorded a cat today and now the cat wants royalties
 me: Pay the cat.
+react nandu 😂 "Pay the cat"
 in fish or in upi
 
 == sms quiet
@@ -53,6 +54,7 @@ latha: Which Swift
 pillai: White.
 latha: Mine is silver
 pillai: Madam nobody said it is yours.
+react raju 🙏 "nobody said it is yours"
 raju: sir swift is gone
 pillai: Good. This is last warning.
 

@@ -15,6 +15,8 @@ seen "last seen 3 October at 2:14 AM"
 marisa: I have now called 39 families. 31 people screamed. Two fainted. One father asked me if this is a scam. I said that it is a very good question.
 rename "Home"
 marisa: I have changed the name of the group. It is a description.
+react selvi 🌼 "It is a description"
+react kavitha 👍 "It is a description"
 == kavitha quiet
 @ 16:40
 A man came over the bridge this morning. On foot, with a suitcase. Thirty-four years old. He asked for the police, in very complete sentences.
@@ -79,6 +81,7 @@ beat 3
 pillai: I have to make an announcement.
 beat 3
 pillai: The white Swift is mine.
+react raju 😂 "The white Swift is mine"
 beat 4
 latha: WHAT
 pillai: I bought it in August. I wanted to announce it. But then I had already written the first warning.
@@ -237,6 +240,7 @@ marisa photo long_table: Fourteen people. One table. Three opinions about the sa
 kavitha: I am not there. I had to be in court. I ate in the canteen at noon, with eleven colleagues. They talk about cricket the whole time. Nobody had told me that. {hes}
 kavitha: It was very nice.
 seban: I ATE FOUR TIMES
+react amma ❤️ "FOUR TIMES"
 mai: my beds are empty. I don't like it. I cooked for two and Htoo ate both
 iqbal: I also have to write something. I can't say it. My voice is on the balcony
 iqbal photo motorcycle_last: This was scratched into a table. On the underside. Row two

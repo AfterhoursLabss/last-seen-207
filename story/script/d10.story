@@ -9,6 +9,12 @@ date 2026-09-21
 marisa: To everybody. The attempt this morning did not succeed. We don't know more yet. Please wait, and please write nothing outside this group.
 iqbal: We will wait. We are good at it.
 captain: I am with you all. I did not sleep either. {hes}
+== captain quiet
+@ 09:52
+captain call voice missed
+@ 12:20
+captain call voice missed
+My child. Your telephone is silent. I only want to know if you have eaten.
 == kavitha quiet
 @ 10:05
 me: Coach says that Bala is dead.

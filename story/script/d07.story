@@ -127,6 +127,7 @@ marisa: Seban.
 seban: CHANDNI HAS DONE LADAKH
 marisa: There are two countries in between, and one of them is having a war.
 seban: I WILL GO AROUND
+react nandu ❤️ "GO AROUND"
 * Seban, we need you here. {seban+1}
     seban: HERE I AM ONLY LOUD
 * Maybe not by bike.

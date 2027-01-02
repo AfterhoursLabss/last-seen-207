@@ -56,6 +56,7 @@ iqbal: {name}, we have not met. I am Iqbal from Ambur. I drove a school bus for 
 * What does he write? {iqbal+1}
     iqbal: That he is well. That there was a small party.
     iqbal: I read it aloud in the kitchen. My wife says I read it better than he writes it.
+    react selvi ❤️ "better than he writes it"
 iqbal: He was never a big writer. In school he wrote "I am fine" and then a drawing of a motorcycle.
 iqbal: Now he writes very correctly. So the job is good for him.
 beat 3

@@ -93,6 +93,8 @@ else
 // Everybody is doing something.
 == families @ 13:30
 marisa: I have an announcement. I have passed the last exam.
+react mai ❤️ "passed the last exam"
+react iqbal ❤️ "passed the last exam"
 seban: SHE HAS PASSED THE LAST EXAM
 marisa: I have just written that, Seban.
 seban: I KNOW. I AM SITTING NEXT TO YOU. I WANTED TO SHOUT IT SOMEWHERE

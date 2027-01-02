@@ -47,6 +47,8 @@ me: I don't know. Somebody who didn't tell.
 == families @ 08:30
 selvi: Good morning to all. 🌼 Today two flowers. 🌼🌼
 selvi photo payasam: 349 days. And he is twenty.
+react iqbal ❤️ "349 days"
+react marisa ❤️ "349 days"
 captain: Twenty! At twenty I was seasick every single day and told my mother that I was an officer.
 iqbal: At twenty my Imran repaired a bus. A whole bus. It still goes, but only to the left.
 marisa: Happy birthday to Bala. I have put it in the calendar for the coming forty years.
@@ -137,6 +139,7 @@ fact marisa: Flew to the border with a man who thanks everybody on a plane.
 == mai @ 14:02
 me: Two people are on their way to you. A tall one who shouts, and a lawyer.
 I have soup for one of them
+mai place "Mai's house": Third lane behind the market, Mae Sot. Yellow water pump. Don't ring, push.
 ok. now listen. I talked to Ko Lwin. he does it. one time. for his daughters
 his van has a place under the old boxes. three thin people. not four
 me: Ira, Joel and Bala.
@@ -339,6 +342,7 @@ fact kavitha: Only says something else when she is sure. It has been a long time
 == team @ 21:10
 marisa: We have landed twice. Now we are in a bus with a television. Seban is holding a durian that somebody gave him.
 seban: A WOMAN SAID I LOOK SAD
+react marisa 👍 "LOOK SAD"
 nandu: that's the most romantic thing that ever happened to anyone
 marisa: Mai has put both of us to work. Seban carries rice. I fill in forms. She said: you, lawyer, write until they believe it.
 marisa: We need the whole plan in one place. I don't like plans that live in five heads.
