@@ -1,0 +1,40 @@
+{
+  "values": {
+    "name": null,
+    "pron": ["he", "she", "they"],
+    "li": ["ira", "joel"],
+    "city": ["chennai", "bengaluru", "hyderabad"],
+    "work": ["nurse", "tester", "subtitles"],
+    "saved_as": null
+  },
+  "roles": {
+    "li": { "by": "li", "ira": "ira", "joel": "joel" },
+    "fr": { "by": "li", "ira": "joel", "joel": "ira" },
+    "ls": { "by": "li", "ira": "seban", "joel": "marisa" },
+    "fs": { "by": "li", "ira": "marisa", "joel": "seban" }
+  },
+  "words": {
+    "name": { "by": "name" },
+    "saved_as": { "by": "saved_as" },
+    "they": { "by": "pron", "he": "he", "she": "she", "they": "they" },
+    "them": { "by": "pron", "he": "him", "she": "her", "they": "them" },
+    "their": { "by": "pron", "he": "his", "she": "her", "they": "their" },
+    "theyre": { "by": "pron", "he": "he's", "she": "she's", "they": "they're" },
+    "child": { "by": "pron", "he": "son", "she": "daughter", "they": "child" },
+    "sir": { "by": "pron", "he": "sir", "she": "madam", "they": "friend" },
+    "anna": { "by": "pron", "he": "anna", "she": "akka", "they": "boss" },
+    "city": { "by": "city", "chennai": "Chennai", "bengaluru": "Bengaluru", "hyderabad": "Hyderabad" },
+    "work": { "by": "work", "nurse": "nurse", "tester": "software tester", "subtitles": "subtitle writer" },
+    "persona": { "by": "li", "ira": "Sofia", "joel": "Daniel" },
+    "li": { "by": "li", "ira": "Ira", "joel": "Joel" },
+    "fr": { "by": "li", "ira": "Joel", "joel": "Ira" },
+    "ls": { "by": "li", "ira": "Seban", "joel": "Marisa" },
+    "fs": { "by": "li", "ira": "Marisa", "joel": "Seban" },
+    "she": { "by": "li", "ira": "she", "joel": "he" },
+    "her": { "by": "li", "ira": "her", "joel": "him" },
+    "hers": { "by": "li", "ira": "her", "joel": "his" },
+    "he": { "by": "li", "ira": "he", "joel": "she" },
+    "him": { "by": "li", "ira": "him", "joel": "her" },
+    "his": { "by": "li", "ira": "his", "joel": "her" }
+  }
+}

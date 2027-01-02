@@ -4,7 +4,8 @@
   "type": "module",
   "description": "Story checker and media list generator for Last Seen 2:07.",
   "scripts": {
-    "check": "node validate_story.mjs",
+    "build": "node story.mjs build",
+    "check": "node validate_story.mjs && node story.mjs check",
     "test": "node --test",
     "media": "node list_media.mjs"
   },
