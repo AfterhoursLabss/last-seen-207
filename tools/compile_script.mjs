@@ -608,7 +608,7 @@ class Writer {
       throw new ScriptError(`write: puzzle kind id "Title". Kinds: ${puzzleKinds.join(', ')}`);
     }
     const [, kind, id, title] = match;
-    const puzzle = { kind, title, ask: null, hints: [], reward: 1, tries: 3 };
+    const puzzle = { kind, title: this.checkText(title), ask: null, hints: [], reward: 1, tries: 3 };
     const list = (key) => (puzzle[key] ??= []);
     for (const child of line.children) {
       this.at(child, () => {

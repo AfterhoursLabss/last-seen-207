@@ -107,27 +107,27 @@ me: We knew nothing. In December he bought an English dictionary. In January he 
 me: On 14 March his heart stopped. In the night, with the phone in his hand. When I went to the bank for the papers, there was nothing there. And there was a loan on the house.
 beat 3
 doc "Account statement": January to March. Only the large ones.
-    12 January | Sri Lakshmi Traders | 5,00,000
-    29 January | K. M. Enterprises | 6,40,000
-    10 February | Seafarers' Welfare Fund | 4,00,000
-    26 February | Sri Lakshmi Traders | 8,00,000
+    12 January | Two Parrots Umbrella Mart | 5,00,000
+    29 January | Open Window Textiles | 6,40,000
+    10 February | Following Seas Fund | 4,00,000
+    26 February | Two Parrots Umbrella Mart | 8,00,000
     Total | four payments | 23,40,000
-marisa: That is the same way they do it with everybody. Shops that don't exist.
+marisa: Thirteen lakhs for umbrellas. That is how they do it with everybody. Shops that don't exist.
 beat 2
 marisa: No. Wait. One of these is different.
 puzzle choose four_payments "Four payments"
     ask: Three of these went to shops that nobody has ever seen. Which one still looks like him?
-    - Sri Lakshmi Traders, 5,00,000 => A name on a door that is always closed.
-    - K. M. Enterprises, 6,40,000 => Nobody at that address has heard of it.
-    + Seafarers' Welfare Fund, 4,00,000 => He had paid into that every year since he left the sea. Only never so much.
-    - Sri Lakshmi Traders, 8,00,000 => The same closed door, and more money than before.
+    - Two Parrots Umbrella Mart, 5,00,000 => A name on a door that is always closed.
+    - Open Window Textiles, 6,40,000 => Nobody at that address has heard of it.
+    + Following Seas Fund, 4,00,000 => For the families of drowned sailors. He had paid into it every year since he left the sea. Only never so much.
+    - Two Parrots Umbrella Mart, 8,00,000 => The same closed door, and more money than before.
     hint: Think of what he was, before he was a man with a shop.
     hint: Who looks after the families of sailors?
-    done: In the middle of it all he gave four lakhs to the seamen's fund. He was being robbed, and he still gave to others.
-me: The Seafarers' Fund. That one was really him. He paid in every year.
+    done: In the middle of it all he gave four lakhs to a fund for the families of sailors. He was being robbed, and he still gave to others.
+me: The Following Seas Fund. It's for the families of drowned sailors. That one was really him. He paid in every year.
 marisa: He was being robbed, and in between he gave to charity.
 me: That's him. That's exactly him.
-clue seamens_fund "4,00,000 to the seamen's fund": In the middle of the robbery he gave four lakhs to the Seafarers' Welfare Fund. Every year he paid in. Never so much.
+clue seamens_fund "4,00,000 to the sailors' fund": In the middle of the robbery he gave four lakhs to the Following Seas Fund. He paid in every year. Never so much.
 marisa: How did he write to her? What did they talk about?
 me: I don't know. His phone is locked. Six digits, and after five mistakes it sleeps for a day. I've tried every birthday in this family.
 me: I only ever saw one message. It was on the screen when we found him.
@@ -146,7 +146,7 @@ marisa: Thank you. I will tell Seban. I will use small letters.
 marisa: And {name}. I am sorry about your father. I don't have a number for that one.
 fact me: Has been looking for a woman called Sofia since March.
 fact me: Lost Appa on 14 March. And 23,40,000 rupees, but that is the smaller thing.
-fact appa: Gave to the seamen's fund every year.
+fact appa: Gave to a fund for the families of sailors every year.
 
 == seban @ 11:20
 I READ IT

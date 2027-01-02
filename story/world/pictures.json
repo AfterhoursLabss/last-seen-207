@@ -85,5 +85,20 @@
   },
   "park_river": {
     "alt": "Seen across a wide brown river by day: a long wall with three white blocks behind it and a water tower with a white heron. Smoke rises from a kitchen at the right end. In the wall next to it is a small grey gate with piled-up boxes. On the left, by the water, stands a rusty old pump."
+  },
+  "crown_pieces": {
+    "alt": "Nine torn pieces of yellow paper lie drying on the lid of an old rice cooker. Some of them have points cut into the edge."
+  },
+  "paper_crown": {
+    "alt": "A crown cut out of yellow paper, flattened and put together from torn pieces. Along its lower edge somebody has written in ballpoint pen: NEXT YEAR THE BURNT PART IS FOR YOU BOSS."
+  },
+  "child_radio": {
+    "alt": "An old, slightly faded photo of a six-year-old child in a radio repair shop, wearing headphones that are much too big and looking up, listening."
+  },
+  "amma_call": {
+    "alt": "Video: a woman of fifty-eight with grey in her hair, in a cotton sari, very close to the camera. Behind her are shelves full of old radios."
+  },
+  "appa_ship": {
+    "alt": "A faded colour photo from the eighties: a young man with a moustache in a white shirt sits in the radio room of a ship, one hand on a Morse key, and smiles past the camera."
   }
 }
