@@ -30,6 +30,8 @@ flutter:
     - story/threads.json
     - story/evidence.json
     - story/episodes/
+    - story/world/
+    - story/days/
     - assets/audio/
     - assets/video/
     - assets/images/
