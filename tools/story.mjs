@@ -59,7 +59,7 @@ export function compileAll(world, scripts) {
 
 /** The scripts of a folder, in playing order. */
 export function readScripts(world, dir = storyDir) {
-  const order = world.season.episodes.flatMap((episode) => [...episode.days, episode.side]).filter(Boolean);
+  const order = world.season.episodes.flatMap((episode) => [...episode.days, ...episode.sides]);
   const scripts = new Map();
   for (const id of order) {
     const file = join(dir, 'script', `${id}.story`);

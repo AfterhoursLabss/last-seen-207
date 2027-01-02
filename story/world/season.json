@@ -1,10 +1,10 @@
 {
   "title": "Last Seen 2:07",
   "episodes": [
-    { "number": 1, "title": "Wrong Number", "line": "It begins with a mistake. Somebody else's Saturday.", "days": ["d01", "d02", "d03"], "side": "s01" },
-    { "number": 2, "title": "Bring Them Home", "line": "Three families. Three cheerful letters. One lie.", "days": ["d04", "d05", "d06"], "side": "s02" },
-    { "number": 3, "title": "Gate Three", "line": "A gate, a van, and a boy who can do voices.", "days": ["d07", "d08", "d09"], "side": "s03" },
-    { "number": 4, "title": "Silence Period", "line": "What a father did not send.", "days": ["d10", "d11", "d12"], "side": "s04" },
-    { "number": 5, "title": "2:08", "line": "The river is rising. So is the minute after.", "days": ["d13", "d14", "d15"], "side": "s05" }
+    { "number": 1, "title": "Wrong Number", "line": "It begins with a mistake. Somebody else's Saturday.", "days": ["d01", "d02", "d03"], "sides": ["s01"] },
+    { "number": 2, "title": "Bring Them Home", "line": "Three families. Three cheerful letters. One lie.", "days": ["d04", "d05", "d06"], "sides": ["s02"] },
+    { "number": 3, "title": "Gate Three", "line": "A gate, a van, and a boy who can do voices.", "days": ["d07", "d08", "d09"], "sides": ["s03"] },
+    { "number": 4, "title": "Silence Period", "line": "What a father did not send.", "days": ["d10", "d11", "d12"], "sides": ["s04"] },
+    { "number": 5, "title": "2:08", "line": "The river is rising. So is the minute after.", "days": ["d13", "d14", "d15"], "sides": ["s05", "s06"] }
   ]
 }
