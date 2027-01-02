@@ -30,7 +30,7 @@ export function apply(effects, state) {
   state.gems += effects?.gems ?? 0;
 }
 
-const shown = new Set(['say', 'voice', 'photo', 'doc', 'place', 'line', 'note']);
+const shown = new Set(['say', 'voice', 'photo', 'doc', 'place', 'line', 'sheet', 'note']);
 
 /**
  * Plays one day.

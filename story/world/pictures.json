@@ -49,5 +49,38 @@
   },
   "wedding_radio": {
     "alt": "An old, faded wedding portrait. A young woman in a silk sari and a thin young man stand beside a large wooden radio. His one hand lies on the radio, the other is behind his back."
+  },
+  "crow": {
+    "alt": "Rice, a vada and fried snacks on a banana leaf on top of an old wall. A crow stands next to it and holds its head on one side."
+  },
+  "old_computer": {
+    "alt": "An old grey computer screen in a dark repair shop, half hidden behind a table. Green letters glow on it."
+  },
+  "ship_clock": {
+    "alt": "A round brass ship's clock on a wall. Two thin slices of its dial are painted red: from 15 to 18 minutes, and from 45 to 48."
+  },
+  "window_view": {
+    "alt": "Seen through a dirty window at night: a wide dark river. On the left, far away, a bridge with two rows of lights. On the right, a golden temple on a dark hill. Close by, a water tower with a blue belt and a white heron painted on it."
+  },
+  "moei_map": {
+    "alt": "A map drawn by hand. A river runs from top to bottom with two bridges across it. On the right bank, further down, a hill with a temple. Point A is above both bridges and B between them, both on the left bank. C is below both bridges on the left bank. D is on the temple hill."
+  },
+  "ira_face": {
+    "alt": "A dark, crooked photo of a young woman with tired eyes and short, uneven hair. She is almost smiling. Behind her is a dim corridor with a pipe along the wall, and in the door at its end stands a dark figure."
+  },
+  "joel_face": {
+    "alt": "A dark, crooked photo of a young man with tired eyes and short, untidy hair. He is almost smiling. Behind him is a dim corridor with a pipe along the wall, and in the door at its end stands a dark figure."
+  },
+  "balcony_light": {
+    "alt": "A small balcony at night, seen from inside. A single warm lamp burns above a plastic chair and a drying T-shirt. Behind it are the lights of other buildings."
+  },
+  "payasam": {
+    "alt": "A big steel pot of creamy payasam with fried cashews on top, on a small gas stove. A woman's hand with glass bangles rests on its edge."
+  },
+  "ira_sheet": {
+    "alt": "Video: a young woman with short, uneven hair in a dark corridor, lit by her phone. She holds a white sheet of paper below her eyes."
+  },
+  "joel_sheet": {
+    "alt": "Video: a young man with short, untidy hair in a dark corridor, lit by his phone. He holds a white sheet of paper below his eyes."
   }
 }

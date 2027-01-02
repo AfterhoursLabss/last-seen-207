@@ -350,7 +350,8 @@ class Writer {
     const main = this.world.threads[this.thread]?.with;
     if (main && /^(voice|photo|doc|place)\b[^:]*:/.test(source)) source = `${main} ${source}`;
     const match = /^([a-z]+)((?:\s+[a-z]+)?)(?:\s+([a-z0-9_]+))?(?:\s+"([^"]*)")?\s*:\s*(.*)$/s.exec(source);
-    const known = match && (match[1] === 'me' || match[1] === 'note' || this.isPerson(match[1]));
+    const known =
+      match && (['me', 'note'].includes(match[1]) || (match[1] === 'sheet' && this.call) || this.isPerson(match[1]));
     const call = /^([a-z]+) call (voice|video)( out| missed)?( [a-z0-9_]+)?$/.exec(source);
     if (call) {
       this.startCall(line, call);
@@ -404,6 +405,7 @@ class Writer {
       if (form) throw new ScriptError('a call has only spoken lines and notes');
       this.pass(text.length / 14);
       if (from === 'note') this.add('sound', seed, { ...this.place(), text, if: condition });
+      else if (from === 'sheet') this.add('sheet', seed, { ...this.place(), text, if: condition });
       else common('line', { text, audio: from === 'me' ? undefined : this.audio(from, text, condition) });
       return;
     }
@@ -453,7 +455,7 @@ class Writer {
   }
 
   checkMember(from) {
-    if (from === 'me' || from === 'note') return;
+    if (['me', 'note', 'sheet'].includes(from)) return;
     const thread = this.world.threads[this.thread];
     if (!thread) throw new ScriptError('say in which chat this happens first, with "== chat"');
     const { roles } = this.world.words;
