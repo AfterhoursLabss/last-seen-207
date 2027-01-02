@@ -248,6 +248,7 @@ I HAVE NEVER MET A PERSON LIKE THIS
 * Put something on her hands.
     COCONUT OIL. I ALREADY DID. SHE SAID "NOTED". LIKE THE INSPECTOR
 == marisa @ 20:34
+J| marisa photo joel_boat: I looked for a photo in which he isn't thin. He is nineteen here. One day later he fell off exactly this boat. He has never told me how he came back. {pass}
 A hypothetical question. Point 1. If a person shouts all the time, but only because a button is broken.
 me: Yes?
 Point 2. And one notices that one hears it softly by now.
