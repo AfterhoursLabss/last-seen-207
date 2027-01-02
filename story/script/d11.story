@@ -95,6 +95,10 @@ puzzle code appa_phone "How he said good night"
 beat 3
 note: The first thing you see is the wallpaper. It is you, six years old, with headphones that are much too big.
 me photo child_radio: You had me on your phone. {pass}
+beat 2
+note: Then his phone finds the network. It buzzes. It buzzes again. It doesn't stop any more: every message that you have sent him since March arrives, one after the other.
+ticks delivered
+note: On your own phone each of them gets its second tick.
 * [Put the phone down for a moment]
 * Hello, Appa.
 

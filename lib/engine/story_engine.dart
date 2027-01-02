@@ -114,6 +114,10 @@ final class StoryEngine {
         for (final MapEntry(:key, :value) in state.logs.entries)
           if (!gone.contains(key)) key: value,
       }),
+      reactions: Map.unmodifiable({
+        for (final MapEntry(:key, :value) in state.reactions.entries)
+          if (!gone.contains(key.split('/').first)) key: value,
+      }),
     );
     return begin(cleared, id);
   }
@@ -155,7 +159,10 @@ final class StoryEngine {
       ChoiceNode() ||
       AskNode() ||
       PuzzleNode() => throw IllegalMove('${node.id} waits for the player'),
-      EndNode() => state.withLog(state.log!.after(Event(node.id), null)),
+      EndNode(:final ending) =>
+        state
+            .withLog(state.log!.after(Event(node.id), null))
+            .copyWith(endings: {...state.endings, ?ending}),
       ClueNode(:final clue) => _advance(
         state.copyWith(
           memory: state.memory.copyWith(clues: {...state.clues, clue}),
@@ -281,6 +288,17 @@ final class StoryEngine {
   /// Switches the premium pass on or off.
   GameState setPass(GameState state, {required bool isActive}) =>
       state.copyWith(wallet: state.wallet.copyWith(hasPass: isActive));
+
+  /// Puts [emoji] on an entry, or takes it away when it is there already.
+  GameState react(GameState state, String entry, String emoji) {
+    final reactions = {...state.reactions};
+    if (reactions[entry] == emoji) {
+      reactions.remove(entry);
+    } else {
+      reactions[entry] = emoji;
+    }
+    return state.copyWith(reactions: Map.unmodifiable(reactions));
+  }
 
   /// Notes that the player has seen [count] entries of a chat.
   GameState markSeen(GameState state, String chat, int count) =>

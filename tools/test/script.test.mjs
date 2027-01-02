@@ -142,6 +142,12 @@ test('a line of a call can change the picture, of one person too', () => {
   assert.throws(() => nodes('li call video sea\n    note: A fan. {pic:moon}'), /no picture "moon"/);
 });
 
+test('messages can stay without a second tick', () => {
+  const [ticks] = nodes('ticks sent\nme: Hello.');
+  assert.deepEqual([ticks.type, ticks.level], ['ticks', 'sent']);
+  assert.throws(() => nodes('ticks green'), /ticks sent/);
+});
+
 test('a silent call shows sheets of paper, and only a call can', () => {
   const [call, sheet, sound] = nodes('li call video sea\n    sheet: hi {name}\n    note: No sound.');
   assert.equal(call.type, 'call');

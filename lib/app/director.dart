@@ -16,6 +16,7 @@ final class Activity {
     required this.chat,
     required this.person,
     required this.doing,
+    required this.length,
     this.draft,
   });
 
@@ -27,6 +28,9 @@ final class Activity {
 
   /// What they do.
   final Doing doing;
+
+  /// How long it takes.
+  final Duration length;
 
   /// What the player is typing.
   final String? draft;
@@ -336,6 +340,10 @@ final class Director extends ChangeNotifier {
     return null;
   }
 
+  /// Puts [emoji] on an entry of a chat, or takes it away.
+  void react(String entry, String emoji) =>
+      _update(engine.react(_state, entry, emoji));
+
   /// Gems from the shop.
   void addGems(int gems) => _update(engine.addGems(_state, gems));
 
@@ -434,6 +442,7 @@ final class Director extends ChangeNotifier {
         MissedNode() => true,
         BeatNode() ||
         SeenNode() ||
+        TicksNode() ||
         RenameNode() ||
         TypingNode() ||
         ReactNode() => isNew,
@@ -485,7 +494,7 @@ final class Director extends ChangeNotifier {
     _phases = phases;
     if (index < phases.length) {
       final phase = phases[index];
-      _activity = _activityOf(node, phase.doing);
+      _activity = _activityOf(node, phase);
       _timer = Timer(phase.length, () {
         _play(node, phases, index + 1);
         if (index + 1 < phases.length) notifyListeners();
@@ -500,9 +509,9 @@ final class Director extends ChangeNotifier {
     _run();
   }
 
-  Activity? _activityOf(Node node, Doing doing) {
+  Activity? _activityOf(Node node, Phase phase) {
     final chat = node.chat;
-    if (chat == null || doing == Doing.waiting) return null;
+    if (chat == null || phase.doing == Doing.waiting) return null;
     final from = switch (node) {
       MessageNode(:final message) => message.from,
       TypingNode(:final from) => from,
@@ -512,7 +521,8 @@ final class Director extends ChangeNotifier {
     return Activity(
       chat: chat,
       person: from == 'me' ? null : story.words.personOf(from, _state),
-      doing: doing,
+      doing: phase.doing,
+      length: phase.length,
       draft: node is SayNode && from == 'me'
           ? story.words.fill(node.text, _state)
           : null,

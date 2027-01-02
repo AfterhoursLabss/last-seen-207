@@ -222,6 +222,8 @@ final class GameState {
     this.logs = const {},
     this.current,
     this.seen = const {},
+    this.reactions = const {},
+    this.endings = const {},
   });
 
   /// What the story remembers.
@@ -238,6 +240,12 @@ final class GameState {
 
   /// How many entries of each chat the player has seen.
   final Map<String, int> seen;
+
+  /// Emojis that the player put on messages, by entry.
+  final Map<String, String> reactions;
+
+  /// The endings that were ever reached. They stay when days are played again.
+  final Set<String> endings;
 
   /// The name, the city and so on.
   Map<String, String> get values => memory.values;
@@ -261,12 +269,16 @@ final class GameState {
     Map<String, DayLog>? logs,
     String? current,
     Map<String, int>? seen,
+    Map<String, String>? reactions,
+    Set<String>? endings,
   }) => GameState(
     memory: memory ?? this.memory,
     wallet: wallet ?? this.wallet,
     logs: logs ?? this.logs,
     current: current ?? this.current,
     seen: seen ?? this.seen,
+    reactions: reactions ?? this.reactions,
+    endings: endings ?? this.endings,
   );
 
   /// This state with another log for the day that is being played.
@@ -290,6 +302,8 @@ final class SavedGame {
     'days': state.logs.keys.toList(),
     'current': state.current,
     'seen': state.seen,
+    'reactions': state.reactions,
+    'endings': state.endings.toList(),
   });
 
   /// One day.
@@ -311,12 +325,18 @@ final class SavedGame {
       logs[day] = DayLog.fromJson(JsonReader(_parse(text, day), day));
     }
     final seen = json.object('seen');
+    final reactions = json.object('reactions');
     return GameState(
       memory: Memory.fromJson(json.object('memory')),
       wallet: Wallet.fromJson(json.object('wallet')),
       logs: Map.unmodifiable(logs),
       current: json.optional<String>('current'),
       seen: {for (final chat in seen.keys) chat: seen.required<int>(chat)},
+      reactions: {
+        for (final entry in reactions.keys)
+          entry: reactions.required<String>(entry),
+      },
+      endings: json.list<String>('endings').toSet(),
     );
   }
 

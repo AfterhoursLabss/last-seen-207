@@ -323,6 +323,29 @@ void main() {
       expect(state.current, 'd01');
     });
 
+    test('an emoji can be put on a message, changed and taken away', () {
+      final engine = engineOf(days);
+      var state = engine.react(engine.newGame(), 'd01/a', '❤️');
+      state = engine.react(state, 'd02/b', '😂');
+      expect(state.reactions, {'d01/a': '❤️', 'd02/b': '😂'});
+      state = engine.react(state, 'd01/a', '🙏');
+      expect(state.reactions['d01/a'], '🙏');
+      state = engine.react(state, 'd01/a', '🙏');
+      expect(state.reactions.keys, ['d02/b']);
+      expect(engine.replay(state, 'd01').reactions, isEmpty);
+    });
+
+    test('an ending that was reached stays in the collection', () {
+      final engine = engineOf([
+        [
+          {...dayEnd(), 'ending': 'together', 'title': '2:08'},
+        ],
+      ]);
+      final state = finish(engine, engine.newGame());
+      expect(state.endings, {'together'});
+      expect(engine.replay(state, 'd01').endings, {'together'});
+    });
+
     test('side stories need the pass and the end of their episode', () {
       final engine = engineOf(days, side: [say('s', 'Before'), dayEnd('es')]);
       var state = finish(engine, engine.newGame());
@@ -414,6 +437,8 @@ void main() {
       state = engine.play(state, engine.next(state)!);
       state = engine.choose(state, engine.next(state)! as ChoiceNode, 0);
       state = engine.markSeen(state, 'nandu', 2);
+      state = engine.react(state, 'd01/a', '❤️');
+      state = state.copyWith(endings: {'together'});
       final frame = SavedGame.encodeFrame(state);
       final days = {
         for (final log in state.logs.values) log.day: SavedGame.encodeDay(log),

@@ -133,6 +133,10 @@ sealed class Node {
         emoji: json.required<String>('emoji'),
       ),
       'seen' => SeenNode(frame, text: json.optional<String>('text')),
+      'ticks' => TicksNode(
+        frame,
+        level: Ticks.values.byName(json.required<String>('level')),
+      ),
       'rename' => RenameNode(
         frame,
         title: json.required<String>('title'),
@@ -416,6 +420,28 @@ final class SeenNode extends Node {
 
   /// What it says. Null goes back to what the app works out by itself.
   final String? text;
+}
+
+/// How far the player's messages get in a chat.
+enum Ticks {
+  /// They leave this phone, and arrive nowhere.
+  sent,
+
+  /// They arrive on a phone that nobody looks at.
+  delivered,
+
+  /// They are read.
+  read,
+}
+
+/// From now on the player's messages in this chat get this far. That counts
+/// for the older ones too.
+final class TicksNode extends Node {
+  /// Creates the node.
+  const TicksNode(super.frame, {required this.level});
+
+  /// How far.
+  final Ticks level;
 }
 
 /// A chat gets another name.

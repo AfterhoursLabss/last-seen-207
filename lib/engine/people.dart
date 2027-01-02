@@ -56,6 +56,8 @@ final class Chat {
     required this.isGroup,
     this.main,
     this.members = const [],
+    this.isUnknown = false,
+    this.picture,
   });
 
   /// Reads one entry of `threads.json`.
@@ -65,6 +67,8 @@ final class Chat {
     isGroup: json.required<String>('kind') == 'group',
     main: json.optional<String>('with'),
     members: json.list<String>('members'),
+    isUnknown: json.optional<bool>('unknown') ?? false,
+    picture: json.optional<String>('picture'),
   );
 
   /// The id the scripts use.
@@ -81,4 +85,10 @@ final class Chat {
 
   /// Everybody who can write here.
   final List<String> members;
+
+  /// Whether it starts as a number that nobody knows, without a face.
+  final bool isUnknown;
+
+  /// The picture of a group.
+  final String? picture;
 }

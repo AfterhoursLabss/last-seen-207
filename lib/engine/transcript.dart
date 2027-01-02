@@ -196,6 +196,9 @@ final class ChatLog {
 
   /// The line under the name, when the story says what it is.
   String? presence;
+
+  /// How far the player's messages get.
+  Ticks ticks = Ticks.read;
 }
 
 /// Two cards that were tied together, and the episode in which it happened.
@@ -249,6 +252,9 @@ final class Transcript {
   /// Counts the chats' changes, so that a list knows when to sort itself again.
   final List<String> order = [];
 
+  /// The names and faces that the story gave to chats. A side story takes them
+  /// from the days before it.
+  final Map<String, RenameNode> _names = {};
   CallEntry? _call;
   String? _callChat;
 
@@ -274,6 +280,8 @@ final class Transcript {
       case FactNode(:final about, :final text):
         final person = story.words.personOf(about, state);
         (facts[person] ??= []).add(story.words.fill(text, state));
+      case RenameNode(:final chat?) when !day.isSide || day.id == _side:
+        _names[chat] = node;
       case ClueNode(:final clue):
         final card = story.clue(clue);
         if (card != null) (clues[day.episode] ??= []).add(_filled(card, state));
@@ -299,11 +307,12 @@ final class Transcript {
     final chat = node.chat;
     if (chat == null) return;
     final log = chats.putIfAbsent(chat, () {
-      final chatInfo = story.chats[chat]!;
-      final main = chatInfo.main;
+      final known = _names[chat];
+      final info = story.chats[chat]!;
+      final face = known?.face ?? (info.isUnknown ? null : info.main);
       return ChatLog._(
-        story.words.fill(chatInfo.title, state),
-        main == null ? null : story.words.personOf(main, state),
+        story.words.fill(known?.title ?? info.title, state),
+        face == null ? null : story.words.personOf(face, state),
       );
     });
     final id = '${day.id}/${node.id}';
@@ -393,6 +402,8 @@ final class Transcript {
         );
       case SeenNode(:final text):
         log.presence = text;
+      case TicksNode(:final level):
+        log.ticks = level;
       case RenameNode(:final title, :final face):
         log.title = fill(title);
         if (face != null) log.face = personOf(face);

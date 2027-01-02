@@ -56,7 +56,7 @@ const compact = (object) =>
 const puzzleKinds = ['code', 'word', 'order', 'choose', 'connect', 'mark', 'morse', 'spot', 'tiles', 'tune', 'pattern'];
 
 const commands = new Set(
-  ('episode day side date == @ set :: -> beat window seen rename react retract clue fact ask puzzle end ending').split(' '),
+  ('episode day side date == @ set :: -> beat window seen ticks rename react retract clue fact ask puzzle end ending').split(' '),
 );
 
 /** Writes the nodes of one script. */
@@ -266,6 +266,10 @@ class Writer {
       }
       case 'seen':
         this.add('seen', text, { thread: this.thread, text: rest === 'auto' ? undefined : this.unquote(rest) });
+        return;
+      case 'ticks':
+        if (!['sent', 'delivered', 'read'].includes(rest)) throw new ScriptError('write: ticks sent, ticks delivered or ticks read');
+        this.add('ticks', text, { thread: this.thread, level: rest });
         return;
       case 'rename': {
         const match = /^"([^"]+)"(?:\s+as\s+([a-z]+))?$/.exec(rest);

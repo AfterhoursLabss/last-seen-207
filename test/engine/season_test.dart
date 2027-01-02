@@ -155,6 +155,41 @@ void main() {
     expect(side.facts, main.facts);
   });
 
+  test('a stranger has no face, and a side story knows the new name', () {
+    final start = engine.newGame();
+    final first = playThrough(
+      engine,
+      start,
+      pick: randomPick(1),
+      stop: (node) => node is ChoiceNode && node.chat == 'li',
+    );
+    final stranger = Transcript(realSeason, first).chats['li']!;
+    expect(stranger.title, startsWith('+44'));
+    expect(stranger.face, isNull);
+
+    final state = playSeason(1, hasPass: true);
+    final side = Transcript(realSeason, engine.begin(state, 's06'));
+    expect(side.chats['families']!.title, 'Home');
+    expect(side.chats['amma']!.face, 'amma');
+  });
+
+  test('messages to Appa arrive on day 11, and not before', () {
+    Ticks? ticksAfter(int days) {
+      var state = engine.newGame();
+      for (final id in realSeason.mainDays.take(days)) {
+        state = playThrough(
+          engine,
+          engine.begin(state, id),
+          pick: randomPick(2),
+        );
+      }
+      return Transcript(realSeason, state).chats['appa']?.ticks;
+    }
+
+    expect(ticksAfter(10), Ticks.sent);
+    expect(ticksAfter(11), Ticks.delivered);
+  });
+
   test('every picture that is shown has a description', () {
     for (final day in realSeason.days.values) {
       for (final node in day.nodes) {
