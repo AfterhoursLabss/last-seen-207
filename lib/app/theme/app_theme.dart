@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:last_seen_207/app/theme/page_transition.dart';
+import 'package:last_seen_207/app/theme/palette.dart';
 import 'package:last_seen_207/app/theme/tokens.dart';
 
 /// Font families bundled with the app.
@@ -10,106 +11,137 @@ abstract final class AppFonts {
 
   /// Everything else.
   static const String text = 'Figtree';
+
+  /// What somebody wrote by hand.
+  static const String hand = 'Kalam';
 }
 
-/// Every text style in the app.
+/// Every text style in the app. They have no colour: text takes the one of its
+/// place, and `.tint` gives it another.
 abstract final class AppText {
-  static TextStyle _figtree(
+  static TextStyle _style(
+    String family,
     double size,
-    double height, {
+    double height, [
     FontWeight weight = FontWeight.w400,
-    Color color = AppColors.paper,
-  }) => TextStyle(
-    fontFamily: AppFonts.text,
+  ]) => TextStyle(
+    fontFamily: family,
     fontSize: size,
     height: height / size,
     fontWeight: weight,
-    fontVariations: [FontVariation.weight(weight.value.toDouble())],
-    color: color,
+    fontVariations: family == AppFonts.text
+        ? [FontVariation.weight(weight.value.toDouble())]
+        : null,
     letterSpacing: 0,
   );
 
-  static TextStyle _tenor(double size, double height) => TextStyle(
-    fontFamily: AppFonts.heading,
-    fontSize: size,
-    height: height / size,
-    fontWeight: FontWeight.w400,
-    color: AppColors.paper,
-    letterSpacing: 0,
-  );
+  /// The name of the game, and the clock at 2:07.
+  static final TextStyle display = _style(AppFonts.heading, 40, 48);
 
-  /// The name of the game, and nothing else.
-  static final TextStyle display = _tenor(40, 48);
-
-  /// The cliffhanger and other lines that deserve the whole screen.
-  static final TextStyle statement = _tenor(28, 40);
+  /// The last words of a day, and other lines that deserve the whole screen.
+  static final TextStyle statement = _style(AppFonts.heading, 28, 40);
 
   /// Screen titles.
-  static final TextStyle title = _tenor(24, 32);
+  static final TextStyle title = _style(AppFonts.heading, 24, 32);
 
   /// Card and section headings.
-  static final TextStyle heading = _tenor(20, 24);
+  static final TextStyle heading = _style(AppFonts.heading, 20, 28);
 
-  /// Messages and reading text.
-  static final TextStyle body = _figtree(16, 24);
+  /// Reading text.
+  static final TextStyle body = _style(AppFonts.text, 16, 24);
+
+  /// Messages.
+  static final TextStyle message = _style(AppFonts.text, 16, 22);
+
+  /// A message that is nothing but emojis.
+  static final TextStyle emoji = _style(AppFonts.text, 40, 48);
 
   /// What is said in a call. Large, because it is read while it is spoken.
-  static final TextStyle caption = _figtree(20, 28);
+  static final TextStyle caption = _style(AppFonts.text, 20, 28);
 
   /// One character of a code.
-  static final TextStyle code = _figtree(28, 32, weight: FontWeight.w600);
-
-  /// Names, and anything in a list that must stand out.
-  static final TextStyle bodyStrong = _figtree(16, 24, weight: FontWeight.w600);
-
-  /// Buttons.
-  static final TextStyle button = _figtree(16, 24, weight: FontWeight.w600);
-
-  /// Secondary text.
-  static final TextStyle small = _figtree(14, 20, color: AppColors.mist);
-
-  /// A running clock. Every digit is equally wide, so it does not jitter.
-  static final TextStyle countdown = _figtree(
-    24,
+  static final TextStyle code = _style(
+    AppFonts.text,
+    28,
     32,
-    weight: FontWeight.w600,
+    FontWeight.w600,
   ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]);
 
-  /// Labels under the tab icons. The smallest text in the app.
-  static final TextStyle tab = _figtree(12, 16, weight: FontWeight.w600);
+  /// Names, and anything in a list that must stand out.
+  static final TextStyle strong = _style(
+    AppFonts.text,
+    16,
+    24,
+    FontWeight.w600,
+  );
+
+  /// Buttons.
+  static final TextStyle button = _style(
+    AppFonts.text,
+    16,
+    24,
+    FontWeight.w600,
+  );
+
+  /// Secondary text.
+  static final TextStyle small = _style(AppFonts.text, 14, 20);
 
   /// Secondary text that must stand out.
-  static final TextStyle smallStrong = _figtree(
+  static final TextStyle smallStrong = _style(
+    AppFonts.text,
     14,
     20,
-    weight: FontWeight.w600,
-    color: AppColors.glowText,
+    FontWeight.w600,
   );
+
+  /// Times, and labels under icons. The smallest text in the app.
+  static final TextStyle tiny = _style(AppFonts.text, 12, 16);
+
+  /// [tiny], when it must stand out.
+  static final TextStyle tinyStrong = _style(
+    AppFonts.text,
+    12,
+    16,
+    FontWeight.w600,
+  );
+
+  /// Handwriting on cards and sheets of paper.
+  static final TextStyle hand = _style(AppFonts.hand, 16, 24);
+
+  /// Large handwriting.
+  static final TextStyle handLarge = _style(AppFonts.hand, 28, 40);
 }
 
-/// Builds the one theme the app has. It is dark, always.
-ThemeData buildAppTheme() {
-  const scheme = ColorScheme(
-    brightness: Brightness.dark,
-    primary: AppColors.moon,
-    onPrimary: AppColors.ink,
-    secondary: AppColors.liquid,
-    onSecondary: AppColors.paper,
-    tertiary: AppColors.glow,
-    onTertiary: AppColors.ink,
-    error: AppColors.paper,
-    onError: AppColors.ink,
-    surface: AppColors.ink,
-    onSurface: AppColors.paper,
-    onSurfaceVariant: AppColors.mist,
-    surfaceContainerLowest: AppColors.ink,
-    surfaceContainerLow: AppColors.dusk,
-    surfaceContainer: AppColors.dusk,
-    surfaceContainerHigh: AppColors.dusk,
-    surfaceContainerHighest: AppColors.dusk,
-    outline: AppColors.line,
-    outlineVariant: AppColors.line,
-    scrim: AppColors.scrim,
+/// Gives a text style a colour.
+extension TintedText on TextStyle {
+  /// The same style in [color].
+  TextStyle tint(Color color) => copyWith(color: color);
+}
+
+/// Builds the theme for [palette].
+ThemeData buildAppTheme(Palette palette) {
+  final isDark = palette.brightness == Brightness.dark;
+  final scheme = ColorScheme(
+    brightness: palette.brightness,
+    primary: palette.moon,
+    onPrimary: palette.onMoon,
+    secondary: palette.quiet,
+    onSecondary: palette.onQuiet,
+    tertiary: palette.accent,
+    onTertiary: palette.ground,
+    error: palette.alert,
+    onError: palette.ground,
+    surface: palette.ground,
+    onSurface: palette.text,
+    onSurfaceVariant: palette.soft,
+    surfaceContainerLowest: palette.ground,
+    surfaceContainerLow: palette.surface,
+    surfaceContainer: palette.surface,
+    surfaceContainerHigh: palette.surface,
+    surfaceContainerHighest: palette.surface,
+    outline: palette.line,
+    outlineVariant: palette.line,
+    scrim: palette.scrim,
     surfaceTint: Colors.transparent,
   );
 
@@ -123,14 +155,15 @@ ThemeData buildAppTheme() {
 
   return ThemeData(
     useMaterial3: true,
-    brightness: Brightness.dark,
+    brightness: palette.brightness,
+    extensions: [palette],
     colorScheme: scheme,
     fontFamily: AppFonts.text,
-    scaffoldBackgroundColor: AppColors.ink,
-    canvasColor: AppColors.ink,
+    scaffoldBackgroundColor: palette.ground,
+    canvasColor: palette.ground,
     splashFactory: InkRipple.splashFactory,
     pageTransitionsTheme: const PageTransitionsTheme(
-      builders: {TargetPlatform.android: FadePageTransitionsBuilder()},
+      builders: {TargetPlatform.android: SlidePageTransitionsBuilder()},
     ),
     materialTapTargetSize: MaterialTapTargetSize.padded,
     visualDensity: VisualDensity.standard,
@@ -142,36 +175,36 @@ ThemeData buildAppTheme() {
       headlineMedium: AppText.statement,
       headlineSmall: AppText.title,
       titleLarge: AppText.title,
-      titleMedium: AppText.bodyStrong,
+      titleMedium: AppText.strong,
       titleSmall: AppText.smallStrong,
       bodyLarge: AppText.body,
       bodyMedium: AppText.body,
       bodySmall: AppText.small,
       labelLarge: AppText.button,
       labelMedium: AppText.small,
-      labelSmall: AppText.small,
-    ),
-    iconTheme: const IconThemeData(color: AppColors.paper, size: Sizes.icon),
+      labelSmall: AppText.tiny,
+    ).apply(bodyColor: palette.text, displayColor: palette.text),
+    iconTheme: IconThemeData(color: palette.text, size: Sizes.icon),
     appBarTheme: AppBarTheme(
-      backgroundColor: AppColors.ink,
-      foregroundColor: AppColors.paper,
+      backgroundColor: palette.ground,
+      foregroundColor: palette.text,
       elevation: 0,
       scrolledUnderElevation: 0,
       centerTitle: false,
-      titleTextStyle: AppText.title,
-      systemOverlayStyle: systemBars,
+      titleTextStyle: AppText.title.tint(palette.text),
+      systemOverlayStyle: systemBars(palette),
     ),
-    dividerTheme: const DividerThemeData(
-      color: AppColors.line,
+    dividerTheme: DividerThemeData(
+      color: palette.line,
       thickness: Sizes.hairline,
       space: Sizes.hairline,
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
-        backgroundColor: AppColors.moon,
-        foregroundColor: AppColors.ink,
-        disabledBackgroundColor: AppColors.dusk,
-        disabledForegroundColor: AppColors.mist,
+        backgroundColor: palette.moon,
+        foregroundColor: palette.onMoon,
+        disabledBackgroundColor: palette.sunken,
+        disabledForegroundColor: palette.soft,
         minimumSize: const Size(Sizes.tapTarget, Sizes.button),
         padding: buttonPadding,
         shape: buttonShape,
@@ -180,17 +213,17 @@ ThemeData buildAppTheme() {
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
-        foregroundColor: AppColors.paper,
+        foregroundColor: palette.text,
         minimumSize: const Size(Sizes.tapTarget, Sizes.tapTarget),
         padding: buttonPadding,
         shape: buttonShape,
-        side: const BorderSide(color: AppColors.glow),
+        side: BorderSide(color: palette.line),
         textStyle: AppText.button,
       ),
     ),
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(
-        foregroundColor: AppColors.glowText,
+        foregroundColor: palette.accent,
         minimumSize: const Size(Sizes.tapTarget, Sizes.tapTarget),
         padding: const EdgeInsets.symmetric(
           horizontal: Space.x2,
@@ -202,105 +235,99 @@ ThemeData buildAppTheme() {
     ),
     iconButtonTheme: IconButtonThemeData(
       style: IconButton.styleFrom(
-        foregroundColor: AppColors.paper,
+        foregroundColor: palette.text,
+        disabledForegroundColor: palette.soft,
         minimumSize: const Size.square(Sizes.tapTarget),
       ),
     ),
-    bottomSheetTheme: const BottomSheetThemeData(
-      backgroundColor: AppColors.dusk,
-      modalBarrierColor: AppColors.scrim,
+    bottomSheetTheme: BottomSheetThemeData(
+      backgroundColor: palette.surface,
+      modalBarrierColor: palette.scrim,
       elevation: 0,
-      shape: RoundedRectangleBorder(
+      shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(Radii.large)),
       ),
     ),
     navigationBarTheme: NavigationBarThemeData(
-      backgroundColor: AppColors.dusk,
+      backgroundColor: palette.surface,
       elevation: 0,
-      indicatorColor: AppColors.liquid,
+      indicatorColor: palette.quiet,
       labelTextStyle: WidgetStateProperty.resolveWith(
-        (states) => AppText.tab.copyWith(
-          color: states.contains(WidgetState.selected)
-              ? AppColors.paper
-              : AppColors.mist,
+        (states) => AppText.tinyStrong.tint(
+          states.contains(WidgetState.selected) ? palette.text : palette.soft,
         ),
       ),
       iconTheme: WidgetStateProperty.resolveWith(
         (states) => IconThemeData(
           size: Sizes.icon,
           color: states.contains(WidgetState.selected)
-              ? AppColors.paper
-              : AppColors.mist,
+              ? palette.onQuiet
+              : palette.soft,
         ),
       ),
     ),
     listTileTheme: ListTileThemeData(
       contentPadding: const EdgeInsets.symmetric(horizontal: Space.x2),
       minVerticalPadding: Space.x1,
-      titleTextStyle: AppText.body,
-      subtitleTextStyle: AppText.small,
-      leadingAndTrailingTextStyle: AppText.bodyStrong,
-      iconColor: AppColors.glowText,
-      textColor: AppColors.paper,
-      selectedColor: AppColors.paper,
-      selectedTileColor: AppColors.liquid,
+      titleTextStyle: AppText.body.tint(palette.text),
+      subtitleTextStyle: AppText.small.tint(palette.soft),
+      leadingAndTrailingTextStyle: AppText.small.tint(palette.soft),
+      iconColor: palette.accent,
+      textColor: palette.text,
     ),
     switchTheme: SwitchThemeData(
       thumbColor: WidgetStateProperty.resolveWith(
         (states) => states.contains(WidgetState.selected)
-            ? AppColors.paper
-            : AppColors.mist,
+            ? palette.onMine
+            : palette.soft,
       ),
       trackColor: WidgetStateProperty.resolveWith(
         (states) => states.contains(WidgetState.selected)
-            ? AppColors.glow
-            : AppColors.ink,
+            ? (isDark ? Brand.glow : palette.mine)
+            : palette.sunken,
       ),
-      trackOutlineColor: const WidgetStatePropertyAll(AppColors.glow),
+      trackOutlineColor: WidgetStateProperty.resolveWith(
+        (states) => states.contains(WidgetState.selected)
+            ? Colors.transparent
+            : palette.soft,
+      ),
     ),
-    progressIndicatorTheme: const ProgressIndicatorThemeData(
-      color: AppColors.glow,
-      linearTrackColor: AppColors.line,
+    sliderTheme: SliderThemeData(
+      activeTrackColor: palette.accent,
+      inactiveTrackColor: palette.line,
+      thumbColor: palette.accent,
+      overlayColor: palette.quiet,
+      trackHeight: Space.half,
     ),
-    textSelectionTheme: const TextSelectionThemeData(
-      cursorColor: AppColors.moon,
-      selectionColor: AppColors.liquid,
-      selectionHandleColor: AppColors.glow,
+    progressIndicatorTheme: ProgressIndicatorThemeData(
+      color: palette.accent,
+      linearTrackColor: palette.line,
+    ),
+    textSelectionTheme: TextSelectionThemeData(
+      cursorColor: palette.accent,
+      selectionColor: palette.quiet,
+      selectionHandleColor: palette.accent,
     ),
   );
 }
 
-/// Status and navigation bar colours: light icons, and nothing drawn behind.
-const SystemUiOverlayStyle systemBars = SystemUiOverlayStyle(
-  statusBarColor: Colors.transparent,
-  statusBarIconBrightness: Brightness.light,
-  statusBarBrightness: Brightness.dark,
-  systemNavigationBarColor: Colors.transparent,
-  systemNavigationBarIconBrightness: Brightness.light,
-  systemNavigationBarContrastEnforced: false,
-);
+/// Status and navigation bar: icons that can be seen on [palette], and nothing
+/// drawn behind them.
+SystemUiOverlayStyle systemBars(Palette palette) {
+  final isDark = palette.brightness == Brightness.dark;
+  final icons = isDark ? Brightness.light : Brightness.dark;
+  return SystemUiOverlayStyle(
+    statusBarColor: Colors.transparent,
+    statusBarIconBrightness: icons,
+    statusBarBrightness: palette.brightness,
+    systemNavigationBarColor: Colors.transparent,
+    systemNavigationBarIconBrightness: icons,
+    systemNavigationBarContrastEnforced: false,
+  );
+}
 
 /// A filled button that is not the one thing to look at.
-final ButtonStyle quietButtonStyle = FilledButton.styleFrom(
-  backgroundColor: AppColors.liquid,
-  foregroundColor: AppColors.paper,
+ButtonStyle quietButtonStyle(BuildContext context) => FilledButton.styleFrom(
+  backgroundColor: context.colors.quiet,
+  foregroundColor: context.colors.onQuiet,
 );
-
-/// Contrast ratio between two colours, from 1 to 21 (WCAG 2).
-double contrastRatio(Color a, Color b) {
-  final la = a.computeLuminance();
-  final lb = b.computeLuminance();
-  final high = la > lb ? la : lb;
-  final low = la > lb ? lb : la;
-  return (high + 0.05) / (low + 0.05);
-}
-
-/// [color] as text on [background], lightened towards paper only as far as
-/// needed to reach 4.5:1. Used for the character colours in the story files.
-Color readableOn(Color color, Color background) {
-  for (var step = 0; step <= 10; step++) {
-    final mixed = Color.lerp(color, AppColors.paper, step / 10)!;
-    if (contrastRatio(mixed, background) >= 4.5) return mixed;
-  }
-  return AppColors.paper;
-}

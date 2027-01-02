@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:last_seen_207/app/theme/tokens.dart';
 
-/// A short fade between screens, or none when the phone asks apps to keep
-/// still.
-class FadePageTransitionsBuilder extends PageTransitionsBuilder {
+/// A new screen comes in from the right, as in other chat apps, and only fades
+/// when the phone asks apps to keep still.
+class SlidePageTransitionsBuilder extends PageTransitionsBuilder {
   /// Creates the builder.
-  const FadePageTransitionsBuilder();
+  const SlidePageTransitionsBuilder();
 
   @override
   Duration get transitionDuration => Motion.medium;
 
   @override
-  Duration get reverseTransitionDuration => Motion.short;
+  Duration get reverseTransitionDuration => Motion.medium;
 
   @override
   Widget buildTransitions<T>(
@@ -22,9 +22,19 @@ class FadePageTransitionsBuilder extends PageTransitionsBuilder {
     Widget child,
   ) {
     if (Motion.isReduced(context)) return child;
-    return FadeTransition(
-      opacity: CurvedAnimation(parent: animation, curve: Motion.curve),
-      child: child,
+    final curve = CurvedAnimation(
+      parent: animation,
+      curve: Motion.curve,
+      reverseCurve: Motion.curve.flipped,
+    );
+    final fade = FadeTransition(opacity: curve, child: child);
+    if (route.fullscreenDialog) return fade;
+    return SlideTransition(
+      position: Tween(
+        begin: const Offset(0.2, 0),
+        end: Offset.zero,
+      ).animate(curve),
+      child: fade,
     );
   }
 }
