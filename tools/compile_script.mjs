@@ -406,7 +406,7 @@ class Writer {
       this.pass(text.length / 14);
       if (from === 'note') this.add('sound', seed, { ...this.place(), text, if: condition });
       else if (from === 'sheet') this.add('sheet', seed, { ...this.place(), text, if: condition });
-      else common('line', { text, audio: from === 'me' ? undefined : this.audio(from, text, condition) });
+      else common('line', { text, ...this.sound(from, text, condition, extra.as) });
       return;
     }
     switch (form) {
@@ -430,7 +430,7 @@ class Writer {
         return;
       case 'voice':
         this.pass(text.length / 12 + 3);
-        common('voice', { text, audio: from === 'me' ? undefined : this.audio(from, text, condition) });
+        common('voice', { text, ...this.sound(from, text, condition, extra.as) });
         return;
       case 'photo':
         this.pass(12);
@@ -464,6 +464,13 @@ class Writer {
     if (!this.call && !everybody(from).some((id) => members.includes(id))) {
       throw new ScriptError(`"${from}" is not in the chat "${this.thread}"`);
     }
+  }
+
+  /** The sound of a spoken line. `as` is for somebody who imitates somebody else. */
+  sound(from, text, condition, as) {
+    if (from === 'me') return {};
+    if (as && !this.world.people[as]) throw new ScriptError(`there is no person "${as}"`);
+    return { audio: this.audio(as ?? from, text, condition), voice: as ?? undefined };
   }
 
   /** The sound file of a spoken line, and who can speak it. */

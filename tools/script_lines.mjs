@@ -124,6 +124,7 @@ const empty = () => ({
   edit: null,
   quote: null,
   id: null,
+  as: null,
 });
 
 /** Reads the {…} groups of one line into effects and options. */
@@ -171,6 +172,8 @@ export function parseGroups(groups) {
         out.deleted = true;
       } else if (token === 'edit') {
         out.edit = quoted();
+      } else if (token === 'as') {
+        out.as = tokens[++i];
       } else if (token === 're') {
         const day = /^[ds]\d\d$/.test(tokens[i + 1] ?? '') ? tokens[++i] : null;
         out.quote = { day, text: quoted() };

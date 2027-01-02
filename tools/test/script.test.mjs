@@ -133,6 +133,23 @@ test('a call holds its own lines and replies', () => {
   assert.throws(() => nodes('li call video\n    li: Hello.'), /a video call needs a picture/);
 });
 
+test('a silent call shows sheets of paper, and only a call can', () => {
+  const [call, sheet, sound] = nodes('li call video sea\n    sheet: hi {name}\n    note: No sound.');
+  assert.equal(call.type, 'call');
+  assert.deepEqual([sheet.type, sheet.text], ['sheet', 'hi {name}']);
+  assert.equal(sound.type, 'sound');
+  // Outside a call the word is not known, so it is part of the sentence.
+  assert.equal(nodes('sheet: hi')[0].text, 'sheet: hi');
+});
+
+test('somebody can speak with the voice of somebody else', () => {
+  const { day, sounds } = compile('== li\nbala voice: Open the gate. {as coach}');
+  const [voice] = day.nodes;
+  assert.deepEqual([voice.from, voice.voice], ['bala', 'coach']);
+  assert.deepEqual(sounds.map((sound) => sound.person), ['coach']);
+  assert.throws(() => compile('bala voice: Hello. {as nobody}'), /there is no person "nobody"/);
+});
+
 test('ids stay the same when a line is added', () => {
   const before = nodes('One.\nTwo.').map((node) => node.id);
   const after = nodes('One.\nNew.\nTwo.').map((node) => node.id);
